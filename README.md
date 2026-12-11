@@ -25,24 +25,26 @@ A picture is worth a thousand words:
 Usage
 -----
 
-DualSub has a graphical interface. Add the subtitles for the top and the bottom of the screen (SRT or WebVTT files, or MKV videos), choose the options (player, timing, output, and translation), and press *Merge*. The result is always an SRT file. Some highlights of version 2.0.0:
+DualSub has a graphical interface with the same design as DualSub online: add the subtitle shown on top and the one shown below (drop the files or choose them), check the result in the **preview**, adjust the options if you want, and save the merged file. Some highlights of version 2.0.0:
 
-* Input subtitles in **SRT** or **WebVTT** format, or the subtitle tracks of an **MKV** video.
-* Delay (or advance) each subtitle separately, when they are not synchronized with the video.
-* Optionally, write the font and the size of each subtitle in the output (for instance, a smaller size for the subtitle of the bottom).
-* Light and dark themes, and a resizable window that looks sharp on HiDPI screens.
+* Input subtitles in **SRT**, **WebVTT** or **ASS/SSA** format, or the subtitle tracks of an **MKV** video (choosing the track of each language).
+* Output in **SRT**, **WebVTT** or **ASS** format. With ASS, each language can be shown at a different edge of the screen.
+* Automatic synchronization of subtitles timed in a different way, and an automatic estimation of the delay between them. Each subtitle can also be delayed (or advanced) by hand.
+* Translation of a subtitle when you only have one language.
+* Light and dark themes, in English or Spanish, and a resizable window that looks sharp on HiDPI screens.
 
 DualSub also has a **command line interface**, used when it is started with arguments:
 
 ```
 java -jar dualsub.jar movie.en.srt movie.es.srt
 java -jar dualsub.jar --layout vertical -o out.srt movie.en.vtt movie.es.vtt
+java -jar dualsub.jar --layout screen -o out.ass movie.en.srt movie.es.srt
 java -jar dualsub.jar --list-tracks movie.mkv
 java -jar dualsub.jar --top-track 3 --bottom-track 4 movie.mkv movie.mkv
 java -jar dualsub.jar --translate en:es --provider deepl --key <key> movie.en.srt
 ```
 
-Run `java -jar dualsub.jar --help` to see all the options (output charset, colors, fonts, delays, persistence, and translation, among others).
+Run `java -jar dualsub.jar --help` to see all the options (output format and charset, colors, fonts, delays, persistence, and translation, among others).
 
 Source
 ------

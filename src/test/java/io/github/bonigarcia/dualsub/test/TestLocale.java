@@ -16,52 +16,65 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
-
-import java.io.File;
 import java.io.IOException;
-import java.net.URL;
-import java.util.Enumeration;
+import java.io.InputStream;
 import java.util.Locale;
+import java.util.Properties;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import io.github.bonigarcia.dualsub.util.I18N;
 
 /**
- * TestLocale.
- * 
- * @author Boni Garcia (boni.gg@gmail.com)
+ * Texts of the interface: every supported language has the same texts as
+ * the default one (English).
+ *
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class TestLocale {
 
-	private static final Logger log = LoggerFactory.getLogger(TestLocale.class);
-
 	@Test
-	public void testLocale() throws IOException {
-		Enumeration<URL> classpath = Thread.currentThread()
-				.getContextClassLoader().getResources("lang");
-		int count = 0;
-		while (classpath.hasMoreElements()) {
-			File folder = new File(classpath.nextElement().getFile());
-			String[] ls = folder.list();
-			if (ls == null) {
+	public void testSameKeys() throws IOException {
+		Properties base = load("lang/messages.properties");
+		for (String lang : I18N.LANGUAGES) {
+			if (lang.equals("en")) {
 				continue;
 			}
-			for (String s : ls) {
-				if (s.startsWith("messages_") && s.endsWith(".properties")) {
-					String localeStr = s.substring(s.indexOf("_") + 1,
-							s.indexOf("."));
-					Locale locale = Locale.forLanguageTag(localeStr);
-					log.info(s + " " + locale);
-					Assertions.assertFalse(locale.getLanguage().isEmpty(),
-							"Wrong locale in " + s);
-					count++;
-				}
-			}
+			Properties translation = load(
+					"lang/messages_" + lang + ".properties");
+			Assertions.assertEquals(base.keySet(), translation.keySet(),
+					"Texts of " + lang);
 		}
-		Assertions.assertTrue(count > 0, "No localized messages found");
+	}
+
+	@Test
+	public void testNoFallbackToSystemLanguage() {
+		Locale previous = Locale.getDefault();
+		try {
+			Locale.setDefault(new Locale("es"));
+			I18N.setLanguage("en");
+			Assertions.assertEquals("Preview", I18N.getText("ui.preview"));
+			I18N.setLanguage("es");
+			Assertions.assertEquals("Vista previa",
+					I18N.getText("ui.preview"));
+			Assertions.assertEquals("12 subtítulos",
+					I18N.getText("ui.cues", 12));
+		} finally {
+			Locale.setDefault(previous);
+			I18N.setLanguage("en");
+		}
+	}
+
+	private static Properties load(String resource) throws IOException {
+		Properties properties = new Properties();
+		try (InputStream in = TestLocale.class.getClassLoader()
+				.getResourceAsStream(resource)) {
+			Assertions.assertNotNull(in, resource);
+			properties.load(in);
+		}
+		return properties;
 	}
 
 }

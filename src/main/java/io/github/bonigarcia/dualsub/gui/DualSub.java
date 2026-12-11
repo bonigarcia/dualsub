@@ -1,32 +1,27 @@
 /*
- * (C) Copyright 2014 Boni Garcia (http://bonigarcia.github.io/)
- * 
+ * (C) Copyright 2026 Boni Garcia (https://bonigarcia.dev/)
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 package io.github.bonigarcia.dualsub.gui;
 
 import java.awt.Color;
-import net.miginfocom.layout.PlatformDefaults;
-import net.miginfocom.swing.MigLayout;
-import javax.swing.JPanel;
-import java.awt.Container;
-import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.IOException;
@@ -34,35 +29,60 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
+import java.util.TreeMap;
+import java.util.concurrent.ExecutionException;
 import java.util.prefs.Preferences;
 
-import javax.swing.DefaultListModel;
+import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JDialog;
+import javax.swing.JEditorPane;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
-import javax.swing.JList;
-import javax.swing.JProgressBar;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JScrollPane;
-import javax.swing.JTextField;
+import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
+import javax.swing.Timer;
 import javax.swing.UIManager;
-import javax.swing.border.TitledBorder;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 
-import io.github.bonigarcia.dualsub.util.Charset;
-import io.github.bonigarcia.dualsub.util.Font;
+import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.srt.Entry;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
+import io.github.bonigarcia.dualsub.srt.Merger;
+import io.github.bonigarcia.dualsub.srt.Srt;
+import io.github.bonigarcia.dualsub.srt.Synchronizer;
+import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
+import io.github.bonigarcia.dualsub.translate.TranslationService;
+import io.github.bonigarcia.dualsub.translate.Translator;
 import io.github.bonigarcia.dualsub.util.I18N;
+import net.miginfocom.layout.PlatformDefaults;
+import net.miginfocom.swing.MigLayout;
 
 /**
- * DualSub.
- * 
+ * Main window of DualSub: the two input subtitles at the top, the preview of
+ * the merged subtitle on the left, and the options on the right (the same
+ * layout as DualSub online). The preview is updated every time an input or
+ * an option changes.
+ *
  * @author Boni Garcia (boni.gg@gmail.com)
  * @since 1.0.0
  */
@@ -70,54 +90,68 @@ public class DualSub {
 
 	private static final Logger log = LoggerFactory.getLogger(DualSub.class);
 
-	// Preferences and Properties
-	private Preferences preferences;
-	private Properties properties;
+	public static final String THEME_PREFERENCE = "theme";
+	public static final String THEME_LIGHT = "light";
+	public static final String THEME_DARK = "dark";
+	public static final String LOCALE_PREFERENCE = "locale";
 
-	// UI Elements
+	private static final String LAST_FOLDER = "lastFolder";
+	private static final String ONLINE_URL = "https://bonigarcia.dev/dualsub/online/";
+	private static final String ISSUES_URL = "https://github.com/bonigarcia/dualsub/issues";
+
+	private final Preferences preferences = Preferences
+			.userNodeForPackage(DualSub.class);
+	private final Properties properties = new Properties();
+
 	private JFrame frame;
-	private JList<File> leftSubtitles;
-	private JList<File> rightSubtitles;
-	private JTextField outputFolder;
-	private Splash splash;
-	private Cursor cursor;
-	private MergeButtonListener mergeButtonListener;
-	private AddFileListener leftFileListener;
-	private AddFileListener rightFileListener;
-	private AddFolderListener folderListener;
-	private Menu menu;
-	private JProgressBar progressBar;
-	private Color background;
+	private final SubtitleSlot[] slots = new SubtitleSlot[2];
+	private PreviewPanel preview;
+	private OptionsPanel options;
+	private Timer refreshTimer;
 
-	// Colors of the subtitles (e.g. "#ffff00"), null for no color
-	private String leftColor;
-	private String rightColor;
-	private JButton mergeButton;
-
-	// Panels (options)
-	private PanelTiming panelTiming;
-	private PanelPlayer panelPlayer;
-	private PanelOutput panelOutput;
-	private PanelTranslation panelTranslation;
-
-	// Dialogs
-	private ExceptionDialog exception;
-	private HelpPlayerDialog helpPlayer;
-	private HelpTimingDialog helpTiming;
-	private HelpOutputDialog helpOutput;
-	private HelpTranslationDialog helpTranslation;
-	private HelpSubtitlesDialog helpSubtitles;
-	private KeyTranslationDialog keyTranslationDialog;
+	public DualSub() throws IOException {
+		this(null);
+	}
 
 	/**
-	 * Create the GUI.
-	 * 
-	 * @throws IOException
+	 * @param previous
+	 *            window to replace (e.g. after changing the language), whose
+	 *            files are loaded again; null for none
 	 */
-	public DualSub() throws IOException {
-		// Look and feel
+	private DualSub(DualSub previous) throws IOException {
+		setupLookAndFeel(isDarkTheme(preferences));
+		Splash splash = previous == null
+				? new Splash(ClassLoader.getSystemResource("img/splash.png"))
+				: null;
+		loadProperties();
+		I18N.setLanguage(preferences.get(LOCALE_PREFERENCE,
+				properties.getProperty("locale")));
+		initialize();
+		if (previous != null) {
+			frame.setBounds(previous.frame.getBounds());
+			for (int i = 0; i < 2; i++) {
+				SubtitleSlot old = previous.slots[i];
+				if (old.getFile() != null) {
+					slots[i].load(old.getFile());
+				}
+			}
+			previous.frame.dispose();
+		}
+		if (splash != null) {
+			splash.setVisible(false);
+			splash.dispose();
+		}
+		frame.setVisible(true);
+		frame.toFront();
+	}
+
+	static boolean isDarkTheme(Preferences preferences) {
+		return THEME_DARK.equals(preferences.get(THEME_PREFERENCE, THEME_LIGHT));
+	}
+
+	private static void setupLookAndFeel(boolean dark) {
 		try {
-			if (isDarkTheme(Preferences.userNodeForPackage(DualSub.class))) {
+			if (dark) {
 				FlatDarkLaf.setup();
 			} else {
 				FlatLightLaf.setup();
@@ -125,376 +159,465 @@ public class DualSub {
 			// HTML labels do not support baseline alignment
 			PlatformDefaults.setDefaultRowAlignmentBaseline(false);
 			UIManager.put("TitlePane.unifiedBackground", true);
-			UIManager.put("Component.arc", 6);
-			UIManager.put("Button.arc", 6);
+			UIManager.put("Component.arc", 8);
+			UIManager.put("Button.arc", 8);
+			UIManager.put("TextComponent.arc", 8);
+			UIManager.put("Component.accentColor", new Color(0x1a73e8));
 		} catch (Exception e) {
 			log.warn(e.getMessage());
 		}
-
-		splash = new Splash(ClassLoader.getSystemResource("img/splash.png"));
-		cursor = new Cursor(Cursor.HAND_CURSOR);
-
-		loadProperties();
-
-		// Default language
-		String locale = preferences.get("locale",
-				properties.getProperty("locale"));
-		if (!locale.isEmpty()) {
-			I18N.setLocale(locale);
-		}
-
-		initialize();
-
-		menu = new Menu(this, locale);
-		menu.addMenu(leftFileListener, rightFileListener, folderListener,
-				mergeButtonListener);
-		showFrame();
-	}
-
-	public static final String THEME_PREFERENCE = "theme";
-	public static final String THEME_LIGHT = "light";
-	public static final String THEME_DARK = "dark";
-
-	public static boolean isDarkTheme(Preferences preferences) {
-		return THEME_DARK.equals(preferences.get(THEME_PREFERENCE, THEME_LIGHT));
-	}
-
-	public void close() {
-		frame.dispose();
 	}
 
 	private void loadProperties() throws IOException {
-		// Load properties
-		properties = new Properties();
-		InputStream inputStream = Thread.currentThread().getContextClassLoader()
+		try (InputStream inputStream = Thread.currentThread()
+				.getContextClassLoader()
 				.getResourceAsStream("dualsub.properties");
-		Reader reader = new InputStreamReader(inputStream, Charset.ISO88591);
-		properties.load(reader);
-		Font.setProperties(properties);
-
-		// Instantiate preferences
-		preferences = Preferences.userNodeForPackage(DualSub.class);
+				Reader reader = new InputStreamReader(inputStream,
+						StandardCharsets.ISO_8859_1)) {
+			properties.load(reader);
+		}
 	}
 
-	/**
-	 * Initialize the contents of the frame.
-	 */
+	// ------------------------------------------------------------- window
+
 	private void initialize() {
-		frame = new JFrame();
-		background = UIManager.getColor("Panel.background");
-		Container content = frame.getContentPane();
-		content.setBackground(background);
-		content.setLayout(new MigLayout("insets 10 10 12 10, fill, hidemode 0",
-				"[][grow,fill,sg list][][grow,fill,sg list][]",
-				"[grow,fill][][][]"));
-
-		// Alert initialization
-		Alert.setFrame(frame);
-
-		// Progress bar
-		progressBar = new JProgressBar();
-		progressBar.setIndeterminate(true);
-		progressBar.setBackground(background);
-		progressBar.setVisible(false);
-
-		// Left subtitles
-		JScrollPane leftSubtitlesScroll = new JScrollPane();
-		leftSubtitles = new JList<File>(new DefaultListModel<File>());
-		leftSubtitles.addKeyListener(new KeyAdapter() {
-			public void keyPressed(KeyEvent key) {
-				if (key.getKeyCode() == KeyEvent.VK_DELETE) {
-					Validator.deleteSelected(leftSubtitles);
-				}
-			}
-		});
-		leftSubtitles.setCellRenderer(new FileCellRenderer());
-		leftSubtitles.setDragEnabled(true);
-		leftSubtitles.setDropMode(javax.swing.DropMode.INSERT);
-		leftSubtitles.setBorder(
-				new TitledBorder(UIManager.getBorder("TitledBorder.border"),
-						I18N.getHtmlText("Window.leftSubtitles.borderTitle")));
-		String leftColor = preferences.get("leftColor", "");
-		if (leftColor != null && !leftColor.isEmpty()) {
-			leftSubtitles.setBackground(Color.decode(leftColor));
-			this.leftColor = leftColor;
-		}
-		leftSubtitlesScroll.setViewportView(leftSubtitles);
-
-		// Right subtitles
-		JScrollPane rightSubtitlesScroll = new JScrollPane();
-		rightSubtitles = new JList<File>(new DefaultListModel<File>());
-		rightSubtitles.addKeyListener(new KeyAdapter() {
-			public void keyPressed(KeyEvent key) {
-				if (key.getKeyCode() == KeyEvent.VK_DELETE) {
-					Validator.deleteSelected(rightSubtitles);
-				}
-			}
-		});
-		rightSubtitles.setCellRenderer(new FileCellRenderer());
-		rightSubtitles.setDragEnabled(true);
-		rightSubtitles.setDropMode(javax.swing.DropMode.INSERT);
-		rightSubtitles.setBorder(
-				new TitledBorder(UIManager.getBorder("TitledBorder.border"),
-						I18N.getHtmlText("Window.rightSubtitles.borderTitle")));
-		String rightColor = preferences.get("rightColor", "");
-		if (rightColor != null && !rightColor.isEmpty()) {
-			rightSubtitles.setBackground(Color.decode(rightColor));
-			this.rightColor = rightColor;
-		}
-		rightSubtitlesScroll.setViewportView(rightSubtitles);
-
-		// Drag and drop (SRT and MKV files)
-		leftSubtitles.setTransferHandler(new ListTransferHandler(frame,
-				leftSubtitles, rightSubtitles, true));
-		rightSubtitles.setTransferHandler(new ListTransferHandler(frame,
-				leftSubtitles, rightSubtitles, false));
-
-		// Output folder
-		JButton outputFolderButton = new JButton(
-				I18N.getHtmlText("Window.outputFolderButton.text"));
-		outputFolderButton.setCursor(cursor);
-		outputFolder = new JTextField();
-		outputFolder.setColumns(10);
-		outputFolder.setText(
-				preferences.get("output", properties.getProperty("output")));
-		folderListener = new AddFolderListener(frame, outputFolder);
-		outputFolderButton.addActionListener(folderListener);
-
-		// Left buttons
-		leftFileListener = new AddFileListener(frame, leftSubtitles,
-				rightSubtitles, true);
-		LateralButtons leftButtons = new LateralButtons(cursor, frame,
-				leftSubtitles, leftFileListener);
-
-		// Right buttons
-		rightFileListener = new AddFileListener(frame, leftSubtitles,
-				rightSubtitles, false);
-		LateralButtons rightButtons = new LateralButtons(cursor, frame,
-				rightSubtitles, rightFileListener);
-
-		// Color Buttons
-		ColorButtons colorButtons = new ColorButtons(this, cursor,
-				leftSubtitles, rightSubtitles);
-
-		// Merge Button
-		mergeButton = new JButton(I18N.getHtmlText("Window.mergeButton.text"));
-		mergeButtonListener = new MergeButtonListener(this);
-		mergeButton.addActionListener(mergeButtonListener);
-		mergeButton.setCursor(cursor);
-
-		// Timing panel
-		panelTiming = new PanelTiming(this);
-
-		// Player panel
-		panelPlayer = new PanelPlayer(this);
-
-		// Output panel
-		panelOutput = new PanelOutput(this);
-
-		// Translation panel
-		panelTranslation = new PanelTranslation(this);
-
-		// Help
-		JButton buttonHelpSub = new JButton(
-				new ImageIcon(ClassLoader.getSystemResource("img/help.png")));
-		buttonHelpSub.setCursor(cursor);
-		final DualSub top = this;
-		buttonHelpSub.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				HelpSubtitlesDialog helpSubtitlesDialog = getHelpSubtitles();
-				if (helpSubtitlesDialog == null) {
-					helpSubtitlesDialog = new HelpSubtitlesDialog(top, true);
-				}
-				helpSubtitlesDialog.setVisible();
-			}
-		});
-
-		// Center column: help, merge button, progress bar, and colors
-		JPanel center = new JPanel(new MigLayout(
-				"insets 0, wrap 2, hidemode 0", "[center][center]",
-				"push[]4[]2[]8[]push"));
-		center.setOpaque(false);
-		center.add(buttonHelpSub, "span 2");
-		center.add(mergeButton, "span 2, growx");
-		center.add(progressBar, "span 2, growx, h 8!");
-		center.add(colorButtons.getColorButtonLeft());
-		center.add(colorButtons.getColorButtonRight());
-
-		// Settings panels
-		JPanel settings = new JPanel(new MigLayout("insets 0, fill",
-				"[grow,fill,sg half]8[grow,fill,sg half]", "[fill]6[fill]"));
-		settings.setOpaque(false);
-		settings.add(panelPlayer);
-		settings.add(panelTiming, "wrap");
-		settings.add(panelOutput);
-		settings.add(panelTranslation);
-
-		content.add(leftButtons.getPanel(), "cell 0 0, aligny center");
-		content.add(leftSubtitlesScroll, "cell 1 0, h 130:160, wmin 200");
-		content.add(center, "cell 2 0, growy");
-		content.add(rightSubtitlesScroll, "cell 3 0, h 130:160, wmin 200");
-		content.add(rightButtons.getPanel(), "cell 4 0, aligny center");
-		content.add(outputFolderButton, "cell 1 1 3 1, split 2, gaptop 8");
-		content.add(outputFolder, "growx, gaptop 8");
-		content.add(settings, "cell 1 2 3 1, gaptop 8");
-
-		// Frame
-		frame.setResizable(true);
+		frame = new JFrame(I18N.getText("Window.name.text"));
 		frame.setIconImage(
 				new ImageIcon(ClassLoader.getSystemResource("img/dualsub.png"))
 						.getImage());
-		frame.setTitle(I18N.getText("Window.name.text"));
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		frame.addWindowListener(new ExitListener(this));
+		Alert.setFrame(frame);
 
+		refreshTimer = new Timer(150, e -> refresh());
+		refreshTimer.setRepeats(false);
+
+		slots[0] = new SubtitleSlot(this, 0);
+		slots[1] = new SubtitleSlot(this, 1);
+		preview = new PreviewPanel(this::save, this::showHelp);
+		options = new OptionsPanel(preferences, this::scheduleRefresh);
+		options.getEstimateButton().addActionListener(e -> estimate());
+
+		JButton swap = Ui.round("\u21C4", I18N.getText("ui.swap"));
+		swap.addActionListener(e -> swap());
+
+		JPanel inputs = new JPanel(new MigLayout("insets 0, fill",
+				"[grow,fill,sg slot]10[]10[grow,fill,sg slot]", "[fill]"));
+		inputs.setOpaque(false);
+		inputs.add(slots[0]);
+		inputs.add(swap, "aligny center, w 36!, h 36!");
+		inputs.add(slots[1]);
+
+		JScrollPane optionsScroll = new JScrollPane(options,
+				JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+				JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		optionsScroll.setBorder(null);
+		optionsScroll.setOpaque(false);
+		optionsScroll.getViewport().setOpaque(false);
+		optionsScroll.getVerticalScrollBar().setUnitIncrement(16);
+
+		JPanel content = new JPanel(new MigLayout("insets 14, fill, gap 12",
+				"[grow,fill][370!]", "[][grow,fill]"));
+		content.add(inputs, "span 2, growx, wrap");
+		content.add(preview, "grow");
+		content.add(optionsScroll, "grow");
+		frame.setContentPane(content);
+		frame.setJMenuBar(menu());
+
+		frame.pack();
+		Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment()
+				.getMaximumWindowBounds();
+		Dimension size = new Dimension(Math.min(1220, screen.width - 40),
+				Math.min(900, screen.height - 40));
+		frame.setMinimumSize(new Dimension(Math.min(900, size.width),
+				Math.min(620, size.height)));
+		frame.setSize(size);
+		frame.setLocationRelativeTo(null);
+		inputChanged();
 	}
 
-	private void showFrame() {
-		if (!frame.isVisible()) {
-			frame.pack();
-			// Second pack: HTML labels compute their height from their width
-			frame.pack();
-			frame.setMinimumSize(frame.getSize());
-			Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
-			frame.setLocation((dim.width - frame.getWidth()) / 2,
-					(dim.height - frame.getHeight()) / 2);
-			splash.setVisible(false);
-			frame.setVisible(true);
-			frame.requestFocus();
+	private JMenuBar menu() {
+		JMenuBar bar = new JMenuBar();
+		int shortcut = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
+
+		JMenu file = new JMenu(I18N.getText("ui.menuFile"));
+		file.add(item("ui.open1", KeyStroke.getKeyStroke(KeyEvent.VK_1,
+				shortcut), e -> chooseFile(0)));
+		file.add(item("ui.open2", KeyStroke.getKeyStroke(KeyEvent.VK_2,
+				shortcut), e -> chooseFile(1)));
+		file.add(item("ui.swap", null, e -> swap()));
+		file.addSeparator();
+		file.add(item("ui.saveMenu",
+				KeyStroke.getKeyStroke(KeyEvent.VK_S, shortcut), e -> save()));
+		file.addSeparator();
+		file.add(item("ui.exit", KeyStroke.getKeyStroke(KeyEvent.VK_Q,
+				shortcut), e -> frame.dispose()));
+		bar.add(file);
+
+		JMenu settings = new JMenu(I18N.getText("ui.menuSettings"));
+		JMenu language = new JMenu(I18N.getText("ui.lang"));
+		ButtonGroup languages = new ButtonGroup();
+		for (String lang : I18N.LANGUAGES) {
+			Locale locale = new Locale(lang);
+			String name = locale.getDisplayLanguage(locale);
+			JRadioButtonMenuItem item = new JRadioButtonMenuItem(
+					Character.toUpperCase(name.charAt(0)) + name.substring(1));
+			item.setSelected(lang.equals(I18N.getLocale().getLanguage()));
+			item.addActionListener(e -> changeLanguage(lang));
+			languages.add(item);
+			language.add(item);
 		}
+		settings.add(language);
+		JMenu theme = new JMenu(I18N.getText("ui.theme"));
+		ButtonGroup themes = new ButtonGroup();
+		for (String t : new String[] { THEME_LIGHT, THEME_DARK }) {
+			JRadioButtonMenuItem item = new JRadioButtonMenuItem(
+					I18N.getText(t.equals(THEME_DARK) ? "ui.themeDark"
+							: "ui.themeLight"));
+			item.setSelected(t.equals(THEME_DARK) == isDarkTheme(preferences));
+			item.addActionListener(e -> changeTheme(t));
+			themes.add(item);
+			theme.add(item);
+		}
+		settings.add(theme);
+		settings.addSeparator();
+		settings.add(item("ui.translationService", null,
+				e -> new TranslationDialog(frame, preferences).showDialog()));
+		bar.add(settings);
+
+		JMenu help = new JMenu(I18N.getText("ui.menuHelp"));
+		help.add(item("ui.help", KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0),
+				e -> showHelp()));
+		help.add(item("ui.online", null, e -> UrlOpener.open(ONLINE_URL)));
+		help.add(item("ui.report", null, e -> UrlOpener.open(ISSUES_URL)));
+		help.addSeparator();
+		help.add(item("ui.about", null,
+				e -> new AboutDialog(this, true).setVisible()));
+		bar.add(help);
+		return bar;
+	}
+
+	private static JMenuItem item(String key, KeyStroke accelerator,
+			ActionListener action) {
+		JMenuItem item = new JMenuItem(I18N.getText(key));
+		if (accelerator != null) {
+			item.setAccelerator(accelerator);
+		}
+		item.addActionListener(action);
+		return item;
+	}
+
+	private void changeLanguage(String lang) {
+		if (lang.equals(I18N.getLocale().getLanguage())) {
+			return;
+		}
+		preferences.put(LOCALE_PREFERENCE, lang);
+		try {
+			new DualSub(this);
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private void changeTheme(String theme) {
+		preferences.put(THEME_PREFERENCE, theme);
+		setupLookAndFeel(THEME_DARK.equals(theme));
+		FlatLaf.updateUI();
+		preview.repaint();
+	}
+
+	// ------------------------------------------------------------- inputs
+
+	SubtitleSlot getSlot(int index) {
+		return slots[index];
+	}
+
+	Properties getProperties() {
+		return properties;
+	}
+
+	Preferences getPreferences() {
+		return preferences;
 	}
 
 	public JFrame getFrame() {
 		return frame;
 	}
 
-	public PanelTiming getPanelTiming() {
-		return panelTiming;
-	}
-
-	public PanelPlayer getPanelPlayer() {
-		return panelPlayer;
-	}
-
-	public PanelOutput getPanelOutput() {
-		return panelOutput;
-	}
-
-	public PanelTranslation getPanelTranslation() {
-		return panelTranslation;
-	}
-
-	public Preferences getPreferences() {
-		return preferences;
-	}
-
-	public Properties getProperties() {
-		return properties;
-	}
-
-	public Cursor getCursor() {
-		return cursor;
-	}
-
 	public Color getBackground() {
-		return background;
+		return UIManager.getColor("Panel.background");
 	}
 
-	public JProgressBar getProgressBar() {
-		return progressBar;
+	void chooseFile(int index) {
+		JFileChooser chooser = new JFileChooser(
+				preferences.get(LAST_FOLDER, System.getProperty("user.home")));
+		chooser.setDialogTitle(
+				I18N.getText(index == 0 ? "ui.open1" : "ui.open2"));
+		chooser.setFileFilter(new FileNameExtensionFilter(
+				I18N.getText("ui.formats"), "srt", "vtt", "ass", "ssa", "sub",
+				"txt", "mkv", "mks", "webm"));
+		chooser.setMultiSelectionEnabled(true);
+		if (chooser.showOpenDialog(frame) == JFileChooser.APPROVE_OPTION) {
+			dropped(index, java.util.Arrays.asList(chooser.getSelectedFiles()));
+		}
 	}
 
-	public JList<File> getLeftSubtitles() {
-		return leftSubtitles;
+	/**
+	 * Loads the given files: the first one in the given card, and the second
+	 * one (if any) in the other card if it is empty.
+	 */
+	void dropped(int index, List<File> files) {
+		if (files.isEmpty()) {
+			return;
+		}
+		File first = files.get(0);
+		if (first.getParentFile() != null) {
+			preferences.put(LAST_FOLDER, first.getParentFile().getPath());
+		}
+		slots[index].load(first);
+		if (files.size() > 1 && slots[1 - index].isEmpty()) {
+			slots[1 - index].load(files.get(1));
+		}
+		preview.resetFileName();
+		inputChanged();
 	}
 
-	public JList<File> getRightSubtitles() {
-		return rightSubtitles;
+	/** Called when an input subtitle changes. */
+	void inputChanged() {
+		for (int i = 0; i < 2; i++) {
+			SubtitleSlot other = slots[1 - i];
+			slots[i].setTranslatable(other.getSrt() != null,
+					other.getLanguage());
+		}
+		options.setEstimateEnabled(
+				slots[0].getSrt() != null && slots[1].getSrt() != null);
+		scheduleRefresh();
 	}
 
-	public JTextField getOutputFolder() {
-		return outputFolder;
+	void scheduleRefresh() {
+		refreshTimer.restart();
 	}
 
-	public ExceptionDialog getException() {
-		return exception;
+	// ------------------------------------------------------------- merge
+
+	/**
+	 * Merges the current subtitles with the current options.
+	 *
+	 * @return the merged subtitle, or null if there are no subtitles
+	 */
+	private DualSrt merge() {
+		Srt top = slots[0].getSrt();
+		Srt bottom = slots[1].getSrt();
+		if (top == null && bottom == null) {
+			return null;
+		}
+		boolean translate = slots[0].isTranslation()
+				|| slots[1].isTranslation();
+		MergeOptions mergeOptions = options.toMergeOptions(properties,
+				translate, top != null && bottom != null);
+		Merger merger = new Merger(".", mergeOptions);
+		return merger.mergeSubs(shift(top, options.getDelayTop()),
+				shift(bottom, options.getDelayBottom()));
 	}
 
-	public void setException(ExceptionDialog exception) {
-		this.exception = exception;
+	private static Srt shift(Srt srt, long millis) {
+		if (srt == null) {
+			return new Srt(null, new TreeMap<String, Entry>(), "UTF-8");
+		}
+		return srt.shift(millis);
 	}
 
-	public HelpPlayerDialog getHelpPlayer() {
-		return helpPlayer;
+	private void refresh() {
+		ScreenView screen = preview.getScreen();
+		screen.setStyle(options.getMode(), options.getTopColor(),
+				options.getBottomColor(), options.isKeepPosition(),
+				options.getSeparator(), options.getFontFamily(),
+				options.getFontSize(), options.getPlayerWidth());
+		DualSrt merged;
+		try {
+			merged = merge();
+		} catch (RuntimeException e) {
+			log.warn("Error merging the subtitles", e);
+			merged = null;
+		}
+		if (merged == null) {
+			preview.setCues(java.util.Collections.<DualSrt.Cue> emptyList(),
+					null);
+			preview.proposeFileName("", "");
+			return;
+		}
+		List<DualSrt.Cue> cues = merged.getCues();
+		String stats;
+		if (slots[0].getSrt() != null && slots[1].getSrt() != null) {
+			stats = I18N.getText("ui.stats", cues.size(),
+					Math.round(merged.getBilingualRatio() * 100));
+		} else {
+			stats = I18N.getText("ui.cues", cues.size());
+		}
+		preview.setCues(cues, stats);
+		preview.proposeFileName(proposedName(), options.getFormat()
+				.extension());
 	}
 
-	public HelpTimingDialog getHelpTiming() {
-		return helpTiming;
+	private String proposedName() {
+		String a = slots[0].getDisplayName();
+		String b = slots[1].getDisplayName();
+		if (a == null) {
+			a = b;
+		}
+		if (b == null) {
+			b = a;
+		}
+		String name = Merger.compareNames(a, b);
+		name = name.substring(0, name.lastIndexOf('.'));
+		// Never the name of an input file
+		for (SubtitleSlot slot : slots) {
+			File file = slot.getFile();
+			if (file != null && file.getName().equalsIgnoreCase(
+					name + options.getFormat().extension())) {
+				name += " " + I18N.getText("Merger.merged.text");
+			}
+		}
+		return name + options.getFormat().extension();
 	}
 
-	public HelpOutputDialog getHelpOutput() {
-		return helpOutput;
+	private void save() {
+		DualSrt merged = merge();
+		if (merged == null) {
+			return;
+		}
+		File folder = null;
+		for (SubtitleSlot slot : slots) {
+			if (folder == null && slot.getFile() != null) {
+				folder = slot.getFile().getAbsoluteFile().getParentFile();
+			}
+		}
+		if (folder == null) {
+			folder = new File(preferences.get(LAST_FOLDER,
+					System.getProperty("user.home")));
+		}
+		String name = preview.getFileName();
+		if (name.isEmpty()) {
+			name = proposedName();
+		}
+		JFileChooser chooser = new JFileChooser(folder);
+		chooser.setDialogTitle(I18N.getText("ui.saveMenu"));
+		chooser.setSelectedFile(new File(folder, name));
+		if (chooser.showSaveDialog(frame) != JFileChooser.APPROVE_OPTION) {
+			return;
+		}
+		File target = chooser.getSelectedFile();
+		if (target.exists() && JOptionPane.showConfirmDialog(frame,
+				I18N.getText("ui.overwrite", target.getName()),
+				I18N.getText("Window.name.text"),
+				JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+			return;
+		}
+		try {
+			merged.write(target.getAbsolutePath());
+			preview.setStatus(I18N.getText("ui.saved", target.getPath()));
+			log.info("Merged subtitle saved in {}", target);
+		} catch (IOException | RuntimeException e) {
+			log.warn("Error saving {}", target, e);
+			Alert.error(I18N.getText("ui.saveError", e.getMessage()));
+		}
 	}
 
-	public HelpTranslationDialog getHelpTranslation() {
-		return helpTranslation;
+	private void estimate() {
+		Srt top = slots[0].getSrt();
+		Srt bottom = slots[1].getSrt();
+		if (top == null || bottom == null) {
+			return;
+		}
+		long offset = Synchronizer.estimateOffset(
+				top.shift(options.getDelayTop()).getSubtitles(),
+				bottom.getSubtitles());
+		options.setDelayBottom(offset, I18N.getText("ui.estimated", offset));
+		scheduleRefresh();
 	}
 
-	public HelpSubtitlesDialog getHelpSubtitles() {
-		return helpSubtitles;
+	private void swap() {
+		SubtitleSlot.swap(slots[0], slots[1]);
+		options.swap();
+		preview.resetFileName();
+		inputChanged();
 	}
 
-	public void setHelpPlayer(HelpPlayerDialog helpPlayer) {
-		this.helpPlayer = helpPlayer;
+	// ------------------------------------------------------------- translation
+
+	/**
+	 * Translates the subtitle of the other card and puts the translation in
+	 * the given card.
+	 */
+	void translate(int index, String from, String to) {
+		if (!Translator.isConfigured(preferences)
+				&& !new TranslationDialog(frame, preferences).showDialog()) {
+			return;
+		}
+		if (!Translator.isConfigured(preferences)) {
+			return;
+		}
+		preferences.put("langFrom", from);
+		preferences.put("langTo", to);
+		SubtitleSlot source = slots[1 - index];
+		SubtitleSlot target = slots[index];
+		Srt srt = source.getSrt();
+		if (srt == null) {
+			return;
+		}
+		String sourceName = source.getDisplayName();
+		TranslationService service = Translator.createService(preferences);
+		int maxBatch = Integer
+				.parseInt(properties.getProperty("maxTranslationBatch"));
+		target.translating(sourceName);
+		inputChanged();
+		new SwingWorker<Srt, Void>() {
+			@Override
+			protected Srt doInBackground() {
+				return Srt.translate(srt, from, to, service, maxBatch);
+			}
+
+			@Override
+			protected void done() {
+				try {
+					target.translated(get(), translatedName(sourceName, to),
+							to);
+				} catch (InterruptedException e) {
+					Thread.currentThread().interrupt();
+				} catch (ExecutionException e) {
+					Throwable cause = e.getCause();
+					log.warn("Error translating", cause);
+					target.translationFailed(cause instanceof TranslationCanceled
+							? I18N.getText("ui.translationCanceled")
+							: I18N.getText("ui.translationError",
+									String.valueOf(cause.getMessage())));
+				}
+				preview.resetFileName();
+				inputChanged();
+			}
+		}.execute();
 	}
 
-	public void setHelpTiming(HelpTimingDialog helpTiming) {
-		this.helpTiming = helpTiming;
+	private static String translatedName(String sourceName, String language) {
+		String name = sourceName == null ? "" : sourceName;
+		int dot = name.lastIndexOf('.');
+		if (dot > 0) {
+			name = name.substring(0, dot);
+		}
+		return name + "." + language + ".srt";
 	}
 
-	public void setHelpOutput(HelpOutputDialog helpOutput) {
-		this.helpOutput = helpOutput;
-	}
+	// ------------------------------------------------------------- help
 
-	public void setHelpTranslation(HelpTranslationDialog helpTranslation) {
-		this.helpTranslation = helpTranslation;
-	}
-
-	public void setHelpSubtitles(HelpSubtitlesDialog helpSubtitles) {
-		this.helpSubtitles = helpSubtitles;
-	}
-
-	public KeyTranslationDialog getKeyTranslationDialog() {
-		return keyTranslationDialog;
-	}
-
-	public void setKeyTranslationDialog(
-			KeyTranslationDialog keyTranslationDialog) {
-		this.keyTranslationDialog = keyTranslationDialog;
-	}
-
-	public Menu getMenu() {
-		return menu;
-	}
-
-	public JButton getMergeButton() {
-		return mergeButton;
-	}
-
-	public String getLeftColor() {
-		return leftColor;
-	}
-
-	public void setLeftColor(String leftColor) {
-		this.leftColor = leftColor;
-	}
-
-	public String getRightColor() {
-		return rightColor;
-	}
-
-	public void setRightColor(String rightColor) {
-		this.rightColor = rightColor;
+	private void showHelp() {
+		JEditorPane text = new JEditorPane("text/html",
+				"<html><body style='width:420'>" + I18N.getText("ui.helpText")
+						+ "</body></html>");
+		text.setEditable(false);
+		text.setOpaque(false);
+		text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,
+				Boolean.TRUE);
+		JOptionPane.showMessageDialog(frame, text, I18N.getText("ui.help"),
+				JOptionPane.INFORMATION_MESSAGE);
 	}
 
 	/**
@@ -509,4 +632,5 @@ public class DualSub {
 			}
 		});
 	}
+
 }
