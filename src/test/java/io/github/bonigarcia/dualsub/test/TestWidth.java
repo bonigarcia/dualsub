@@ -20,8 +20,8 @@ import io.github.bonigarcia.dualsub.srt.SrtUtils;
 
 import java.io.IOException;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,7 +35,7 @@ public class TestWidth {
 
 	private static final Logger log = LoggerFactory.getLogger(TestWidth.class);
 
-	@Before
+	@BeforeEach
 	public void setup() throws IOException {
 		SrtUtils.init("624", "Tahoma", 17, true, true, ".", 50, false, null,
 				null);

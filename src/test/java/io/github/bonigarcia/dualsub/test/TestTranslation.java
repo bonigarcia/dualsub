@@ -23,7 +23,9 @@ import java.text.ParseException;
 import java.util.Properties;
 import java.util.prefs.Preferences;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,6 +48,15 @@ public class TestTranslation {
 
 	private static final Logger log = LoggerFactory
 			.getLogger(TestTranslation.class);
+
+	@BeforeEach
+	public void checkKey() {
+		// Translation tests need a real key for the translation service
+		Preferences preferences = Preferences.userNodeForPackage(DualSub.class);
+		Assumptions.assumeFalse(
+				preferences.get("googleTranslateKey", "").isEmpty(),
+				"No key for the translation service, skipping test");
+	}
 
 	@Test
 	public void testTranslation() {

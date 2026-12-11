@@ -16,7 +16,6 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
-import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
 import java.io.IOException;
@@ -24,7 +23,8 @@ import java.net.URL;
 import java.util.Enumeration;
 import java.util.Locale;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,22 +41,27 @@ public class TestLocale {
 	@Test
 	public void testLocale() throws IOException {
 		Enumeration<URL> classpath = Thread.currentThread()
-				.getContextClassLoader().getResources("");
-		File folder;
-		String[] ls;
-		String localeStr;
+				.getContextClassLoader().getResources("lang");
+		int count = 0;
 		while (classpath.hasMoreElements()) {
-			folder = new File(classpath.nextElement().getFile());
-			ls = folder.list();
+			File folder = new File(classpath.nextElement().getFile());
+			String[] ls = folder.list();
+			if (ls == null) {
+				continue;
+			}
 			for (String s : ls) {
-				if (s.startsWith(I18N.MESSAGES) && s.endsWith(".properties")
-						&& s.contains("_")) {
-					localeStr = s.substring(s.indexOf("_") + 1, s.indexOf("."));
-					Locale locale = new Locale(localeStr);
+				if (s.startsWith("messages_") && s.endsWith(".properties")) {
+					String localeStr = s.substring(s.indexOf("_") + 1,
+							s.indexOf("."));
+					Locale locale = Locale.forLanguageTag(localeStr);
 					log.info(s + " " + locale);
+					Assertions.assertFalse(locale.getLanguage().isEmpty(),
+							"Wrong locale in " + s);
+					count++;
 				}
 			}
 		}
+		Assertions.assertTrue(count > 0, "No localized messages found");
 	}
 
 }

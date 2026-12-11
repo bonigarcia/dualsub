@@ -29,10 +29,10 @@ import java.text.ParseException;
 import java.util.Date;
 import java.util.Properties;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,7 +50,7 @@ public class TestSrt {
 	private Srt srtEs;
 	private Merger merger;
 
-	@Before
+	@BeforeEach
 	public void setup() throws IOException {
 		String srtEnFile = "Game of Thrones 1x01 - Winter Is Coming (English).srt";
 		String srtEsFile = "Game of Thrones 1x01 - Winter Is Coming (Spanish).srt";
@@ -70,17 +70,17 @@ public class TestSrt {
 				Charset.ISO88591, 0, false, true);
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testReadSrt() throws IOException {
 		log.info("srtEnFile size=" + srtEn.getSubtitles().size());
 		log.info("srtEsFile size=" + srtEs.getSubtitles().size());
 
-		Assert.assertEquals(srtEn.getSubtitles().size(), srtEs.getSubtitles()
+		Assertions.assertEquals(srtEn.getSubtitles().size(), srtEs.getSubtitles()
 				.size());
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testTime() throws ParseException {
 		String line1 = "01:27:40,480 --> 01:26:56,260";
@@ -98,19 +98,19 @@ public class TestSrt {
 		log.info(end1 + " " + end1.getTime());
 		log.info(end2 + " " + end2.getTime());
 
-		Assert.assertTrue(init1.getTime() > init2.getTime());
+		Assertions.assertTrue(init1.getTime() > init2.getTime());
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testMergedFileName() {
 		String mergedFileName = merger.getMergedFileName(srtEs, srtEn);
 		log.info(mergedFileName);
-		Assert.assertEquals("." + File.separator
+		Assertions.assertEquals("." + File.separator
 				+ "Game of Thrones 1x01 - Winter Is Coming.srt", mergedFileName);
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testCompleteSrtISO88591() throws ParseException, IOException {
 		DualSrt dualSrt = merger.mergeSubs(srtEs, srtEn);
@@ -120,7 +120,7 @@ public class TestSrt {
 		new File(mergedFileName).delete();
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testCompleteSrtUTF8() throws ParseException, IOException {
 		DualSrt dualSrt = merger.mergeSubs(srtEs, srtEn);

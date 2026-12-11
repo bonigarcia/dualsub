@@ -28,9 +28,9 @@ import java.io.InputStream;
 import java.text.ParseException;
 import java.util.Properties;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -47,7 +47,7 @@ public class TestSynchronization {
 
 	private Properties properties;
 
-	@Before
+	@BeforeEach
 	public void setup() throws IOException {
 		properties = new Properties();
 		InputStream inputStream = Thread.currentThread()
@@ -80,8 +80,8 @@ public class TestSynchronization {
 		// dualSrt2.writeSrt(mergedFileName2, Charset.ISO88591,
 		// merger.isTranslate(), merger.isMerge());
 
-		Assert.assertEquals(dualSrt1.size(), dualSrt2.size());
-		Assert.assertEquals(mergedFileName1, mergedFileName2);
+		Assertions.assertEquals(dualSrt1.size(), dualSrt2.size());
+		Assertions.assertEquals(mergedFileName1, mergedFileName2);
 	}
 
 	@Test

@@ -40,7 +40,8 @@ import javax.swing.JTextPane;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
-import org.markdown4j.Markdown4jProcessor;
+import org.commonmark.parser.Parser;
+import org.commonmark.renderer.html.HtmlRenderer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -184,7 +185,8 @@ public class AboutDialog extends JDialog {
 			String allLines = "";
 			while (line != null) {
 				if (isHtml) {
-					line = new Markdown4jProcessor().process(line);
+					line = HtmlRenderer.builder().build()
+							.render(Parser.builder().build().parse(line));
 				} else {
 					line += "\r\n";
 				}

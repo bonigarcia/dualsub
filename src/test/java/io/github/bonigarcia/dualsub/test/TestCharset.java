@@ -21,9 +21,9 @@ import io.github.bonigarcia.dualsub.util.Charset;
 import java.io.IOException;
 import java.io.InputStream;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.SAXException;
@@ -39,7 +39,7 @@ public class TestCharset {
 	private static final Logger log = LoggerFactory
 			.getLogger(TestCharset.class);
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testCharsetGoT() throws IOException, SAXException {
 		String gotEnFile = "Game of Thrones 1x01 - Winter Is Coming (English).srt";
@@ -51,12 +51,12 @@ public class TestCharset {
 				.getResourceAsStream(gotEnFile);
 
 		log.info(Charset.detect(isEnFile));
-		Assert.assertEquals(Charset.UTF8, Charset.detect(isEnFile));
+		Assertions.assertEquals(Charset.UTF8, Charset.detect(isEnFile));
 		log.info(Charset.detect(isEsFile));
-		Assert.assertEquals(Charset.ISO88591, Charset.detect(isEsFile));
+		Assertions.assertEquals(Charset.ISO88591, Charset.detect(isEsFile));
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testCharsetBB() throws IOException, SAXException {
 		String bbEn = "Breaking Bad 5x09 - Blood Money (English).srt";
@@ -68,12 +68,12 @@ public class TestCharset {
 				.getResourceAsStream(bbEn);
 
 		log.info(Charset.detect(isEnFile));
-		Assert.assertEquals(Charset.UTF8, Charset.detect(isEnFile));
+		Assertions.assertEquals(Charset.UTF8, Charset.detect(isEnFile));
 		log.info(Charset.detect(isEsFile));
-		Assert.assertEquals(Charset.ISO88591, Charset.detect(isEsFile));
+		Assertions.assertEquals(Charset.ISO88591, Charset.detect(isEsFile));
 	}
 
-	@Ignore
+	@Disabled
 	@Test
 	public void testCharsetSH() throws IOException {
 		String fileStr1 = "Sherlock 3x01 - The Empty Hearse (English).srt";
