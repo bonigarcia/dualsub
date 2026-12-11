@@ -1,0 +1,128 @@
+name: release
+
+# Builds the installers (Windows, macOS, Linux) and the executable JAR.
+# Pushing a tag like v2.0.0 creates a draft GitHub release with all of them.
+# It can also be run manually (Actions > release > Run workflow) to get the
+# installers as workflow artifacts, without creating any release.
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version for the installers (numbers only, e.g. 2.0.0)'
+        required: true
+        default: '2.0.0'
+
+permissions:
+  contents: write
+
+env:
+  MAIN_CLASS: io.github.bonigarcia.dualsub.gui.DualSub
+  JAVA_MODULES: java.base,java.desktop,java.net.http,java.prefs,java.sql,java.logging,jdk.unsupported,jdk.crypto.ec,jdk.charsets,jdk.localedata,jdk.accessibility
+  JLINK_OPTIONS: --strip-debug --no-man-pages --no-header-files --strip-native-commands
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            type: deb
+            icon: src/packaging/dualsub.png
+            extra: --linux-shortcut --linux-menu-group AudioVideo --linux-app-category video
+          - os: windows-latest
+            type: msi
+            icon: src/packaging/dualsub.ico
+            extra: --win-menu --win-shortcut --win-dir-chooser --win-upgrade-uuid 3f5d2a8e-6c1b-4f0e-9a7d-2b8c4e6f1a90
+          - os: macos-latest
+            type: dmg
+            icon: src/packaging/dualsub.icns
+            extra: --mac-package-name DualSub
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Version
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build JAR
+        shell: bash
+        run: |
+          mvn -B -DskipTests package
+          mkdir -p staging dist
+          cp target/*-jar-with-dependencies.jar staging/dualsub.jar
+          cp staging/dualsub.jar "dist/dualsub-$VERSION.jar"
+
+      - name: Install packaging tools (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fakeroot
+
+      - name: Install WiX (Windows)
+        if: runner.os == 'Windows'
+        run: choco install wixtoolset --version 3.14.1 -y --no-progress
+
+      - name: Build installer
+        shell: bash
+        run: |
+          jpackage --type ${{ matrix.type }} \
+            --input staging --main-jar dualsub.jar --main-class "$MAIN_CLASS" \
+            --name DualSub --app-version "$VERSION" \
+            --vendor "Boni Garcia" --copyright "Copyright (C) 2014-2026 Boni Garcia" \
+            --description "Merge two subtitles in a single file" \
+            --about-url https://bonigarcia.dev/dualsub/ \
+            --license-file LICENSE --icon ${{ matrix.icon }} \
+            --add-modules "$JAVA_MODULES" --jlink-options "$JLINK_OPTIONS" \
+            ${{ matrix.extra }} --dest dist
+
+      - name: Portable ZIP (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          jpackage --type app-image \
+            --input staging --main-jar dualsub.jar --main-class "$MAIN_CLASS" \
+            --name DualSub --app-version "$VERSION" --vendor "Boni Garcia" \
+            --icon ${{ matrix.icon }} \
+            --add-modules "$JAVA_MODULES" --jlink-options "$JLINK_OPTIONS" \
+            --dest portable
+          cd portable && 7z a "../dist/DualSub-$VERSION-windows-portable.zip" DualSub
+
+      - name: Keep only one copy of the JAR
+        if: runner.os != 'Linux'
+        shell: bash
+        run: rm -f dist/*.jar
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dualsub-${{ runner.os }}
+          path: dist/*
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --draft --title "DualSub ${GITHUB_REF_NAME#v}" --generate-notes
