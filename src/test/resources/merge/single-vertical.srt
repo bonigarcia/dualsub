@@ -17,5 +17,5 @@ Solo a la derecha
 5
 00:00:33,000 --> 00:00:43,000
 Subtitles translated by DualSub
-http://bonigarcia.github.io/dualsub/
+https://bonigarcia.dev/dualsub/
 

@@ -27,5 +27,5 @@
 6
 00:00:33,000 --> 00:00:43,000
 Subtitles merged by DualSub
-http://bonigarcia.github.io/dualsub/
+https://bonigarcia.dev/dualsub/
 
