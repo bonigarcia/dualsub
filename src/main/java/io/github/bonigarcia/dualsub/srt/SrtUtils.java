@@ -49,6 +49,7 @@ public class SrtUtils {
 
 	private Font font;
 	private FontMetrics fontMetrics;
+	private TextMeasurer measurer;
 	private float maxWidth;
 	private float separatorWidth;
 	private float spaceWidth;
@@ -84,11 +85,28 @@ public class SrtUtils {
 				+ " fontSize " + fontSize + " space " + space + " separator "
 				+ separator + " separatorChar " + separatorChar + " guard "
 				+ guard);
+		Font font = new Font(fontFamily, Font.PLAIN, fontSize);
+		FontMetrics fontMetrics = Toolkit.getDefaultToolkit()
+				.getFontMetrics(font);
+		init(maxWidth, fontMetrics::stringWidth, space, separator,
+				separatorChar, guard, horizontal, leftColor, rightColor);
 		SrtUtils srtUtils = getSingleton();
-		srtUtils.font = new Font(fontFamily, Font.PLAIN, fontSize);
+		srtUtils.font = font;
+		srtUtils.fontMetrics = fontMetrics;
+	}
+
+	/**
+	 * Initializes the merge settings using a custom text measurer (instead of
+	 * the metrics of an AWT font).
+	 */
+	public static void init(String maxWidth, TextMeasurer measurer,
+			boolean space, boolean separator, String separatorChar, int guard,
+			boolean horizontal, String leftColor, String rightColor) {
+		SrtUtils srtUtils = getSingleton();
+		srtUtils.font = null;
+		srtUtils.fontMetrics = null;
+		srtUtils.measurer = measurer;
 		srtUtils.maxWidth = Float.parseFloat(maxWidth) - guard;
-		srtUtils.fontMetrics = Toolkit.getDefaultToolkit().getFontMetrics(
-				srtUtils.font);
 		srtUtils.simpleDateFormat = new SimpleDateFormat("HH:mm:ss,SSS");
 		srtUtils.separator = separator ? separatorChar : "";
 		srtUtils.padding = space ? SrtUtils.SPACE : SrtUtils.HARD_SPACE;
@@ -119,8 +137,7 @@ public class SrtUtils {
 	}
 
 	public static int getWidth(String message) {
-		final int width = SrtUtils.getSingleton().fontMetrics
-				.stringWidth(message);
+		final int width = SrtUtils.getSingleton().measurer.width(message);
 		log.debug("getWidth " + message + " " + width);
 		return width;
 	}

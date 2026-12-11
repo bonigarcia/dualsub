@@ -1,0 +1,6570 @@
+1
+00:01:00,060 --> 00:01:01,930
+
+DJANGO
+
+2
+00:01:01,965 --> 00:01:04,300
+
+DJANGO DESENCADENADO
+
+3
+00:03:40,500 --> 00:03:44,340
+
+Dos años antes de la Guerra Civil...
+
+4
+00:03:45,780 --> 00:03:49,333
+
+...en algún lugar de Texas.
+
+5
+00:03:54,317 --> 00:03:56,866
+- Whoa.
+
+
+6
+00:04:03,160 --> 00:04:04,332
+Whoa.
+
+
+7
+00:04:18,759 --> 00:04:21,979
+Who's that stumblin' around in the dark?
+¿Quién está deambulando en la oscuridad?
+
+8
+00:04:22,137 --> 00:04:25,926
+State your business or prepare to get winged!
+¡Diga qué quiere o prepárese para una bienvenida!
+
+9
+00:04:26,099 --> 00:04:31,196
+Calm yourselves, gentlemen. I mean you no harm.
+Cálmense caballeros, no tengo malas intenciones.
+
+10
+00:04:31,354 --> 00:04:36,201
+I'm simply a fellow weary traveler. Whoa, boy.
+Soy simplemente un hombre cansado viajando.
+
+11
+00:04:37,527 --> 00:04:39,327
+Good cold evening, gentlemen.
+Buenas y frías noches, caballeros...
+
+12
+00:04:39,362 --> 00:04:45,610
+I'm looking for a pair of slave traders that go by the name of the Speck Brothers. Might that be you?
+...estoy buscando un par de traficantes de esclavos... ...que llevan el nombre de los hermanos Speck. ¿Tal vez podrían ser ustedes?
+
+13
+00:04:46,723 --> 00:04:49,716
+- Who wants to know? - Well, I do.
+¿Quién quiere saberlo? Bueno, yo.
+
+14
+00:04:49,754 --> 00:04:52,634
+I'm Dr. King Schultz. This is my horse, Fritz.
+Soy el Dr. King Schultz. Este es mi caballo, Fritz.
+
+15
+00:04:52,959 --> 00:04:58,487
+- What kinda doctor? - Dentist. Now, are you the Speck Brothers?
+¿Qué clase de Doctor? Dentista. Ahora, ¿son ustedes los hermanos Speck...
+
+16
+00:04:58,496 --> 00:05:07,638
+And did you purchase those men at the Greenville slave auction? - So what? - So I wish to parley with you. - Speak English. Oh, I'm sorry.
+...que compraron esos hombres en una subasta de esclavos en Greenville? ¿Y qué? Entonces quisiera parlamentar con ustedes. Hable en inglés. Lo siento.
+
+17
+00:05:07,759 --> 00:05:10,031
+Please forgive me. It is a second language.
+Por favor, discúlpenme, este es mi segundo idioma.
+
+18
+00:05:10,156 --> 00:05:16,059
+Now, amongst your inventory, I've been led to believe, is a specimen I'm keen to acquire.
+Dentro de su inventario, me han informado... ...que hay un ejemplar que estoy interesado en adquirir.
+
+19
+00:05:16,136 --> 00:05:18,180
+Hello, you poor devils!
+¡Hola, pobres diablos!
+
+20
+00:05:18,818 --> 00:05:25,080
+Is there one amongst you who was formerly a resident of the Carrucan plantation?
+¿Entre ustedes hay alguien que fue habitante de la Plantación Carrucan?
+
+21
+00:05:25,815 --> 00:05:28,815
+I'm from the Carrucan plantation.
+Yo soy de la Plantación Carrucan.
+
+22
+00:05:29,557 --> 00:05:31,322
+Who said that?
+¿Quién dijo eso?
+
+23
+00:06:18,227 --> 00:06:19,998
+What's your name?
+¿Cuál es tu nombre?
+
+24
+00:06:23,800 --> 00:06:25,666
+Django.
+Django.
+
+25
+00:06:25,844 --> 00:06:28,704
+Then you are exactly the one I'm looking for.
+Eres exactamente a quien estoy buscando.
+
+26
+00:06:30,426 --> 00:06:32,720
+Do you know who the Brittle Brothers are?
+¿Conoces a los hermanos Brittle?
+
+27
+00:06:36,313 --> 00:06:38,184
+Who are they?
+¿Quiénes son?
+
+28
+00:06:39,645 --> 00:06:41,736
+Big John.
+Big John...
+
+29
+00:06:42,152 --> 00:06:44,025
+Ellis.
+...Ellis...
+
+30
+00:06:44,719 --> 00:06:48,819
+Roger. Sometime they call him Lil Raj.
+...y Roger, que a veces lo llaman Little Rush.
+
+31
+00:06:50,006 --> 00:06:52,420
+They was overseers at the Carrucan plantation.
+Eran capataces en la Plantación Carrucan.
+
+32
+00:06:52,477 --> 00:06:53,660
+Not anymore.
+Ya no lo son.
+
+33
+00:06:56,750 --> 00:06:57,977
+Tell me...
+Dime...
+
+34
+00:06:58,376 --> 00:07:04,012
+...if you were to see any of these three gentlemen again, - would you recognize them? - Hey.
+...si los llegaras a ver de nuevo, ¿los reconocerías? ¡Oiga!
+
+35
+00:07:04,174 --> 00:07:22,139
+- Stop talkin' to him like that. - Like what? Like that. My good man, I'm simply trying to ascertain... Speak English, goddamn it. Everybody calm down. I'm simply a customer trying to conduct a transaction. I don't care. No sale. Now, off with ya.
+Deje de hablarle así. ¿Cómo? ¡Así! Mi buen hombre, sólo estoy tratando de cerciorarme-- Hable inglés, maldita sea. Cálmense todos... ...sólo soy un simple cliente tratando de hacer una transacción. No me interesa. No está a la venta. ¡Ahora, váyase!
+
+36
+00:07:22,150 --> 00:07:25,561
+Don't be ridiculous. Of course they're for sale.
+No sea ridículo, claro que están en venta.
+
+37
+00:07:25,734 --> 00:07:27,455
+Move it.
+Lárguese.
+
+38
+00:07:27,575 --> 00:07:36,728
+My good man, did you simply get carried away with your dramatic gesture or are you pointing your weapon at me with lethal intention?
+Mi buen amigo, ¿podría simplemente dejar a un lado ese gesto dramático... ...o me está apuntando con su arma con verdaderas intenciones de matarme?
+
+39
+00:07:37,530 --> 00:07:39,930
+Last chance, fancy pants.
+Última advertencia, pantaloncitos.
+
+40
+00:07:40,796 --> 00:07:43,221
+Oh, very well.
+Muy bien.
+
+41
+00:08:11,992 --> 00:08:14,514
+I'm sorry to put a bullet in your beast,
+Lamento haberle disparado a su caballo...
+
+42
+00:08:14,533 --> 00:08:16,655
+but I didn't want you to do anything rash
+...pero no quería que hiciera algo precipitado...
+
+43
+00:08:16,663 --> 00:08:22,549
+before you had a moment to come to your senses. You goddamn son of a bitch!
+...antes de que tuviera un momento para recapacitar. ¡Maldito hijo de perra!
+
+44
+00:08:22,569 --> 00:08:25,510
+- You shot Roscoe! - Well...
+¡Le disparó a Roscoe!
+
+45
+00:08:25,672 --> 00:08:30,274
+And you killed Ace! I only shot your brother once he threatened to shoot me.
+¡Y mató a Ace! Le disparé a su hermano después de que amenazara con dispararme.
+
+46
+00:08:30,290 --> 00:08:45,606
+And I do believe I have... one, two, three, four... ...five witnesses who can attest to that fact. - Damn leg's busted! - No doubt. Now, if you could keep your caterwauling down to a minimum, I'd like to finish my line of inquiry with young Django.
+Y creo que tengo... ...uno, dos, tres, cuatro... ...cinco testigos, que pueden dar fe de ese hecho. ¡Me rompió la pierna, maldita sea! Sin dudas. Ahora, si pudiera dejar de gritar por un minuto... ...me gustaría terminar mi averiguación con el joven Django.
+
+47
+00:08:49,612 --> 00:08:57,127
+- God-fuckin'-damn it! - As I was saying... ...if you were to see the Brittle Brothers again, you could recognize 'em?
+¡Cielos, maldito sea! Como decía... ...si los llegaras a ver de nuevo, ¿podrías reconocerlos?
+
+48
+00:08:57,620 --> 00:08:59,327
+Yeah.
+Si.
+
+49
+00:08:59,466 --> 00:09:04,948
+Sold American! So, Mr. Speck? Mr. Speck? How much for young Django here?
+¡Esclavo vendido! Entonces, Sr. Speck... ...¿en cuánto vende al joven Django?
+
+50
+00:09:10,216 --> 00:09:12,833
+That iron is nasty business.
+Esto es bastante denigrante.
+
+51
+00:09:18,058 --> 00:09:20,622
+Oh, could you hold this for a moment?
+¿Podrías sostener esto un momento?
+
+52
+00:09:22,312 --> 00:09:25,846
+Thank you. Django? Get up on that horse.
+Gracias. Django, sube a ese caballo.
+
+53
+00:09:26,024 --> 00:09:32,211
+Also, if I were you, I'd take that winter coat the dear departed Speck left behind.
+Y si fuera tú, agarraría el abrigo que deja el difunto Sr. Speck.
+
+54
+00:09:45,997 --> 00:09:50,007
+Nigger! Don't you touch my brother's coat.
+Negro, no te atrevas a tocar el abrigo de mi hermano.
+
+55
+00:10:00,683 --> 00:10:05,610
+Goddamn it! Oh!
+¡Maldita sea!
+
+56
+00:10:07,273 --> 00:10:14,835
+One hundred... ten... 20... ...and five...
+110... ...25...
+
+57
+00:10:15,698 --> 00:10:21,997
+...for young Django here. And since he won't be needing it anymore, I'd like to purchase your brother's nag.
+...por el joven Django. Y como no lo necesitará más, me gustaría comprar el jamelgo de su hermano.
+
+58
+00:10:22,580 --> 00:10:27,541
+Also, Mr. Speck, I'm afraid I will require a bill of sale.
+Además, Sr. Speck, como soy desconfiado necesitaré un comprobante.
+
+59
+00:10:27,592 --> 00:10:29,303
+Do you have one?
+¿Tiene uno?
+
+60
+00:10:29,462 --> 00:10:32,375
+- You go to hell, dentist.
+¡Vete al infierno, dentista!
+
+61
+00:10:32,549 --> 00:10:34,540
+I thought not.
+No lo creo.
+
+62
+00:10:34,717 --> 00:10:38,210
+No worries. I come prepared.
+No se preocupe. Vine preparado.
+
+63
+00:10:42,559 --> 00:10:44,248
+Thank you.
+Gracias.
+
+64
+00:10:44,310 --> 00:10:48,406
+This will serve nicely as a bill of sale.
+Esto servirá perfectamente como un comprobante de venta.
+
+65
+00:11:00,243 --> 00:11:01,233
+Whoa.
+
+
+66
+00:11:05,415 --> 00:11:08,874
+Now, as to you poor devils.
+Ahora en cuanto a ustedes, pobres diablos...
+
+67
+00:11:09,043 --> 00:11:14,184
+So, as I see it, when it comes to the subject of what to do next,
+...como yo lo veo, en lo que respecta a qué harán a continuación...
+
+68
+00:11:14,257 --> 00:11:24,530
+you gentlemen have two choices. One: Once I'm gone, you could lift that beast off the remaining Speck, then carry him to the nearest town.
+...tienen dos opciones. Una: una vez que me retire, pueden ayudar al Sr. Speck... ...y llevarlo al pueblo más cercano.
+
+69
+00:11:24,613 --> 00:11:28,277
+Which would be at least 37 miles back the way you came.
+Que está al menos a unos 60 kilómetros de donde vienen.
+
+70
+00:11:28,396 --> 00:11:40,567
+Or two: You could unshackle yourselves, take that rifle, put a bullet in his head, bury the two of them deep, and then make your way to a more enlightened area of this country.
+O dos: ...pueden desatarse ustedes mismos... ...tomar el rifle, asesinarlo, enterrar a ambos muy profundo... ...y luego mudarse a una ciudad más liberal de este país.
+
+71
+00:11:41,485 --> 00:11:42,825
+Choice is yours.
+Es su elección.
+
+72
+00:11:42,899 --> 00:11:50,461
+Oh, and on the off chance there are any astronomy aficionados amongst you, the North Star is that one.
+Y en caso que haya algún aficionado a la astronomía entre ustedes... ...la estrella del norte es esa.
+
+73
+00:11:51,920 --> 00:11:55,083
+Ta-ta.
+
+
+74
+00:12:09,896 --> 00:12:13,992
+Now wait a minute, fellas. Let's talk about this!
+Esperen un minuto, amigos, hablemos de esto.
+
+75
+00:12:17,531 --> 00:12:21,037
+You gotta be reasonable in a situation like this!
+Hay que ser razonables en una situación como esta.
+
+76
+00:12:22,240 --> 00:12:29,246
+I'm not a bad guy. I'm just doin' my job! Blueberry, didn't I give you my last apple?
+¡No soy un mal tipo, sólo hago mi trabajo! Blueberry, ¿no te di mi última manzana?
+
+77
+00:12:29,415 --> 00:12:34,654
+Tell you what, boys: Take me to the doc in El Paso, - I'll get you your freedom.
+Escúchenme, muchachos, llévenme a Little Duck en El Paso y los liberaré.
+
+78
+00:12:34,754 --> 00:12:38,509
+- No. No, please...
+No. No, por favor.
+
+79
+00:13:23,845 --> 00:13:30,015
+All right, now. I'd like you to take two of these tonight... - ...and then in the morning...
+Muy bien, tomarás dos de estas en la noche... ...y luego en la mañana--
+
+80
+00:13:31,894 --> 00:13:33,692
+That's a nigger on a horse.
+¿Es un negro a caballo?
+
+81
+00:13:59,297 --> 00:14:04,569
+What's everybody staring at? They ain't never seen no nigger on a horse before.
+¿Por qué todos se quedan mirándonos? Nunca habían visto a un negro a caballo antes.
+
+82
+00:14:16,064 --> 00:14:17,054
+Whoa.
+
+
+83
+00:14:27,116 --> 00:14:29,278
+Good morning, innkeeper!
+¡Buenos días, tabernero!
+
+84
+00:14:30,453 --> 00:14:45,113
+Two beers for two weary travelers. It's still a bit early. We won't be open for another hour. By then, we'll be servin' breakfast. Whoa, whoa, whoa, whoa... what the hell you think you're doing, boy?
+Dos cervezas para dos viajeros agotados. Es un poco temprano aún. No abriremos hasta dentro de una hora. Para entonces, estaremos sirviendo el desayuno. ¿Qué demonios crees que hace, amigo?
+
+85
+00:14:45,176 --> 00:14:47,471
+Get that nigger outta here!
+¡Saca a ese negro de aquí!
+
+86
+00:14:50,807 --> 00:15:00,180
+Help! Help! - Innkeeper! Remember, get the sheriff, not the marshal. Sheriff! Help!
+¡Ayuda! ¡Ayuda! ¡Tabernero! Recuerde buscar al Comisario, no al Alguacil.
+
+87
+00:15:00,358 --> 00:15:02,106
+Alas.
+Al fin.
+
+88
+00:15:03,361 --> 00:15:06,397
+Now we must act as our own bartender.
+Ahora debemos ser nuestro propio camarero.
+
+89
+00:15:08,324 --> 00:15:10,065
+Sit down, my boy.
+Siéntate, hijo.
+
+90
+00:15:19,752 --> 00:15:22,631
+- What kind of dentist are you?
+¿Qué clase de dentista eres?
+
+91
+00:15:23,464 --> 00:15:28,126
+Despite that cart, I haven't practiced dentistry in five years.
+A pesar de tener esa carreta, no he practicado en cinco años.
+
+92
+00:15:32,682 --> 00:15:35,982
+But these days, I practice a new profession...
+En estos días, tengo una nueva profesión.
+
+93
+00:15:38,187 --> 00:15:40,441
+...bounty hunter.
+Cazarrecompensas.
+
+94
+00:15:46,154 --> 00:15:49,745
+Do you know what a bounty hunter is? No.
+- ¿Sabes lo que es? - No.
+
+95
+00:15:49,810 --> 00:15:51,113
+Well...
+Bueno...
+
+96
+00:15:52,646 --> 00:15:56,862
+...the way the slave trade deals in human lives for cash,
+Así como la esclavitud intercambia humanos por efectivo...
+
+97
+00:15:56,939 --> 00:15:59,383
+a bounty hunter deals in corpses.
+...un cazarrecompensas lo hace con cadáveres.
+
+98
+00:15:59,542 --> 00:16:01,761
+Hat
+
+
+99
+00:16:05,506 --> 00:16:07,042
+Prost.
+Salud.
+
+100
+00:16:15,224 --> 00:16:17,961
+The state places a bounty on a man's head.
+El Estado ofrece una recompensa por la cabeza de un hombre...
+
+101
+00:16:18,060 --> 00:16:27,860
+I track that man, I find that man, I kill that man. After I've killed him, I transport that man's corpse back to the authorities. Sometimes that's easier said than done.
+...yo lo persigo, lo encuentro y lo mato... ...luego de haberlo matado, llevo el cuerpo a las autoridades... ...y a veces es más fácil decirlo que hacerlo...
+
+102
+00:16:27,904 --> 00:16:30,769
+I show that corpse to the authorities, proving yes, indeed,
+...les muestro el cadáver, para probar, efectivamente...
+
+103
+00:16:30,784 --> 00:16:35,746
+I truly have killed him, at which point the authorities pay me the bounty.
+...que en verdad lo he matado, por lo cual me pagan la recompensa.
+
+104
+00:16:35,836 --> 00:16:39,695
+So, like slavery, it's a flesh for cash business.
+Así, como la esclavitud, es un negocio de carne por efectivo.
+
+105
+00:16:40,875 --> 00:16:42,482
+What's a bounty?
+¿Qué es una recompensa?
+
+106
+00:16:45,671 --> 00:16:50,828
+It's like a reward. You kill people? And they give you a reward?
+Es como un premio. ¿Matas gente y te dan un premio?
+
+107
+00:16:50,843 --> 00:16:54,082
+Certain people, yeah. Bad people?
+A cierta gente, sí. ¿Gente mala?
+
+108
+00:16:54,180 --> 00:16:58,151
+Ah! Badder they are, bigger the reward.
+¡Mientras más malos sean, más grande será la recompensa!
+
+109
+00:16:58,309 --> 00:17:00,596
+Which brings me to you.
+Lo cual me trae a ti.
+
+110
+00:17:00,770 --> 00:17:05,014
+And I must admit, I'm at a bit of a quandary when it comes to you.
+Y debo admitir que no sé qué hacer cuando se trata de ti.
+
+111
+00:17:05,191 --> 00:17:07,603
+On one hand, I despise slavery.
+Por un lado, desprecio la esclavitud.
+
+112
+00:17:07,777 --> 00:17:14,440
+On the other hand, I need your help. If you're not in a position to refuse, all the better.
+Por el otro... ...necesito tu ayuda, y mejor si no estás en posición de rechazarlo.
+
+113
+00:17:15,251 --> 00:17:20,381
+So, for the time being, I'm gonna make this slavery malarkey work to my benefit.
+Por ahora, haré que estas bobadas de la esclavitud funcionen para mí.
+
+114
+00:17:20,540 --> 00:17:25,868
+Still, having said that, I feel guilty.
+Aun así, habiendo dicho eso... ...me siento culpable.
+
+115
+00:17:26,847 --> 00:17:32,393
+So, I would like the two of us to enter into an agreement.
+Entonces... ...me gustaría que lleguemos a un acuerdo.
+
+116
+00:17:39,183 --> 00:17:41,846
+I'm looking for the Brittle Brothers.
+Estoy buscando a los Hermanos Brittle.
+
+117
+00:17:45,690 --> 00:17:52,311
+However, at this endeavor, I'm at a slight disadvantage insofar as I don't know what they look like.
+Sin embargo, llegando a este punto, estoy un poco en desventaja... ...debido a que no sé qué aspecto tienen.
+
+118
+00:17:53,573 --> 00:17:56,452
+But you do. Don't ya?
+Pero tú sí, ¿verdad?
+
+119
+00:17:56,617 --> 00:17:58,866
+I know what they look like all right.
+Sé qué aspecto tienen, ¿de acuerdo?
+
+120
+00:17:58,995 --> 00:18:02,488
+Good. So here's my agreement.
+Bien. Este es mi trato.
+
+121
+00:18:02,665 --> 00:18:06,090
+- You travel with me until we find them. - Where we goin?
+Viajas conmigo hasta que los encontremos. ¿Adónde vamos?
+
+122
+00:18:06,252 --> 00:18:11,208
+I hear at least two of them are overseeing up in Gatlinburg, but I don't know where.
+Sé que al menos dos de ellos fueron vistos en Gatlinburg, pero no sé dónde.
+
+123
+00:18:11,244 --> 00:18:21,102
+That means we visit every plantation in Gatlinburg till we find 'em. And when we find them, you point them out, and I kill them.
+Visitaremos todos los sembrados allí, hasta que los encontremos. Y cuando lo hagamos... ...¡tú los señalas y yo los mato!
+
+124
+00:18:22,143 --> 00:18:34,281
+You do that, I agree to give you your freedom, $25 per Brittle Brother. That's $75. And, as if on cue, here comes the sheriff.
+Si lo haces, te doy la libertad... ...25 dólares por cada hermano Brittle, son 75 dólares... ...y, como si fuera a propósito, aquí viene el alguacil.
+
+125
+00:18:41,374 --> 00:18:47,699
+OK, boys. Fun's over. Come on out.
+De acuerdo, chicos, se terminó la diversión. Salgan.
+
+126
+00:18:49,587 --> 00:18:54,258
+- All right, folks, calm down.
+Bueno, amigos, con calma.
+
+127
+00:18:55,063 --> 00:18:56,924
+Go about your business.
+Cada quien atienda lo suyo.
+
+128
+00:18:57,720 --> 00:19:00,098
+These jokers will be gone soon.
+Los chistosos se irán pronto.
+
+129
+00:19:02,029 --> 00:19:07,474
+Now, why y'all wanna come into my town and start trouble?
+Ahora... ...¿por qué vienen a mi pueblo a ocasionar problemas...
+
+130
+00:19:07,578 --> 00:19:10,890
+And scare all these nice people.
+...y asustar a esta buena gente?
+
+131
+00:19:12,068 --> 00:19:14,847
+You ain't got nothing better to do
+¿No tienen nada mejor que hacer...
+
+132
+00:19:14,904 --> 00:19:21,236
+than to come into Bill Sharp's town and show your ass?
+...que venir al pueblo de Bill Sharp... ...y mostrar sus traseros?
+
+133
+00:19:28,876 --> 00:19:32,790
+- What'd you just do to our sheriff?
+¿Qué le hicieron a nuestro comisario?
+
+134
+00:19:44,100 --> 00:19:46,444
+Now you can get the marshal.
+Ahora sí puedes buscar al alguacil.
+
+135
+00:19:47,937 --> 00:19:50,281
+Marshal! Marshal!
+¡Alguacil, alguacil!
+
+136
+00:19:50,411 --> 00:19:54,449
+- Should we wait inside? - Can we just leave? After you.
+¿Esperamos adentro? ¿No podemos irnos? Después de ti.
+
+137
+00:19:56,426 --> 00:20:00,739
+Move that buckboard a long ways across the street from the saloon.
+¡Muevan ese carro por la calle hasta la taberna!
+
+138
+00:20:00,908 --> 00:20:03,787
+I want six men, six rifles behind it.
+Quiero seis hombres armados detrás.
+
+139
+00:20:03,953 --> 00:20:08,632
+I want two men, two rifles up on this roof. Two men, two rifles on that roof.
+Quiero dos hombres armados en este techo... ...y dos hombres en ese techo.
+
+140
+00:20:08,667 --> 00:20:11,761
+All the barrels aimed at that front door.
+Todos los cañones apuntando a la puerta principal.
+
+141
+00:20:11,919 --> 00:20:14,998
+Somebody get poor Bill outta the goddamn street.
+Alguien que saque al pobre Bill de la maldita calle.
+
+142
+00:20:15,938 --> 00:20:18,252
+You in the saloon!
+¡Usted, el de la taberna!
+
+143
+00:20:18,426 --> 00:20:21,760
+We got a hundred rifles aimed at every way out of that buildin'.
+¡Tenemos cientos de rifles apuntando a cada salida del edificio!
+
+144
+00:20:22,471 --> 00:20:25,634
+You got one chance to get out of this alive.
+¡Tiene una oportunidad de salir vivo de esta!
+
+145
+00:20:26,393 --> 00:20:31,102
+You and your nigger come out right now with your hands over your head, and I mean right now.
+Usted y el negro, salgan ahora mismo con las manos sobre la cabeza... ...¡y digo ahora mismo!
+
+146
+00:20:32,231 --> 00:20:35,734
+Is this the marshal I have the pleasure of addressing?
+¿Tengo el placer de dirigirme al Alguacil Federal?
+
+147
+00:20:35,818 --> 00:20:37,616
+Yes, it is.
+Así es.
+
+148
+00:20:37,778 --> 00:20:39,872
+This is U.S. Marshal Gill Tatum.
+Soy el Alguacil Federal Gill Tatum.
+
+149
+00:20:40,030 --> 00:20:42,317
+Na wunderbar, marshal.
+Maravilloso, Alguacil.
+
+150
+00:20:42,825 --> 00:20:46,409
+I have relieved myself of all weapons,
+Me he liberado de todas las armas...
+
+151
+00:20:46,579 --> 00:20:49,492
+and just as you have instructed,
+...y, como acaba de ordenar...
+
+152
+00:20:49,665 --> 00:20:52,399
+I am ready to step outside
+...estoy listo para salir afuera...
+
+153
+00:20:52,501 --> 00:20:56,597
+with my hands raised above my head.
+...con mis manos sobre la cabeza.
+
+154
+00:20:57,673 --> 00:21:12,643
+I trust as a representative of the criminal justice system of the United States of America, I shan't be shot down in the street by either you or your deputies before I've had my day in court.
+Confío en que... ...como representante del sistema de justicia criminal de los EEUU... ...que no me dispararán en la calle... ...por usted o sus delegados... ...antes de ser juzgado en la corte.
+
+155
+00:21:12,813 --> 00:21:15,157
+You mean like you did our sheriff.
+¿Se refiere a como lo hizo con nuestro comisario?
+
+156
+00:21:15,179 --> 00:21:19,675
+Shot him down like a dog in the street. Yes, that's exactly what I mean.
+¡Dispararle como un perro en la calle! ¡Sí, exactamente a eso me refiero!
+
+157
+00:21:19,754 --> 00:21:25,457
+Do I have your word as a lawman not to shoot me down like a dog in the street?
+¿Tengo su palabra como hombre de ley... ...que no me disparará como un perro en la calle?
+
+158
+00:21:28,670 --> 00:21:32,190
+Well, much as we'd all enjoy seeing something like that,
+Bueno, aunque todos disfrutaríamos de ver algo así...
+
+159
+00:21:32,191 --> 00:21:35,212
+ain't nobody gonna cheat the hangman in my town.
+...nadie va a reemplazar al verdugo en mi pueblo.
+
+160
+00:21:36,253 --> 00:21:39,223
+Fair enough, marshal. Here we come.
+Me parece justo, alguacil, ¡aquí vamos!
+
+161
+00:21:41,050 --> 00:21:43,333
+They're a little tense out there.
+Están algo nerviosos allí afuera.
+
+162
+00:21:43,385 --> 00:21:49,946
+So don't make any quick movements, and let me do the talking. - Come ahead.
+Así que no hagas movimientos bruscos y déjame hablar a mí. Salgan.
+
+163
+00:21:56,899 --> 00:21:58,218
+You unarmed?
+¿Están desarmados?
+
+164
+00:21:58,233 --> 00:22:00,024
+Yes, indeed we are.
+Sí, así es.
+
+165
+00:22:00,702 --> 00:22:04,159
+Marshal Tatum, may I address you and your deputies,
+Alguacil Tatum, ¿puedo explicarle a usted y a sus delegados...
+
+166
+00:22:04,160 --> 00:22:09,142
+and apparently the entire town of Daughtrey, as to the incident that just occurred?
+...y, aparentemente, a todo el pueblo de Daughtrey... ...el incidente que acaba de ocurrir?
+
+167
+00:22:10,079 --> 00:22:12,548
+- Go on. - Thank you.
+Continúe.
+
+168
+00:22:12,706 --> 00:22:18,274
+My name is Dr. King Schultz. Like yourself, marshal, I'm a servant of the court.
+Soy el Dr. King Schultz... ...y al igual que usted, alguacil, soy un sirviente de la corte.
+
+169
+00:22:18,420 --> 00:22:30,859
+The man lying dead in the dirt, who the good people of Daughtrey saw fit to elect as their sheriff, who went by the name of Bill Sharp, is actually a wanted outlaw by the name of Willard Peck,
+El hombre que yace en la tierra... ...que la buena gente de Daughtrey ha elegido como su comisario... ...que era conocido por el nombre de Bill Sharp... ...en realidad, es un bandido buscado por el nombre de Willard Peck...
+
+170
+00:22:30,958 --> 00:22:33,599
+with a price on his head of $200.
+...con un precio de 200 dólares por su cabeza.
+
+171
+00:22:33,769 --> 00:22:36,739
+Now that's $200, dead or alive.
+Son 200 dólares, vivo o muerto.
+
+172
+00:22:36,897 --> 00:22:42,488
+The hell, you say! I'm aware this is probably disconcerting news.
+¿De qué rayos habla? Estoy consciente de que estas noticias tal vez sean desconcertantes.
+
+173
+00:22:42,611 --> 00:22:48,513
+But I'm willing to wager this man was elected sheriff sometime in the past two years?
+Pero estoy dispuesto a apostar que este hombre fue electo alguacil... ...en el correr de los últimos dos años.
+
+174
+00:22:49,368 --> 00:22:50,358
+Yeah.
+
+
+175
+00:22:50,536 --> 00:23:07,392
+I know this because three years ago, he was rustling cattle from the B.C. Corrigan Cattle Company of Lubbock, Texas. Now, this is a warrant made out by Circuit Court Judge Henry Allen Laudermilk of Austin, Texas.
+Lo sé porque hace tres años... ...estaba robando ganado de la compañía B.C. Corrigan en Lubbock, Texas. Esta es una orden judicial... ...emitida por el juez de corte Henry Allen Laudermilk de Austin, Texas.
+
+176
+00:23:07,553 --> 00:23:14,539
+You're encouraged to wire him. He'll back up who I am and who your dear departed sheriff was.
+Le ruego que le telegrafíe. Le confirmará quién soy yo y quién era su recién fallecido alguacil.
+
+177
+00:23:22,651 --> 00:23:26,565
+In other words, marshal, you owe me $200.
+En otras palabras, alguacil... ...me debe 200 dólares.
+
+178
+00:23:35,247 --> 00:23:36,871
+I'll be damned.
+Que el diablo me lleve.
+
+179
+00:24:04,818 --> 00:24:15,038
+After this Brittle business is behind us, you'll be a free man, with a horse, $75 in your back pocket...
+Una vez terminado este turbio negocio serás un hombre libre. Con un caballo y 75 dólares en el bolsillo.
+
+180
+00:24:16,872 --> 00:24:18,899
+What's your plan after that?
+¿Cuál es tu plan después de eso?
+
+181
+00:24:20,542 --> 00:24:24,672
+Find my wife, and buy her freedom.
+Hallar a mi esposa... ...y comprar su libertad.
+
+182
+00:24:26,632 --> 00:24:31,502
+Django, I had no idea you were a married man.
+¡Django! No sabía que estabas casado.
+
+183
+00:24:32,012 --> 00:24:38,057
+Do most slaves believe in marriage? Oh, me and my wife do.
+¿Los esclavos creen en el matrimonio? Mi esposa y yo sí.
+
+184
+00:24:38,227 --> 00:24:42,647
+Old Man Carrucan didn't. That's why we, uh... we run off.
+Los hombres de Carrucan también, y fue por eso... ...que huimos.
+
+185
+00:24:43,607 --> 00:24:45,350
+Django.
+Django.
+
+186
+00:24:45,901 --> 00:24:48,484
+Django, Django.
+Django, Django.
+
+187
+00:24:48,654 --> 00:24:51,362
+You got sand, Django.
+Tienes coraje, Django.
+
+188
+00:24:52,074 --> 00:24:53,940
+Boy's got sand.
+El chico tiene coraje.
+
+189
+00:24:55,744 --> 00:24:59,022
+I got no use for a nigger with sand.
+No me sirven los negros con coraje.
+
+190
+00:25:00,582 --> 00:25:04,075
+I want you to burn a runaway "r" right here on his cheek.
+Quiero que le pongas la marca de fugitivo, en la mejilla.
+
+191
+00:25:04,253 --> 00:25:06,674
+And the girl, too.
+Y a la chica también.
+
+192
+00:25:07,423 --> 00:25:12,379
+And I want you to take 'em to the Greenville auction and sell 'em.
+Y quiero que los lleves al remate de Greenville... ...y los vendas.
+
+193
+00:25:13,044 --> 00:25:14,919
+Both of 'em.
+A ambos.
+
+194
+00:25:15,097 --> 00:25:16,838
+Separately.
+Por separado.
+
+195
+00:25:19,309 --> 00:25:21,407
+And this one...
+Y a este...
+
+196
+00:25:23,272 --> 00:25:25,980
+...you will sell him cheap.
+...lo vendes barato.
+
+197
+00:25:27,943 --> 00:25:29,622
+In Greenville...
+¿En Greenville?
+
+198
+00:25:31,989 --> 00:25:35,107
+...there should be some sort of a records office.
+Debe haber alguna oficina de registros.
+
+199
+00:25:42,166 --> 00:25:44,385
+You know when she was sold...
+Sabes cuándo fue vendida...
+
+200
+00:25:45,836 --> 00:25:48,806
+...you know where she came from,
+...de dónde vino...
+
+201
+00:25:48,964 --> 00:25:51,035
+and you know her name.
+...y sabes su nombre.
+
+202
+00:25:51,592 --> 00:25:55,015
+What is her name? Broomhilda.
+¿Cómo se llama? Broomhilda.
+
+203
+00:25:56,555 --> 00:25:59,798
+- What? - Broom-hilda.
+¿Cómo? Broom... hilda.
+
+204
+00:25:59,975 --> 00:26:01,932
+- Broomhilda? - Hm-mm.
+¿Broomhilda?
+
+205
+00:26:04,021 --> 00:26:07,366
+- Were her owners German? - Yeah, how you know?
+¿Sus dueños eran alemanes? Sí, ¿cómo lo sabe?
+
+206
+00:26:07,900 --> 00:26:14,324
+She wasn't born on the Carrucan plantation. She was raised by a German mistress, the Von Shafts. She speak a little German, too.
+No nació en la plantación Carrucan. Su ama, que la crió, era alemana. Von Shaft. Incluso habla un poco de alemán.
+
+207
+00:26:14,490 --> 00:26:16,231
+- Your wife? - Hm-mm.
+¿Tu esposa?
+
+208
+00:26:16,408 --> 00:26:20,193
+When she was little, her mistress taught her so she'd have somebody to speak German with.
+Cuando era pequeña, su ama le enseñó para tener con quién hablar alemán.
+
+209
+00:26:21,580 --> 00:26:24,163
+Well, let me get this straight.
+A ver si entiendo.
+
+210
+00:26:24,333 --> 00:26:30,259
+Your slave wife speaks German and her name is Broomhilda Von Shaft? Yep.
+¿Tu esposa esclava habla alemán y se llama Broomhilda Von Shaft? Sí.
+
+211
+00:26:34,259 --> 00:26:37,001
+They call me Hildi.
+Me llaman Hildi.
+
+212
+00:26:53,695 --> 00:26:59,636
+When we gain access to these plantations, we'll be putting on an act.
+Cuando lleguemos a estas plantaciones... ...haremos una representación.
+
+213
+00:27:00,619 --> 00:27:03,487
+You'll be playing a character.
+Tú harás un personaje.
+
+214
+00:27:10,254 --> 00:27:11,369
+Hm?
+
+
+215
+00:27:12,089 --> 00:27:13,611
+No?
+¿No?
+
+216
+00:27:20,514 --> 00:27:24,974
+During the act, you can never break character.
+Pero mientras estemos actuando, no debes salirte de tu personaje.
+
+217
+00:27:26,061 --> 00:27:27,909
+Do you understand?
+¿Entiendes?
+
+218
+00:27:28,355 --> 00:27:31,017
+Yeah. Don't break character.
+Sí. No debo salirme del personaje.
+
+219
+00:27:33,235 --> 00:27:37,149
+And your character is that of The Valet.
+Tu personaje será el de un valet.
+
+220
+00:27:37,906 --> 00:27:39,408
+What that is?
+¿Y eso qué es?
+
+221
+00:27:40,325 --> 00:27:42,703
+That's a fancy word for servant.
+Es una forma elegante de decir sirviente.
+
+222
+00:27:42,870 --> 00:27:44,678
+- Valet? - Hm-mm.
+Valet.
+
+223
+00:27:45,622 --> 00:27:50,150
+And now, Django, you may choose your character's costume.
+Y ahora, Django, debes elegir el disfraz de tu personaje.
+
+224
+00:27:52,546 --> 00:27:54,477
+Youse gonna let me pick out my own clothes?
+¿Vas a dejarme elegir mi propia ropa?
+
+225
+00:27:54,548 --> 00:27:56,711
+But of course.
+¡Por supuesto!
+
+226
+00:28:24,286 --> 00:28:25,492
+Whoa.
+
+
+227
+00:28:29,791 --> 00:28:37,076
+It's against the law for niggers to ride horses in this territory. This is my valet. My valet does not walk.
+Es contra la ley que los negros monten a caballo en este territorio. Este es mi valet, y mi valet no camina.
+
+228
+00:28:37,090 --> 00:28:47,866
+- I said niggers on horses... - His name is Django. He's a free man. He can ride what he pleases. Not on my property. Not around my niggers, he can't.
+Dije que nada de negros a caballo-- Su nombre es Django, es un hombre libre, y puede montar lo que quiera. No en mi propiedad. Y no frente a mis negros.
+
+229
+00:28:48,227 --> 00:28:53,222
+My good sir, perhaps we got off on the wrong boot.
+Mi buen señor... ...creo que comenzamos con mal pie.
+
+230
+00:28:53,398 --> 00:28:55,949
+Allow me to unring this bell.
+Permítame comenzar de nuevo.
+
+231
+00:28:56,026 --> 00:28:59,872
+My name is Dr. King Schultz. This is my valet, Django.
+Soy el doctor King Schultz, este es mi valet Django...
+
+232
+00:29:00,030 --> 00:29:02,670
+And these are our horses, Tony and Fritz.
+...y estos son nuestros caballos, Tony y Fritz.
+
+233
+00:29:05,994 --> 00:29:07,385
+Mr. Bennett?
+Señor Bennett...
+
+234
+00:29:07,537 --> 00:29:17,969
+I've been led to believe that you are a gentleman and a businessman. And it is for these attributes we've ridden from Texas to Tennessee to parley with you now.
+...me han contado que es usted un caballero y un hombre de negocios. Y es por ello que hemos venido desde Texas... ...a Tennessee para parlamentar con usted.
+
+235
+00:29:18,799 --> 00:29:23,100
+I wish to purchase one of your nigger gals.
+Quiero comprar una de sus chicas negras.
+
+236
+00:29:24,638 --> 00:29:29,766
+You and your Jimmie rode from Texas to Tennessee to buy one of my nigger gals?
+¿Vinieron desde Texas a Tennessee para comprar una de mis chicas negras?
+
+237
+00:29:29,851 --> 00:29:33,686
+No appointment, no nothin? Oh, I'm afraid so.
+¿Sin pedir una cita, ni nada? Me temo que sí.
+
+238
+00:29:33,772 --> 00:29:40,412
+Well, what if I was to say I don't like you? Or your fancy-pants nigger? And I wouldn't sell you a tinker's damn.
+¿Qué tal si le digo que no me agrada ni usted ni su negro elegante... ...y que no le vendería un cuerno?
+
+239
+00:29:40,570 --> 00:29:42,828
+Now what you got to say about that?
+¿Qué opina de eso?
+
+240
+00:29:45,867 --> 00:29:47,790
+Mr. Bennett.
+Señor Bennett...
+
+241
+00:29:47,953 --> 00:29:56,550
+If you are the businessman I've been led to believe you to be, I have 5,000 things I might say that could change your mind.
+...si es usted el hombre de negocios que me han dicho que es... ...podría decirle cinco mil cosas que le harían cambiar de opinión.
+
+242
+00:30:00,757 --> 00:30:04,465
+Well, come on inside and get yourself somethin' cool to drink.
+¡Pues entre y sírvase algo fresco para beber!
+
+243
+00:30:06,221 --> 00:30:07,302
+Hm-mm.
+
+
+244
+00:30:18,734 --> 00:30:23,476
+Oh, maybe while we discuss business, you could provide one of your loveliest black creatures
+Quizá, mientras hablamos de negocios... ...podría pedirle a una de sus hermosas criaturas negras...
+
+245
+00:30:23,483 --> 00:30:32,236
+to escort Django here around your magnificent grounds. Oh, well, absolutely! Uh, Betina. - Yessir, Big Daddy? - Uh... What's your Jimmie's name again?
+...que le muestre a Django sus magníficas tierras. ¡Absolutamente! ¡Betina! ¿Sí, señor, Big Daddy? ¿Cómo es que se llama su sirviente?
+
+246
+00:30:32,414 --> 00:30:34,029
+- Django. - Django.
+- Django. - Django.
+
+247
+00:30:34,082 --> 00:30:59,724
+Betina, sugar, could you take Django there and take him around the grounds here and show him all the pretty stuff. As you please, Big Daddy. Oh, Mr. Bennett, I must remind you, Django is a free man. He cannot be treated like a slave. He... within the bounds of good taste, He must be treated as an extension of myself. - Understood, Schultz. Betina, sugar? - Yes'm? Django isn't a slave. Django is a free man, you understand?
+Betina, cariño, ¿podrías llevar a Django... ...a dar una vuelta por la plantación y mostrarle todas las cosas bonitas? Como usted diga, Big Daddy. Señor Bennett... ...le recuerdo que Django es un hombre libre. No debe ser tratado como esclavo. Dentro de los límites del buen gusto, debe ser tratado como si fuera yo. - Entendido, Schultz. ¿Betina, cariño? - ¿Sí, señor? Django no es un esclavo. Django es un hombre libre. ¿Comprendes?
+
+248
+00:31:00,650 --> 00:31:12,254
+You can't treat him like any of the other niggers around here, 'cause he ain't like any of the other niggers around here. You got it? You want I should treat him like white folks? No. That's not what I said.
+No puedes tratarle como a los demás negros de por aquí... ...porque no es como los demás negros de por aquí. ¿Comprendido? ¿Quiere que lo trate como a un blanco? No. Eso no es lo que dije.
+
+249
+00:31:12,412 --> 00:31:14,961
+Then I don't know what you want, Big Daddy.
+Entonces no sé qué quiere, Big Daddy.
+
+250
+00:31:15,457 --> 00:31:19,963
+Yes, I can see that. Uh...
+Sí, me doy cuenta.
+
+251
+00:31:20,128 --> 00:31:24,588
+What's the name of that peckerwood boy from town that works with the glass?
+¿Cuál es el nombre de ese pobre chico de la ciudad que trabaja con vidrio?
+
+252
+00:31:24,707 --> 00:31:26,715
+His mama work over at the lumberyard.
+Su madre trabaja en el almacén de maderas.
+
+253
+00:31:26,885 --> 00:31:31,374
+- Oh, you mean Jerry. - That's the boy's name. Jerry! You know Jerry, don't you, sugar?
+Se refiere a Jerry. ¡Ese es el nombre del chico, Jerry! Conoces a Jerry, ¿no cariño?
+
+254
+00:31:31,423 --> 00:31:34,602
+- Yes'm, Big Daddy. - Well, that's it, then.
+Sí, Big Daddy. Bien, ahí está entonces.
+
+255
+00:31:34,768 --> 00:31:37,738
+You just treat him like you would Jerry.
+Debes tratarlos como lo harías con Jerry.
+
+256
+00:31:44,471 --> 00:31:47,402
+That house we just left from is The Big House.
+La casa que acabamos de dejar, es la casa grande.
+
+257
+00:31:47,617 --> 00:31:50,417
+
+Big Daddy la llama así porque es grande.
+
+258
+00:31:51,576 --> 00:31:53,822
+That there is the pantry.
+La de ahí es la despensa.
+
+259
+00:31:53,995 --> 00:31:57,488
+That's where Big Daddy hang all his dead meat.
+Ahí es donde Big Daddy guarda la carne muerta.
+
+260
+00:31:57,666 --> 00:31:59,714
+Po' little squirrels.
+Pobres pequeñas ardillas.
+
+261
+00:32:01,371 --> 00:32:03,832
+What you do for your massa?
+¿Qué es lo que haces para tu amo?
+
+262
+00:32:04,005 --> 00:32:05,840
+Didn't you hear him tell you I ain't no slave?
+¿No le oíste decir que ya no soy un esclavo?
+
+263
+00:32:05,924 --> 00:32:08,352
+- So you really free? - Yes, I's free.
+¿Así que realmente eres libre? Sí. Soy libre.
+
+264
+00:32:08,469 --> 00:32:10,869
+You mean you wanna dress like that?
+¿Quieres decir que te vistes así porque quieres?
+
+265
+00:32:12,681 --> 00:32:26,637
+- Betina, I need to ask you somethin'. - What you want? I'm lookin' for three white men. Three brothers. Overseers. Their name is Brittle. You know 'em? - Brittle? - Yes, Brittle. John Brittle, Ellis Brittle, Roger Brittle, sometime called Lil Raj.
+Betina, tengo que preguntarte algo. ¿Qué quieres? Estoy buscando a tres hombres blancos. Tres hermanos, capataces. De apellido Brittle. ¿Los conoces? ¿Los Brittle? Sí, Brittle. John Brittle, Ellis Brittle... ...Roger Brittle. A veces lo llaman Little Raj.
+
+266
+00:32:26,695 --> 00:32:28,527
+I don't know them.
+No los conozco.
+
+267
+00:32:29,114 --> 00:32:30,946
+They could be usin' a different name.
+Podrían estar usando un nombre diferente.
+
+268
+00:32:31,029 --> 00:32:33,369
+They woulda come to the plantation this past year.
+Quizá habrían llegado a la plantación el año pasado.
+
+269
+00:32:33,535 --> 00:32:38,457
+- You mean the Shaff ers? - Maybe. - Three brothers? - Uh-huh.
+¿Te refieres a los Shaffer? Quizá. ¿Tres hermanos?
+
+270
+00:32:38,483 --> 00:32:40,392
+- They here? - Uh-huh.
+¿Están aquí?
+
+271
+00:32:40,542 --> 00:32:42,283
+Could you point one of 'em out to me?
+¿Podrías señalarme a uno de ellos?
+
+272
+00:32:42,448 --> 00:32:44,836
+Well, one's over in that field.
+Bueno, uno de ellos está en ese campo.
+
+273
+00:32:58,744 --> 00:33:07,767
+Old Man Carrucan ain't gonna appreciate this, now. She work in the house, John. You could mess her skin up, and you gonna mess her up and she ain't gonna be worth... she ain't gonna be worth a damn thing. Now, your Bible say...
+Al viejo Carrucan no le va a gustar esto, ella... ella... ...ella trabaja en la casa, John, podrías destrozarle la piel... ...y vas a hacerlo, y ella no va a valer... ...ella no va a valer nada. Ahora, como dice la biblia...
+
+274
+00:33:12,365 --> 00:33:16,469
+Look, I told you that I was one that made her do it. You ready?
+Mira, te lo dije, yo fui el que la mandó a hacer eso. ¿Estás listo?
+
+275
+00:33:16,495 --> 00:33:23,814
+She didn't wanna run off with me. If anybody should be gettin' whupped now, it should be me. It should be me, John. Now, I been here long enough, you know me, you know me a long time, now.
+Ella es la que huyó conmigo, y si alguien debería ser azotado... ...¡debería ser yo! Debo ser yo, John, ¡he estado aquí más tiempo, me conoces! ¡Me conoces desde hace mucho!
+
+276
+00:33:33,220 --> 00:33:40,565
+You know Massa Carrucan ain't gonna appreciate this. She's a... she's a house slave. - She a house slave, she can't be...
+¡Sabes que el maestro Carrucan no va a agradarle esto! ¡Ella es una esclava de la casa!
+
+277
+00:33:41,261 --> 00:33:44,696
+
+# Buscando libertad #
+
+278
+00:33:45,290 --> 00:33:49,280
+
+# Buscando libertad #
+
+279
+00:33:59,579 --> 00:34:04,594
+On my knees. I'm asking you this, please. Ain't this what you want? I'm keeping it funny for you. Now, John, please.
+Por favor, por favor. ¿No es lo que querías? ¿Qué no luche por los otros? ¡Por favor!
+
+280
+00:34:09,921 --> 00:34:14,225
+I's on my knees, John. I like the way you beg, boy.
+De rodillas, John. Me gusta como ruegas, chico.
+
+281
+00:34:17,639 --> 00:34:19,983
+Is that who you was lookin' for?
+¿Es ese al que buscas?
+
+282
+00:34:21,810 --> 00:34:22,982
+Yep.
+Sí.
+
+283
+00:34:24,246 --> 00:34:25,557
+Where the other two at?
+¿En dónde están los otros dos?
+
+284
+00:34:25,710 --> 00:34:29,485
+They by the stable, punishin' Little Jody for breakin' eggs.
+Están en el establo, castigando a la pequeña Jody por romper huevos.
+
+285
+00:34:29,651 --> 00:34:31,324
+They whippin' Little Jody?
+¿Están azotando a Little Jody?
+
+286
+00:34:31,851 --> 00:34:33,811
+Point me in that direction.
+Muéstrame dónde es.
+
+287
+00:34:34,322 --> 00:34:37,542
+You go to that tree and keep goin' that-a way.
+Vas hacia ese árbol y sigues ese camino.
+
+288
+00:34:42,163 --> 00:34:44,676
+Go get that white man I came here with.
+Ve a buscar al hombre blanco con el que vine.
+
+289
+00:34:45,875 --> 00:34:54,283
+- Come on, now. - No, no, please! - Come on, girlie. - Please! - Come on. Get you set up now. "And the Lord said, 'The fear of ye..."
+Vamos ya. ¡Vamos niña! ¡Déjame prepararte! Y el Señor dijo: el miedo...
+
+290
+00:34:54,342 --> 00:34:57,358
+- "...and the dread of ye
+...y el temor...
+
+291
+00:34:57,470 --> 00:34:59,903
+shall be on every beast of the earth."'
+...estarán sobre toda bestia en la tierra.
+
+292
+00:35:01,057 --> 00:35:06,486
+Come here now, woman! - You'd better give me that arm!
+¡Dame ese brazo! Mejor es que me des ese brazo... ...¡más te vale que me des ese brazo!
+
+293
+00:35:22,871 --> 00:35:24,612
+OK, she's ready!
+¡Ya está lista!
+
+294
+00:35:38,713 --> 00:35:43,093
+And after this, we'll see if you break eggs again.
+Y después de esto, veremos si rompes huevos otra vez.
+
+295
+00:35:46,144 --> 00:35:48,067
+John Brittle!
+¡John Brittle!
+
+296
+00:36:08,625 --> 00:36:11,299
+- You remember me?
+¿Me recuerdas?
+
+297
+00:36:22,222 --> 00:36:25,013
+I like the way you die, boy.
+¡Me gusta la forma en la que mueres, muchacho!
+
+298
+00:36:30,355 --> 00:36:33,032
+Goddamn son of a bitch!
+¡Maldito hijo de perra!
+
+299
+00:36:50,959 --> 00:36:52,427
+- Keep it funny!
+
+
+300
+00:37:17,986 --> 00:37:19,594
+Y'all wanna see somethin?
+¿Quieren ver algo?
+
+301
+00:37:22,431 --> 00:37:24,622
+No!
+¡No!
+
+302
+00:37:34,753 --> 00:37:36,289
+Who were they?
+¿Quiénes son ellos?
+
+303
+00:37:37,005 --> 00:37:40,009
+That's Big John, and that's Lil Raj.
+Ese es Big John, y ese es Little Raj.
+
+304
+00:37:40,175 --> 00:37:41,677
+Where's Ellis?
+¿Y dónde está Ellis?
+
+305
+00:37:41,813 --> 00:37:44,217
+He's the one hightailin' it across that field right now.
+Es el que huye a toda velocidad por ese campo.
+
+306
+00:37:49,017 --> 00:37:50,519
+- You sure that's him? - Yeah.
+- ¿Seguro que es él? - Sí.
+
+307
+00:37:50,685 --> 00:37:52,608
+- Positive? - I don't know.
+- ¿Positivamente? - No lo sé.
+
+308
+00:37:52,771 --> 00:37:55,033
+- You don't know if you're positive? - I don't know what "positive" mean.
+- ¿No lo sabes positivamente? - No sé qué significa positivamente.
+
+309
+00:37:55,035 --> 00:37:58,895
+- It means you're sure. - Yes. - "Yes," what? - Yes, I'm sure that's Ellis Brittle.
+Significa si estás seguro. - Sí. - ¿Sí, qué? Sí, estoy seguro que es Ellis Brittle.
+
+310
+00:38:12,104 --> 00:38:13,924
+I'm positive he dead.
+Positivamente está muerto.
+
+311
+00:38:18,755 --> 00:38:19,917
+Django!
+¡Django!
+
+312
+00:38:21,549 --> 00:38:24,105
+Everybody calm down.
+Todo el mundo cálmese...
+
+313
+00:38:24,135 --> 00:38:26,496
+We mean no one else any harm.
+...queremos decir que nadie más saldrá herido.
+
+314
+00:38:26,553 --> 00:38:31,271
+Who are you two jokers? I am Dr. King Schultz, a legal representative
+¿Quiénes son estos dos payasos? Soy el Dr. King Schultz, representante legal...
+
+315
+00:38:31,279 --> 00:38:38,867
+of the criminal justice system of the United States of America. The man to my left is Django Freeman. He's my deputy.
+...del sistema de justicia criminal de los Estados Unidos de América... ...el hombre a mi izquierda es Django Freeman, mi delegado.
+
+316
+00:38:38,966 --> 00:38:41,030
+In my pocket is a warrant,
+En mi bolsillo hay una orden...
+
+317
+00:38:41,045 --> 00:38:54,599
+signed by Circuit Court Judge Henry Allen Laudermilk of Austin, Texas, for the arrest and capture, dead or alive, of John Brittle, Roger Brittle and Ellis Brittle.
+...firmada por el juez de la corte Henry Allen Laudermilk de Austin, Texas... ...por el arresto y captura, vivos o muertos, de... ...John Brittle, Roger Brittle y Ellis Brittle.
+
+318
+00:38:54,624 --> 00:38:57,013
+They were goin' by the name Shaffer.
+Los conocían por el apellido Shaffer.
+
+319
+00:38:58,127 --> 00:39:02,246
+You know them by the name of Shaffer, but the butchers' real name was Brittle.
+Conocidos como Shaffer, en verdad estos carniceros se apellidan Brittle.
+
+320
+00:39:02,423 --> 00:39:17,241
+These are wanted men. The law wants 'em for murder. Now, I reiterate, the warrant states dead or alive, so when Mr. Freeman and myself executed these men on sight, we were operating within our legal boundaries.
+Son hombres buscados. La ley los busca por asesinato. Ahora reitero, la orden establece vivos o muertos... ...así que cuando el Sr. Freeman y yo ejecutamos a estos hombres... ...estábamos operando dentro de nuestros límites legales.
+
+321
+00:39:18,142 --> 00:39:22,768
+I realize passions are high,
+Me doy cuenta... ...los ánimos están caldeados...
+
+322
+00:39:22,777 --> 00:39:33,448
+but I must warn you, the penalty for taking deadly force against an officer of the court in the performance of his duty is you'll be hung by the neck until you're dead.
+...pero debo advertirles... ...que la pena por atacar a un oficial de la corte... ...en el cumplimiento de su deber, es... ...ser colgado hasta morir.
+
+323
+00:39:36,332 --> 00:39:41,266
+Now, may I please remove the warrant from my pocket so you may examine it?
+¿Podría retirar la orden de mi bolsillo para que así pueda examinarla?
+
+324
+00:39:43,298 --> 00:39:44,951
+Gimme.
+Démela.
+
+325
+00:40:00,982 --> 00:40:02,421
+Satisfied?
+¿Satisfecho?
+
+326
+00:40:08,823 --> 00:40:11,110
+May I have that back, please?
+¿Podría devolvérmela, por favor?
+
+327
+00:40:16,710 --> 00:40:19,835
+- Get off my land. - Posthaste.
+Váyanse de mis tierras. A toda prisa.
+
+328
+00:40:20,501 --> 00:40:25,328
+Load up the bodies as quickly as you can and let's get outta here.
+Carga los cuerpos tan rápido como puedas... ...y salgamos de aquí.
+
+329
+00:40:50,473 --> 00:40:54,275
+Yeah, that's them sons-a-bitches.
+¡Sí! Son ellos, hijos de puta.
+
+330
+00:41:34,325 --> 00:41:35,577
+Come on, men!
+
+
+331
+00:41:37,787 --> 00:41:41,280
+- We're coming for you, nigger! Hee-haw!
+
+
+332
+00:41:50,508 --> 00:41:54,934
+Now, unless they start shootin' first, nobody shoot 'em.
+A menos que ellos disparen primero, nadie les dispara.
+
+333
+00:41:55,096 --> 00:41:57,663
+That's way too simple for these jokers.
+Eso sería muy simple para esos idiotas.
+
+334
+00:41:57,893 --> 00:42:00,674
+We're gonna whup that nigger-lover to death.
+Vamos a masacrar a ese amante de negros.
+
+335
+00:42:00,834 --> 00:42:05,904
+And I'm gonna personally strip and clip that garboon myself.
+Y yo mismo, personalmente, voy a destripar a ese maldito negro.
+
+336
+00:42:09,650 --> 00:42:10,983
+Damn.
+¡Maldición!
+
+337
+00:42:12,195 --> 00:42:14,938
+I can't see fuckin' shit outta this thing.
+No puedo ver una mierda con esta cosa.
+
+338
+00:42:15,565 --> 00:42:22,357
+We ready or what? Aw, hold on, I'm fuckin' with my eyeholes. - Oh... Oh, shit.
+¿Estamos listos o qué? Esperen, estoy jodido con estos agujeros para los ojos. Mierda.
+
+339
+00:42:22,415 --> 00:42:24,634
+I just made it worse.
+Solo lo empeoré.
+
+340
+00:42:24,755 --> 00:42:33,715
+Who made this goddamn shit? - Willard's wife. - Well, make your own goddamn masks! Look, nobody's sayin' they don't appreciate what Jenny did.
+¿Quién hizo estas malditas mierdas? La esposa de Willard. Bueno, ¡hagan sus propias malditas máscaras! Miren, nadie dice que no apreciemos lo que hizo Jenny.
+
+341
+00:42:33,733 --> 00:42:42,640
+Well, if all I had to do was cut a hole in a bag, I coulda cut it better than this! What about you, Robert? Can you see? Not too good.
+Bueno, si todo lo que hay que hacer es cortar unos agujeros en una bolsa... ...yo pude haberlos cortado mejor que esto. ¿Qué tal tú Robert? ¿Puedes ver? No muy bien.
+
+342
+00:42:42,703 --> 00:42:50,951
+I mean, if I don't move my head I can see you pretty good, more or less. But when I start ridin', the bag's movin' all over, and I'm ridin' blind.
+Me refiero a que, si no muevo la cabeza, los puedo ver muy bien, más o menos. Pero cuando empiezo a cabalgar, la máscara se mueve toda... ...y cabalgo a ciegas.
+
+343
+00:42:50,961 --> 00:42:53,079
+- Shit. - Yeah.
+¡Mierda!
+
+344
+00:42:53,362 --> 00:42:55,286
+I just made mine worse.
+Acabo de empeorar la mía.
+
+345
+00:42:56,115 --> 00:43:02,088
+Oh, God. Anybody bring any extra bags? No, nobody brought an extra bag!
+¿Alguien trajo una bolsa extra? ¡No, nadie trajo una bolsa extra!
+
+346
+00:43:02,152 --> 00:43:07,329
+I'm just askin'. Do we have to wear 'em when we ride? Oh, well, shitfire!
+Sólo estoy preguntando. ¿Tenemos que usarlas mientras cabalgamos? ¡Claro que sí, carajo!
+
+347
+00:43:07,376 --> 00:43:15,509
+If you don't wear 'em as you ride up, that just defeats the purpose! Well, I can't see in this fuckin' thing! I can't breathe in this fuckin' thing and I can't ride in this fuckin' thing!
+Si no las usan mientras cabalgan, solo contradice el propósito. ¡Bueno, no puedo ver con esta maldita cosa! ¡No puedo respirar con esta maldita cosa! ¡Y no puedo cabalgar con esta maldita cosa!
+
+348
+00:43:15,519 --> 00:43:18,047
+Well, fuck all y'all! I'm goin' home!
+¡Bueno, váyanse todos a la mierda! ¡Me voy a casa!
+
+349
+00:43:18,075 --> 00:43:24,180
+Now, I watched my wife work all day gettin' 30 bags together for you ungrateful sons-a-bitches,
+He visto trabajar a mi esposa todo el día... ...preparando treinta bolsas para que estén listas para ustedes... ...hijos de puta desagradecidos...
+
+350
+00:43:24,190 --> 00:43:31,484
+and all I can hear is criticize, criticize, criticize! From now on, don't ask me or mine for nothin'!
+...y todo lo que escucho son ¡quejas, quejas y quejas! A partir de ahora, no me pidan nada de nada.
+
+351
+00:43:32,552 --> 00:43:35,614
+Now, look, let's not forget why we're here.
+Ahora, miren. No olvidemos por qué estamos aquí.
+
+352
+00:43:35,635 --> 00:43:38,875
+We got a killer nigger over that hill there!
+Vamos a matar al negro que está detrás de esa colina.
+
+353
+00:43:38,898 --> 00:43:40,390
+And we gotta make a lesson out of him.
+Y vamos a darles una lección.
+
+354
+00:43:40,424 --> 00:43:44,381
+OK, I'm confused. Are the bags on or off?
+Bien, estoy confundido. ¿Usamos las máscaras o no?
+
+355
+00:43:44,518 --> 00:43:49,476
+I think we all think the bag was a nice idea.
+Yo creo, todos creemos, que las bolsas fueron una buena idea.
+
+356
+00:43:49,502 --> 00:43:54,724
+- Yeah. But, not pointin' any fingers, they coulda been done better.
+- Sí. - Sí. Pero, sin acusar a nadie, podrían haberlas hecho mejor.
+
+357
+00:43:55,675 --> 00:43:59,396
+So how 'bout no bags this time,
+Así que, ¿qué tal si no las usamos esta vez...
+
+358
+00:43:59,473 --> 00:44:06,810
+but next time we do the bags right and then we go full regalia. - I like that idea a lot. - You get my vote, Robert.
+...pero para la próxima, hacemos bien las bolsas... ...y vamos con las vestiduras completas? Me voy a quitar mi bolsa.
+
+359
+00:44:06,820 --> 00:44:10,228
+Wait a minute! I didn't say no bags.
+¡Esperen un minuto! Yo no dije que no usaran las bolsas.
+
+360
+00:44:10,348 --> 00:44:12,389
+But nobody can see.
+Pero nadie puede ver.
+
+361
+00:44:12,567 --> 00:44:13,656
+So?
+¿Y?
+
+362
+00:44:13,732 --> 00:44:26,165
+So it'd be nice to see. Goddamn it! This is a raid! I can't see, you can't see! So what? All that matters is can the fuckin' horse see! That's a raid!
+Que sería bueno poder ver. ¡Maldita sea! ¡Esto es una redada! Yo no puedo ver, ustedes no pueden ver, ¿y qué? ¡Lo único que importa es que el maldito caballo pueda ver! ¡Eso es una redada!
+
+363
+00:44:26,330 --> 00:44:29,129
+Sons of bitches!
+
+
+364
+00:44:29,792 --> 00:44:31,624
+I can't see shit!
+¡Dónde está la mierda esa!
+
+365
+00:44:31,794 --> 00:44:35,690
+There he is! Get that nigger out from under that wagon!
+¡Ahí está! Saquen a ese negro de abajo de la carreta.
+
+366
+00:44:36,161 --> 00:44:38,248
+And get that nigger-lover outta the wagon!
+¡Y saquen a ese amante de negros de adentro de la carreta!
+
+367
+00:44:38,399 --> 00:44:42,851
+That nigger ain't down here, Big Daddy! - What? - They tricked us! Well, where are they?
+¡El negro no está aquí abajo! - Se fueron. - ¿Qué? - ¡Nos engañaron! - Entonces, ¿dónde están?
+
+368
+00:44:43,014 --> 00:44:44,425
+Auf Wiedersehen.
+Adiós con ustedes.
+
+369
+00:44:50,146 --> 00:44:53,694
+Oh! Bull's-eye.
+Tiro perfecto.
+
+370
+00:44:56,152 --> 00:44:59,452
+- Look at 'em run.
+¡Míralos cómo corren!
+
+371
+00:45:02,074 --> 00:45:04,657
+Yeah, cowards tend to do that.
+Los cobardes tienden a hacer eso.
+
+372
+00:45:04,827 --> 00:45:06,784
+Goddamn it!
+
+
+373
+00:45:12,665 --> 00:45:15,754
+Goddamn it!
+¡Maldita sea!
+
+374
+00:45:18,617 --> 00:45:20,506
+Would you care to?
+¿Te importaría?
+
+375
+00:45:27,031 --> 00:45:29,140
+Can't see shit outta this!
+¡No puedo ver una mierda con esta cosa!
+
+376
+00:45:29,640 --> 00:45:31,931
+- He's getting away. - I got him.
+Se está alejando. Lo tengo.
+
+377
+00:45:33,729 --> 00:45:36,924
+Big Daddy's getting away. I got him.
+Big Daddy se está yendo. Lo tengo.
+
+378
+00:45:51,941 --> 00:45:53,171
+Got him.
+Le di.
+
+379
+00:45:58,005 --> 00:46:01,009
+The kid's a natural.
+¡El chico tiene talento natural!
+
+380
+00:46:11,681 --> 00:46:15,475
+How you know Broomhilda's first masters was German?
+¿Cómo sabías que el primer amo de Broomhilda era Alemán?
+
+381
+00:46:15,619 --> 00:46:20,775
+Broomhilda is a German name. If they named her, it stands to reason they'd be German.
+Broomhilda es un nombre Alemán. Si ellos le dieron su nombre, es lógico pensar que serían alemanes.
+
+382
+00:46:20,888 --> 00:46:23,198
+Lots of gals where you're from named Broomhilda?
+¿Muchas chicas se llaman Broomhilda de donde tú vienes?
+
+383
+00:46:23,768 --> 00:46:31,032
+Broomhilda is the name of a character in the most popular of all the German legends.
+Broomhilda es el nombre de un personaje... ...en la más popular de todas las leyendas Alemanas.
+
+384
+00:46:31,073 --> 00:46:33,162
+There's a story about Broomhilda?
+¿Hay una historia sobre Broomhilda?
+
+385
+00:46:33,169 --> 00:46:35,039
+Oh, yes, there is.
+Sí, la hay.
+
+386
+00:46:40,982 --> 00:46:44,549
+- Do you know it? - Oh, every German knows that story.
+¿La sabes? Todo alemán conoce esa historia.
+
+387
+00:46:50,794 --> 00:46:52,686
+Would you like me to tell you?
+¿Te gustaría que te la contara?
+
+388
+00:46:53,822 --> 00:46:59,849
+Well, Broomhilda was a princess.
+¡Bueno! Broomhilda era una princesa.
+
+389
+00:47:01,370 --> 00:47:06,156
+She was a daughter of Wotan, god of all gods.
+Era la hija de Wotan, el dios de todos los dioses.
+
+390
+00:47:06,583 --> 00:47:11,568
+Anyway, her father is really mad at her. What she do?
+Como sea, su padre estaba realmente molesto con ella. ¿Qué hizo ella?
+
+391
+00:47:12,413 --> 00:47:16,714
+I can't exactly remember. She disobeys him in some way.
+No puedo recordar exactamente. Creo que le desobedeció de algún modo.
+
+392
+00:47:16,860 --> 00:47:20,162
+So he puts her on top of the mountain.
+Así que la puso en la cima de la montaña.
+
+393
+00:47:20,343 --> 00:47:21,973
+Broomhilda's on a mountain?
+¿Broomhilda está sobre una montaña?
+
+394
+00:47:22,006 --> 00:47:30,424
+It's a German legend, there's always going to be a mountain in there somewhere. And he puts a fire-breathing dragon there to guard the mountain.
+Es una leyenda alemana, siempre va a haber una montaña, en algún lado. Y puso un dragón que lanzaba fuego allí, para resguardar la montaña.
+
+395
+00:47:31,952 --> 00:47:37,457
+And he surrounds her in a circle of hellfire.
+Y él la rodeó... ...en un círculo de fuego infernal.
+
+396
+00:47:38,545 --> 00:47:43,237
+And there, Broomhilda shall remain.
+Y allí, Broomhilda permanecería...
+
+397
+00:47:43,965 --> 00:47:49,635
+Unless a hero arises brave enough to save her.
+...a menos que surgiera un héroe suficientemente valiente para salvarla.
+
+398
+00:47:50,659 --> 00:47:52,252
+Does a fella arise?
+¿Surgió algún tipo?
+
+399
+00:47:52,330 --> 00:47:55,381
+Yes, Django, as a matter of fact, he does.
+Sí, Django. De hecho, sí.
+
+400
+00:47:55,473 --> 00:47:57,681
+A fella named Siegfried.
+Un tipo llamado Sigfried.
+
+401
+00:47:58,135 --> 00:47:59,935
+Does Siegfried save her?
+¿Sigfried la salvó?
+
+402
+00:48:01,462 --> 00:48:04,079
+Quite spectacularly so.
+Espectacularmente, sí.
+
+403
+00:48:05,045 --> 00:48:09,574
+He scales the mountain, because he's not afraid of it.
+Él escaló la montaña, porque no le tenía miedo.
+
+404
+00:48:09,847 --> 00:48:14,146
+He slays the dragon, because he's not afraid of him.
+Mató al dragón, porque no le tenía miedo.
+
+405
+00:48:14,165 --> 00:48:16,803
+And he walks through hellfire...
+Y caminó a través del fuego infernal...
+
+406
+00:48:18,773 --> 00:48:21,524
+...because Broomhilda's worth it.
+...porque Broomhilda lo valía.
+
+407
+00:48:25,371 --> 00:48:27,326
+I know how he feel.
+Sé cómo se sentía él.
+
+408
+00:48:28,593 --> 00:48:31,660
+I think I'm just starting to realize that.
+Creo que estoy empezando a darme cuenta de eso.
+
+409
+00:48:37,023 --> 00:48:41,340
+Now, look, Django...
+Ahora. Mira, Django.
+
+410
+00:48:44,049 --> 00:48:48,294
+...I don't doubt that one day you'll save your lady love...
+No dudo que alguna vez salvarás a tu amada.
+
+411
+00:48:49,138 --> 00:48:53,011
+...but I can't let you go to Greenville in a good conscience.
+Pero no puedo dejarte ir a Greenville, de eso soy consciente.
+
+412
+00:48:54,056 --> 00:48:58,516
+A slave auction town in Mississippi isn't the place for you to visit.
+Una subasta de esclavos en Mississippi no es un lugar para que tú lo visites.
+
+413
+00:48:58,534 --> 00:49:01,565
+Free or not, it's just too dangerous.
+Libre o no, es muy peligroso.
+
+414
+00:49:04,377 --> 00:49:06,687
+But let me ask you a question.
+Pero, déjame hacerte una pregunta.
+
+415
+00:49:14,000 --> 00:49:16,613
+How do you like the bounty hunting business?
+¿Qué te parece el negocio de cazarrecompensas?
+
+416
+00:49:17,500 --> 00:49:20,466
+Kill white folks and they pay you for it?
+¿Matar blancos y que te paguen por eso?
+
+417
+00:49:20,883 --> 00:49:22,655
+What's not to like?
+¿Por qué no habría de gustarme?
+
+418
+00:49:22,793 --> 00:49:25,229
+Now, I have to admit, we make a good team.
+Debo admitirlo, hacemos un buen equipo.
+
+419
+00:49:25,379 --> 00:49:28,212
+I thought you was mad at me for killin' Big John and Lil Raj.
+¿No te enojaste porque maté a Big John y a Little Raj?
+
+420
+00:49:28,226 --> 00:49:33,029
+Yeah, on that occasion you were a tad overzealous, but normally, that's a good thing.
+Sí, fuiste demasiado entusiasta, pero, en general, eso es algo bueno.
+
+421
+00:49:33,387 --> 00:49:35,627
+How'd you like to partner up for the winter?
+¿Te interesaría acompañarme durante el invierno?
+
+422
+00:49:35,764 --> 00:49:37,755
+What you mean "partner up"?
+¿A qué te refieres?
+
+423
+00:49:37,933 --> 00:49:42,542
+You work with me through the winter till the snow melts...
+A que trabajemos juntos hasta que la nieve se derrita.
+
+424
+00:49:42,702 --> 00:49:45,221
+...I give you a third of my bounties.
+Te daré un tercio de las recompensas.
+
+425
+00:49:46,442 --> 00:49:50,399
+So we make some money this winter, and when the snow melts,
+Haremos dinero durante el invierno, y cuando la nieve se derrita...
+
+426
+00:49:50,529 --> 00:49:53,548
+I'll take you to Greenville myself
+...yo mismo te llevaré a Greenville...
+
+427
+00:49:53,616 --> 00:49:57,117
+and we'll find where they sent your wife.
+...y averiguaremos dónde está tu esposa.
+
+428
+00:50:00,966 --> 00:50:03,217
+Why you care what happen to me?
+¿Por qué te interesa lo que me suceda?
+
+429
+00:50:04,173 --> 00:50:06,695
+Why you care if I find my wife?
+¿Por qué te interesa que encuentre a mi esposa?
+
+430
+00:50:06,712 --> 00:50:08,089
+Frankly...
+Honestamente...
+
+431
+00:50:09,381 --> 00:50:12,312
+...I've never given anybody their freedom before.
+...nunca le había dado a nadie su libertad.
+
+432
+00:50:12,367 --> 00:50:16,708
+And now that I have, I feel vaguely responsible for you.
+Y ahora que lo he hecho, me siento un poco responsable por ti.
+
+433
+00:50:17,246 --> 00:50:21,617
+Plus, when a German meets a real life Siegfried, that's kind of a big deal.
+Además, cuando un alemán conoce a un Sigfried real, es algo importante.
+
+434
+00:50:23,529 --> 00:50:29,880
+As a German, I'm obliged to help you on your quest to rescue your beloved Broomhilda.
+Como alemán, estoy obligado a ayudarte... ...en tu aventura para rescatar a tu amada Broomhilda.
+
+435
+00:52:38,739 --> 00:52:39,729
+You got her.
+
+
+436
+00:52:46,538 --> 00:52:51,465
+Ooh. What happened to Mr. "I Wanna Shoot White Folks For Money"?
+¿Qué pasó con "quiero dispararle a blancos por dinero"?
+
+437
+00:52:51,627 --> 00:52:56,160
+- His son's with him. - Well, good. He'll have a loved one with him.
+Está con su hijo. Bien. Tendrá a un ser querido junto a él.
+
+438
+00:52:56,256 --> 00:52:59,001
+Maybe even share a last word.
+Quizás incluso tenga unas últimas palabras.
+
+439
+00:53:00,644 --> 00:53:02,809
+That's better than most of them get.
+Es más de lo que la mayoría recibe...
+
+440
+00:53:02,968 --> 00:53:05,428
+Damn sight better than he deserves.
+...y mucho más de lo que merece.
+
+441
+00:53:13,440 --> 00:53:15,176
+Put down the rifle.
+Baja el rifle.
+
+442
+00:53:17,616 --> 00:53:19,657
+Don't worry, I'm not mad at you.
+Descuida, no estoy enojado.
+
+443
+00:53:20,280 --> 00:53:23,065
+Let's take out Smitty Bacall's handbill.
+Saquemos el folleto de Smitty Bacall.
+
+444
+00:53:26,363 --> 00:53:28,282
+Read it aloud.
+Léelo en voz alta.
+
+445
+00:53:28,793 --> 00:53:31,108
+Consider that today's lesson.
+Considéralo la lección de hoy.
+
+446
+00:53:33,015 --> 00:53:36,152
+"Wanted. Dead or alive."
+"Se busca, vivo o muerto.
+
+447
+00:53:36,797 --> 00:53:40,711
+"Smitty Bacall and the Smitty Bacall"
+Smitty Bacall y su...
+
+448
+00:53:40,884 --> 00:53:43,137
+- Gang. - "Gang."
+...pandilla...
+
+449
+00:53:43,300 --> 00:53:46,967
+"For murder and stagecoach...
+...por asesinato y robo de diligen--
+
+450
+00:53:48,312 --> 00:53:49,928
+...robbery."
+"Diligencias".
+
+451
+00:53:50,002 --> 00:53:54,499
+- "Seven-zero-zero-zero..." - Seven thousand. Thousand.
+- "Siete, cero, cero, ce-- - "Siete mil". - "Siete-- - "Mil".
+
+452
+00:53:54,565 --> 00:53:58,775
+"$7,000 for Smitty Bacall."
+"Siete mil dólares por Smitty Bacall.
+
+453
+00:53:58,880 --> 00:54:05,997
+"$1,500 for each of his... ...gang..."
+1.500 por cada miembro de su... ...pan--
+
+454
+00:54:07,035 --> 00:54:09,026
+- Mem... - "Members."
+- "Pandilla". - "Pandilla".
+
+455
+00:54:09,302 --> 00:54:14,378
+"Known members of the Smitty Bacall Gang are as follas:"
+"Los miembros conocidos... ...de la pandilla de Smitty Bacall son los 'siguiendos' ".
+
+456
+00:54:14,466 --> 00:54:16,331
+- Follows. - "Follows."
+- "Siguientes". - "Siguientes".
+
+457
+00:54:16,462 --> 00:54:20,183
+"Dandy Michaels, Gerald Nash and..."
+"Dandy Michaels, Gerald Nash y--
+
+458
+00:54:21,300 --> 00:54:23,223
+Crazy Craig Koons.
+El Loco Craig Koons.
+
+459
+00:54:24,158 --> 00:54:26,508
+That is who Smitty Bacall is.
+Eso es lo que Smitty Bacall es.
+
+460
+00:54:26,638 --> 00:54:32,233
+If Smitty Bacall wanted to start a farm at 22, they would never have printed that.
+Si Smitty Bacall hubiese querido tener una granja a los 22... ...no habrían impreso esto.
+
+461
+00:54:32,352 --> 00:54:35,777
+But Smitty Bacall wanted to rob stagecoaches
+Pero Smitty Bacall quería robar diligencias...
+
+462
+00:54:35,910 --> 00:54:38,351
+and he didn't mind killing people to do it.
+...y no le importaba matar para lograrlo.
+
+463
+00:54:39,026 --> 00:54:42,360
+Do you want to save your wife by doing what I do?
+¿Quieres salvar a tu esposa haciendo lo que yo hago?
+
+464
+00:54:43,614 --> 00:54:48,790
+This is what I do. I kill people and sell their corpses for cash.
+Esto es lo que yo hago. Mato personas y luego vendo sus cadáveres.
+
+465
+00:54:49,642 --> 00:54:56,277
+This corpse is worth $7,000. Now quit your pussyfooting and shoot him.
+Este cadáver vale 7.000 dólares. Ahora deja de quejarte y dispárale.
+
+466
+00:55:05,932 --> 00:55:07,407
+Pa?
+¿Papá?
+
+467
+00:55:07,554 --> 00:55:09,112
+Pa!
+¡Papá!
+
+468
+00:55:17,353 --> 00:55:21,327
+Here. You need to keep this Smitty Bacall handbill.
+Toma. Quédate con el folleto de Smitty Bacall.
+
+469
+00:55:21,427 --> 00:55:23,637
+- Why? - It's good luck.
+- ¿Por qué? - Es de buena suerte.
+
+470
+00:55:23,737 --> 00:55:27,228
+You always keep the handbill of your first bounty.
+Siempre hay que quedarse con el folleto de la primera recompensa.
+
+471
+00:56:14,221 --> 00:56:15,916
+That's accurate.
+Eso es precisión.
+
+472
+00:57:24,191 --> 00:57:27,382
+Doctor, Django, how the hell are ya?
+Doctor, Django, ¿cómo están?
+
+473
+00:57:28,362 --> 00:57:30,524
+Who the hell-a you got there?
+¿A quiénes traen allí?
+
+474
+00:57:30,529 --> 00:57:32,694
+The Wilson-Lowe Gang.
+La pandilla Wilson-Lowe.
+
+475
+00:57:32,824 --> 00:57:35,828
+Who the hell is the Wilson-Lowe Gang?
+¿Cuál demonios es la pandilla Wilson-Lowe?
+
+476
+00:57:36,413 --> 00:57:41,119
+Bad Chuck Wilson and meaner Bobby Lowe and three of their acolytes.
+El malo Chuck Wilson y el aún peor Bobby Lowe, y tres de sus acólitos.
+
+477
+00:57:41,249 --> 00:57:44,914
+Huh. Well, just leave 'em out here, they ain't going nowhere.
+Déjenlos afuera, no se irán a ninguna parte.
+
+478
+00:57:45,045 --> 00:57:52,172
+Why don't you come in then out of the snowy snow and get yourselves some coffee. We had a birthday yesterday. Got some cake.
+Salgan de la nieve y les serviré café. Ayer festejamos un cumpleaños, todavía queda torta.
+
+479
+00:57:52,302 --> 00:57:54,351
+Pretty good.
+Está muy buena.
+
+480
+00:58:03,598 --> 00:58:06,548
+
+Luego de un invierno muy frío y muy lucrativo...
+
+481
+00:58:06,708 --> 00:58:09,908
+
+...Django y el Dr. Schultz bajaron de las montañas...
+
+482
+00:58:10,068 --> 00:58:12,650
+
+...y se dirigieron a...
+
+483
+00:58:15,867 --> 00:58:18,211
+Move along!
+¡Muévanse!
+
+484
+00:58:23,542 --> 00:58:25,636
+Move it, boy!
+¡Caminen!
+
+485
+00:58:27,170 --> 00:58:30,545
+Keep movin'. Get on up on that auction block.
+Avancen.
+
+486
+00:58:32,089 --> 00:58:35,124
+Don't let that mud slow you down. Keep going.
+Que el barro no los detenga, sigan.
+
+487
+00:58:50,865 --> 00:58:52,265
+Keep goin'!
+Continúen.
+
+488
+00:58:54,614 --> 00:58:58,528
+"Broomhilda Von Shaft. Age 27.
+Broomhilda Von Shaft, 27 años...
+
+489
+00:58:58,554 --> 00:59:00,945
+'r' on right cheek."
+...una "marca" en su mejilla derecha.
+
+490
+00:59:01,788 --> 00:59:04,041
+Calvin Candie.
+Calvin Candie.
+
+491
+00:59:04,207 --> 00:59:08,665
+He owns the fourth biggest cotton plantation in Mississippi: Candyland.
+Dueño de la cuarta plantación de algodón más grande de Mississippi. Candyland.
+
+492
+00:59:08,795 --> 00:59:11,378
+Candyland? Oh, so you've heard of it.
+- ¿Candyland? - ¿La has sentido nombrar?
+
+493
+00:59:11,485 --> 00:59:13,709
+Ain't no slave ain't heard of Candyland.
+Todos los esclavos han oído hablar de Candyland.
+
+494
+00:59:13,800 --> 00:59:22,053
+Well, apparently, that's where your wife is... - ...and that's the repellant gentleman who owns her. Let's just hope she works in the house, not in the field.
+Aparentemente allí se encuentra tu esposa. Y ese desagradable caballero es su dueño. Sólo esperemos que no esté trabajando en los campos.
+
+495
+00:59:22,184 --> 00:59:24,312
+Oh, no, she ain't no field nigger.
+No está en los campos.
+
+496
+00:59:24,436 --> 00:59:26,469
+She... she pretty.
+Es linda.
+
+497
+00:59:27,147 --> 00:59:29,340
+And she talk good, too.
+Y habla bien.
+
+498
+00:59:30,273 --> 00:59:33,117
+But when they tore her back up and then they...
+Pero cuando le destrozaron la espalda...
+
+499
+00:59:33,653 --> 00:59:36,061
+...burned that runaway "r" on her cheek...
+...y le quemaron la mejilla...
+
+500
+00:59:36,963 --> 00:59:38,412
+...they goddamned her.
+...la estropearon.
+
+501
+00:59:42,948 --> 00:59:46,655
+She ain't no field nigger but she ain't good enough for the house no more either.
+No es una negra de campo, y ahora tampoco puede trabajar en la casa.
+
+502
+00:59:46,684 --> 00:59:50,159
+They gonna try to make her a comfort girl. What's a comfort...? Oh.
+- Querrán hacerla una chica de confort. - ¿Qué es una chica de--
+
+503
+00:59:50,537 --> 00:59:52,427
+Not while I got freedom.
+No mientras tenga mi libertad.
+
+504
+00:59:53,965 --> 00:59:55,923
+Not while I got my gun.
+No mientras tenga mi arma.
+
+505
+00:59:58,613 --> 01:00:00,669
+So do we offer to buy her?
+¿Le ofreceremos comprarla?
+
+506
+01:00:03,183 --> 01:00:04,828
+So...
+Bueno...
+
+507
+01:00:06,144 --> 01:00:07,817
+...say...
+...digamos...
+
+508
+01:00:09,898 --> 01:00:15,518
+...a man wants to buy a horse. Needs to buy a horse.
+...que un hombre quiere comprar un caballo. Necesita comprar un caballo.
+
+509
+01:00:16,289 --> 01:00:23,124
+He walks up to the farmer's farm, and he knocks on the farmer's door and asks the farmer to buy his horse. And do you know what the farmer says?
+Llega a la granja del granjero, golpea su puerta y le dice... ...que quiere comprar su caballo. ¿Qué responde el granjero?
+
+510
+01:00:23,248 --> 01:00:25,753
+The farmer says no.
+El granjero dice: "No".
+
+511
+01:00:26,946 --> 01:00:31,959
+Well, I say fuck that farmer, and I'm stealin' that horse.
+Y yo digo: "A la mierda con el granjero". Me robaré ese caballo.
+
+512
+01:00:32,118 --> 01:00:36,318
+Fair enough. But now you're a horse thief, and they hang horse thieves.
+Claro, pero ahora eres un ladrón, y a los ladrones los cuelgan.
+
+513
+01:00:36,424 --> 01:00:40,381
+Not to mention the horse goes back to its original owner because the horse is still his property.
+Sin mencionar que el caballo vuelve con su dueño original.
+
+514
+01:00:40,512 --> 01:00:47,158
+We need her and we need a bill of sale. Well, if we ain't gonna try to buy her, then how we gonna get her?
+La necesitamos a ella junto con un recibo de compra. Si no la intentamos comprar, ¿cómo la conseguiremos?
+
+515
+01:00:47,936 --> 01:00:51,559
+May I offer an alternative plan of action?
+¿Puedo ofrecer un plan alternativo?
+
+516
+01:00:51,690 --> 01:00:53,228
+Go ahead.
+Adelante.
+
+517
+01:00:53,358 --> 01:01:00,050
+So... the man walks up to the farmer's farm, he knocks on the farmer's door...
+El hombre llega a la granja, golpea la puerta...
+
+518
+01:01:00,323 --> 01:01:05,406
+...and asks not to buy the horse, but the farm.
+...pero no ofrece comprar el caballo, sino la granja.
+
+519
+01:01:05,537 --> 01:01:09,009
+And makes an offer so ridiculous,
+Y le hace una oferta tan ridícula...
+
+520
+01:01:09,082 --> 01:01:11,881
+the farmer is forced to say yes.
+...que el granjero sólo puede decir que sí.
+
+521
+01:01:12,568 --> 01:01:19,575
+- We gonna offer to buy Candyland? - No, it's far too big. But apparently this farmer ain't all about the farm.
+¿Vamos a comprar Candyland? No, es demasiado grande... ...pero, aparentemente, a este granjero no sólo le interesan las granjas.
+
+522
+01:01:20,385 --> 01:01:43,279
+How much do you know about Mandingo fighting? What? Can you convincingly masquerade as someone who is an expert on Mandingo fighting? Why? Because my character is that of a big money buyer from Dusseldorf, here in Greenville to buy my way into the Mandingo fight game. And your character is a Mandingo expert I hired to help me do it. They call that "One-Eyed Charley."
+¿Qué sabes de la lucha de mandingos? ¿Qué? ¿Puedes representar convincentemente que eres un experto en lucha mandinga? ¿Por qué? Porque mi personaje es un gran comprador de Düsseldorf... ...llegado a Greenville para comprar mi entrada al mundo de la lucha mandinga... ...y tu personaje es el experto mandinga que contraté para ayudarme. A esto lo llaman "Charly el Tuerto".
+
+523
+01:01:46,328 --> 01:01:48,051
+Bonjour.
+Bonjour.
+
+524
+01:01:48,212 --> 01:01:53,912
+We're here to see Mr. Calvin Candie.
+Bon soir, negrita... ...venimos a ver al Sr. Calvin Candie.
+
+525
+01:01:53,960 --> 01:01:55,785
+Entraz.
+Entrez.
+
+526
+01:01:58,048 --> 01:01:59,842
+- Thank you. - Hm-mm.
+Gracias.
+
+527
+01:02:00,550 --> 01:02:03,167
+You want me to play a black slaver?
+¿Quieres que pase por un esclavista negro?
+
+528
+01:02:03,345 --> 01:02:06,019
+Ain't nothin' lower than a black slaver.
+Nada más bajo que un esclavista negro.
+
+529
+01:02:06,181 --> 01:02:09,640
+A black slaver is lower than the head house nigger...
+Un esclavista negro es más bajo que el negro de la casa grande.
+
+530
+01:02:10,310 --> 01:02:12,438
+...and, buddy, that's pretty fuckin' low.
+Y eso, compañero, ya está bastante abajo.
+
+531
+01:02:13,563 --> 01:02:19,984
+Then play him that way. Give me your black slaver.
+Pues actúa así... ...muéstrame tu esclavista negro.
+
+532
+01:02:31,164 --> 01:02:36,529
+Dr. Schultz! - Good to see you again! - Mr. Moguy.
+¡Dr. Schultz! Me alegro de volver a verle. Sr. Moguy.
+
+533
+01:02:36,530 --> 01:02:42,346
+Thank you for your assistance in creating the opportunity - for this appointment. - Nonsense, it's my job.
+Gracias por su ayuda al crear la oportunidad para este encuentro. No es nada, a eso me dedico.
+
+534
+01:02:42,509 --> 01:02:47,924
+So this is the One-Eyed Charley I've heard so much about. Yes, this is Django Freeman.
+Así que este es el Charly el Tuerto del que he oído hablar tanto. Sí, él es Django Freeman.
+
+535
+01:02:48,098 --> 01:02:52,891
+Django, this is Mr. Candie's lawyer, Leonide Moguy. Just call me Leo.
+Django, este es el abogado del Sr. Candie, Leonide Moguy. Llámeme sólo Leo.
+
+536
+01:02:53,061 --> 01:03:03,326
+Calvin's in the Julius Caesar room. You all wanna follow me? How long have you been associated with Mr. Candie? Oh, Calvin's father and I were about 11 when we went to boarding school together.
+Calvin está en la sala Julio César, ¿me siguen? ¿Cuánto hace que es socio del Sr. Candie? El padre de Calvin y yo tendríamos once cuando ya íbamos a la escuela juntos.
+
+537
+01:03:03,446 --> 01:03:06,634
+Calvin's father's father put me through law school.
+El padre del padre de Calvin me metió en la facultad de derecho.
+
+538
+01:03:06,700 --> 01:03:12,260
+One could almost say I was raised to be Calvin's lawyer. One could almost say youse a nigger.
+Casi se podría decir que me criaron para ser el abogado de Calvin. Casi se podría decir que eres un negro.
+
+539
+01:03:12,497 --> 01:03:28,677
+What did you say? - I said... - Nothing, he's just being cheeky. Uh, anything else about Mr. Candie that I should know before I meet him? Yes, he is a bit of a Francophile. What civilized people aren't? And he prefers Monsieur Candie to Mr. Candie.
+¿Cómo has dicho? He dicho-- Nada, sólo se hace el gracioso. ¿Algo más que deba saber sobre el Sr. Candie antes de conocerlo? Sí, es medio seguidor de Franco. ¿Qué gente civilizada no lo es? Y prefiere monsieur Candie a Sr. Candie.
+
+540
+01:03:28,716 --> 01:03:30,816
+
+Si c'est celà qu'il préfére.
+
+541
+01:03:30,979 --> 01:03:35,229
+He doesn't speak French. Don't speak French to him, it'll embarrass him.
+No habla francés. No le hable en francés, lo avergonzará.
+
+542
+01:03:38,064 --> 01:03:43,816
+Get back on top, now! Turn around! There you go.
+Vuelve a ponerte encima, dale la vuelta. Eso es. Eso es.
+
+543
+01:03:45,655 --> 01:03:48,483
+Why do you want to get in the Mandingo business?
+¿Por qué quiere meterse en el negocio mandinga?
+
+544
+01:03:50,560 --> 01:03:59,054
+You don't intend to allow your second to make the proper introductions? Quit stalling, now. Answer the question.
+¿No va a permitir que su ayudante haga las presentaciones adecuadas? Sin rodeos. Responda a la pregunta.
+
+545
+01:04:01,296 --> 01:04:07,261
+The awful truth? I'm bored. This seems like a good bit of fun.
+¿La cruda verdad? Me la paso aburrido. Esto parece bastante divertido.
+
+546
+01:04:12,182 --> 01:04:17,332
+Well, come on over. We got us a fight goin' on that's a good bit of fun.
+Bueno, venga acá. Tenemos una pelea en curso, que es bastante divertida.
+
+547
+01:04:21,107 --> 01:04:23,331
+Won't you accompany me to the bar?
+¿Me acompañaría al bar?
+
+548
+01:04:31,780 --> 01:04:34,418
+You don't wear a hat in the house, white man. Even I know that.
+No se lleva sombrero dentro de casa, hombre blanco, hasta yo lo sé.
+
+549
+01:04:43,380 --> 01:04:55,089
+- Dr. Schultz. - What a rare pleasure. Keep fighting, niggers. - And I might add, an honor. - Honor to meet you. Please have a seat, the pleasure's all mine. Get free man Django here whatever he wants.
+- ¡Dr. Schultz! - Un verdadero placer... ¡Sigan luchando, negros! ...y debo añadir, un honor. Honrado de conocerle, tome asiento, por favor, el placer es todo mío. Dale a Freeman Django lo que quiera.
+
+550
+01:04:55,266 --> 01:04:57,553
+And I'll have sweet tea and bourbon.
+Y yo tomaré un té dulce y bourbon.
+
+551
+01:05:17,205 --> 01:05:20,243
+Use your weight, boy, use your weight! There you go.
+¡Usa tu peso, muchacho, usa tu peso! ¡Eso es!
+
+552
+01:05:20,417 --> 01:05:22,670
+He's much bigger and stronger!
+¡Él es mucho más grande y fuerte!
+
+553
+01:05:22,836 --> 01:05:27,684
+Come on, now! He's not doing what I told him, for God's sakes.
+¡Por favor! Es que no hace lo que le dije. Por el amor de Dios.
+
+554
+01:05:28,334 --> 01:05:37,471
+Come on, now, boy! It's a fight to the death! - You either hit him or are you ain't?
+Bravo, Luigi, cosí, e dai. Dai che sei piú rapido. ¡Vamos, muchachos, esto es una pelea a muerte! ¡O tú o él!
+
+555
+01:05:42,242 --> 01:05:48,328
+- Big Fred, come on!
+Ecco lí, colla spalla al tappetto. La spalla al tappetto, giú! ¡Vamos, Big Fred!
+
+556
+01:05:48,486 --> 01:05:50,291
+Turn him around! Now...
+¡Dale la vuelta ya!
+
+557
+01:05:53,825 --> 01:05:58,459
+Use your strength, boy! Come on, now! Use your strength!
+¡Usa tu fuerza, muchacho! ¡Vamos ahora, usa tu fuerza!
+
+558
+01:06:00,248 --> 01:06:02,046
+There you go!
+¡Eso es!
+
+559
+01:06:03,376 --> 01:06:06,214
+There you go! Look at that.
+¡Eso es! ¡Mira eso!
+
+560
+01:06:06,921 --> 01:06:10,029
+See, I told you to put some more power in there.
+Sí, se lo dije, es un salvaje.
+
+561
+01:06:10,049 --> 01:06:13,728
+Do what I told you, boy! - There you go!
+Haz lo que te dije, chico. ¡Eso es!
+
+562
+01:06:13,887 --> 01:06:19,675
+- No! - Do what I told ya! Blind him black, boy! Blind him black!
+Haz lo que te dije. Al suelo de nuevo, chico. ¡Al suelo de nuevo!
+
+563
+01:06:21,811 --> 01:06:24,303
+- Oh, no, Luigi.
+¡No!
+
+564
+01:06:27,525 --> 01:06:31,439
+- Whoo! Whoo-hoo-hoo!
+
+
+565
+01:06:32,071 --> 01:06:33,243
+Oh...
+
+
+566
+01:06:43,791 --> 01:06:45,883
+Finish him.
+Acábalo.
+
+567
+01:06:49,380 --> 01:06:51,662
+Go on, boy, finish him!
+Vamos, chico, ¡acábalo!
+
+568
+01:06:55,637 --> 01:07:06,669
+That's why they call him Big Fred. - Worth every penny. - Well, arrivederci, Luigi. Come on up, now, boy. Get yourself a rest. You did a fine job. A real fine job.
+¡Por eso lo llaman Big Fred! Vale cada centavo. Bueno, ¡arrivederci, Luigi! Levanta, muchacho, date un descanso... ...has hecho buen trabajo, buen trabajo de verdad.
+
+569
+01:07:07,106 --> 01:07:08,813
+Mercedes.
+
+
+570
+01:07:29,921 --> 01:07:31,426
+Tequila.
+Tequila.
+
+571
+01:07:41,140 --> 01:07:42,642
+What's your name?
+¿Cómo te llamas?
+
+572
+01:07:44,811 --> 01:07:46,408
+Django.
+Django.
+
+573
+01:07:48,731 --> 01:07:50,777
+Can you spell it?
+¿Sabes deletrearlo?
+
+574
+01:07:52,527 --> 01:07:56,713
+D-J-A-N-G-O.
+D, J, A, N, G, O.
+
+575
+01:07:58,074 --> 01:08:01,477
+The D is silent. I know.
+La D es muda. Ya lo sé.
+
+576
+01:08:08,679 --> 01:08:17,472
+Mr. Moguy, want you to take care of my new boy here. You find him a room with a soft bed, then you bring him up a pony to lick his pole.
+Umberto, andiamo. Sr. Moguy... Quiero que se encargue de este mi nuevo muchacho. Búsquele un cuarto con cama blanda... ...y mándele un poni a que le lama el palo.
+
+577
+01:08:17,594 --> 01:08:25,561
+But you be ready to travel to Candyland tomorrow morning, now, ya hear? Yessir, Monsieur Candie. Before you go, Roscoe, get Fred here a tall beer.
+Prepárate a viajar a Candyland mañana por la mañana, ¿me oíste? Sí, monsieur Candie. Antes de irte, Roscoe, dale a Fred un cerveza grande.
+
+578
+01:08:29,397 --> 01:08:34,010
+You enjoy that, boy. You've earned it. Yessir.
+Disfrútala, muchacho. Te lo has ganado. Sí, señor.
+
+579
+01:08:43,369 --> 01:08:47,216
+- What's your name, boy? - His name is Django Freeman.
+¿Cómo te llamas, muchacho? Se llama Django Freeman.
+
+580
+01:08:50,710 --> 01:08:52,442
+Where'd you dig him up?
+¿De dónde lo sacó?
+
+581
+01:08:52,469 --> 01:08:56,208
+A fortuitous turn of events brought Django and myself together.
+Un hecho fortuito hizo que Django y yo termináramos juntos.
+
+582
+01:08:57,467 --> 01:08:59,669
+I've heard tell about you.
+He oído hablar de ti.
+
+583
+01:09:00,303 --> 01:09:09,726
+I heard you been telling everybody them Mandingos ain't no damn good. Ain't nothin' nobody is sellin' is worth buyin'. I'm curious... what makes you such a Mandingo expert?
+He oído que le dices a todo el mundo que los mandingas no son tan buenos... ...y nada de lo que está en venta merece comprarlo. Me pregunto... ...¿qué te hace un experto en mandinga?
+
+584
+01:09:11,689 --> 01:09:14,238
+I'm curious what makes you so curious.
+Y yo me pregunto por qué se lo pregunta.
+
+585
+01:09:17,403 --> 01:09:19,497
+- What did you say, boy? - Calm down, Butch.
+- ¿Qué dijiste muchacho? - Cálmate, Butch.
+
+586
+01:09:20,531 --> 01:09:22,221
+No offense given...
+Si no quiso ofender...
+
+587
+01:09:22,700 --> 01:09:23,906
+...none taken.
+...no hay ofensa.
+
+588
+01:09:24,077 --> 01:09:25,784
+Monsieur Candie...
+Sr. Candie...
+
+589
+01:09:25,789 --> 01:09:31,092
+...I'd appreciate if you could direct your line of inquiry toward me. One...
+...apreciaría si pudiera dirigir sus preguntas hacia mí. Primero...
+
+590
+01:09:31,709 --> 01:09:34,875
+...you do not have anything to drink. Can I get you a tasty refreshment?
+...no tiene nada para beber, ¿puedo traerle un rico refresco?
+
+591
+01:09:35,004 --> 01:09:44,105
+- Yes! I'll have a beer. - Wunderbar. Roscoe, a beer for the man with the beard, and I will have a Polynesian Pearl Diver. Do not spare the rum.
+¡Sí! Tomaré una cerveza. Wunderbar. Roscoe, una cerveza para el hombre de barba... ...y yo tomaré un Pearl Diver de la Polinesia, no escatime en el ron.
+
+592
+01:09:44,128 --> 01:09:54,931
+Doc... I am a seasoned slaver. You are, well, you are a neophyte. I'm simply tryin' to ascertain if this cowboy here is takin' advantage of you.
+Doc... ...yo soy un experto en esclavos, usted es, bueno, es un neófito. Simplemente intento averiguar si este vaquero está aprovechándose de usted.
+
+593
+01:09:56,401 --> 01:09:59,621
+With all due respect, Monsieur Candie...
+Con el debido respeto, monsieur Candie...
+
+594
+01:10:00,310 --> 01:10:02,323
+...I didn't seek you out for your advice.
+...no lo busqué por consejo.
+
+595
+01:10:02,365 --> 01:10:07,208
+I sought you out to purchase a fighting nigger at above top-dollar market price.
+Lo busqué para comprar un negro luchador de lo mejor que haya en el mercado.
+
+596
+01:10:07,370 --> 01:10:12,632
+Now I was under the impression, when you granted me an audience, it would be to discuss business.
+Tenía la impresión cuando me concedió audiencia... ...que sería para discutir sobre negocios.
+
+597
+01:10:15,169 --> 01:10:17,638
+Well, we weren't talkin' business yet.
+Bueno, no estábamos haciendo negocios aún.
+
+598
+01:10:17,797 --> 01:10:20,141
+We were discussin' my curiosity.
+Estamos discutiendo mi curiosidad.
+
+599
+01:10:22,427 --> 01:10:23,417
+Thank you.
+
+
+600
+01:10:23,558 --> 01:10:26,302
+Roscoe, Coco, go outside and play.
+Roscoe, Coco, vayan afuera a jugar.
+
+601
+01:10:28,307 --> 01:10:31,766
+Sheba... you stay right there.
+Sheba... ...quédate allí mismo.
+
+602
+01:10:31,936 --> 01:10:34,178
+I know you didn't mean me.
+Sé que no me incluía.
+
+603
+01:10:35,231 --> 01:10:37,923
+- Prost! - German.
+Prost. Jambo.
+
+604
+01:10:38,651 --> 01:10:52,502
+Now, according to Moguy, if I do business with you, I'm doing business with both y'all. He does the eyeballin', you the billfold? Is that it? Well, you don't make it sound too flattering, but more or less, yeah. Hm.
+Ahora, de acuerdo con Moguy... ...si hago negocios contigo, estoy haciendo negocios con ambos. Él inspecciona, tú eres el del dinero, ¿es así? No lo hace sonar muy halagador, pero más o menos, sí.
+
+605
+01:10:53,791 --> 01:10:56,957
+So... ...Bright Boy...
+Entonces... ...chico brillante...
+
+606
+01:10:57,044 --> 01:11:01,401
+...Moguy tells me you looked over my African flesh and you was none too impressed, huh?
+...Moguy dime que miraste mi carne africana... ...y no le impresionó ninguno.
+
+607
+01:11:01,507 --> 01:11:03,405
+Not for top dollar.
+No son de lo mejor.
+
+608
+01:11:05,178 --> 01:11:07,348
+Well, then, we got nothin' more to talk about.
+Entonces no tenemos nada más de qué hablar.
+
+609
+01:11:07,388 --> 01:11:09,625
+You see, you wanna buy a beat-ass nigger from me,
+Verá, usted quiere comprar un negro peleador mío...
+
+610
+01:11:09,682 --> 01:11:14,716
+those are the beat-ass niggers I wanna sell so... He don't wanna buy the niggers you wanna sell.
+...esos son todos los negros peleadores que quiero vender, así que... Él no quiere comprar los negros que usted quiere vender.
+
+611
+01:11:15,021 --> 01:11:18,184
+He wants the nigger you don't wanna sell.
+Él quiere el negro que usted no quiere vender.
+
+612
+01:11:18,357 --> 01:11:22,658
+Well, I don't sell the niggers I don't wanna sell.
+No vendo los negros que no quiero vender.
+
+613
+01:11:24,906 --> 01:11:28,570
+Well, you won't sell your best.
+Bueno. No venderá al mejor.
+
+614
+01:11:28,743 --> 01:11:31,155
+You won't even sell your second best.
+Ni siquiera venderá al segundo mejor.
+
+615
+01:11:31,329 --> 01:11:34,993
+But your third best...? You don't want to sell him either.
+Pero al tercero mejor, tampoco quiere vendérselos a él...
+
+616
+01:11:35,166 --> 01:11:39,080
+But if I made you an offer so ridiculous you'd be forced to consider it...
+...pero si hago una oferta tan ridícula que se viera forzado a considerarla...
+
+617
+01:11:39,879 --> 01:11:42,893
+...who knows what could happen?
+¿Quién sabe lo que podría pasar?
+
+618
+01:11:44,258 --> 01:11:46,786
+And what do you consider ridiculous?
+¿Y que considera usted ridículo?
+
+619
+01:11:47,498 --> 01:11:52,081
+For a truly talented specimen, the right nigger?
+Por un verdadero espécimen talentoso, ¿el negro correcto?
+
+620
+01:11:53,392 --> 01:11:55,440
+How much would you say, Django?
+¿Cuánto dirías, Django?
+
+621
+01:11:58,800 --> 01:12:00,600
+Twelve thousand dollars.
+Doce mil dólares.
+
+622
+01:12:05,071 --> 01:12:09,076
+Well, gentlemen, you had my curiosity,
+¡Caballeros! Tenían mi curiosidad.
+
+623
+01:12:09,242 --> 01:12:11,165
+but now you have my attention.
+Ahora tienen mi atención.
+
+624
+01:12:24,841 --> 01:12:44,370
+Willie. Willie. Hold up! Hold up. Ah! - Good morning, gentlemen. - Good Dr. Schultz. - Beautiful morning, isn't it? - You couldn't have picked a better one. Please, won't you take a ride with us here in the Victoria. Oh, thank you very much. You can tie your horse up back there.
+¡Willie! Willie. ¡Aguarden! Esperen. Buenos días, caballeros. El buen Dr. Schultz. Hermosa mañana, ¿no es así? No podría haber elegido una mejor. Por favor, daría un paseo con nosotros en el Victoria. Muchas gracias. Ate su caballo atrás.
+
+625
+01:12:52,444 --> 01:12:53,737
+Django.
+¡Django!
+
+626
+01:12:58,541 --> 01:13:02,171
+Where I part company from many of my phrenologist colleagues
+Difiero mucho de mis colegas frenólogos...
+
+627
+01:13:02,266 --> 01:13:11,794
+is I believe there is a level above bright, above talented, above loyal that a nigger can aspire to.
+...porque creo que hay un nivel sobre lo brillante... ...sobre lo talentoso, sobre lo leal, al que un negro puede aspirar.
+
+628
+01:13:11,853 --> 01:13:16,764
+Say, one nigger that just pops up in 10,000.
+Nombre un negro que sobresalga de diez mil.
+
+629
+01:13:16,809 --> 01:13:18,631
+The exceptional nigger.
+Un negro excepcional.
+
+630
+01:13:19,312 --> 01:13:21,361
+Bright day, huh, Bright Boy?
+Un día brillante, ¿verdad, negro brillante?
+
+631
+01:13:22,481 --> 01:13:23,898
+Sun is up.
+El sol está en su tope.
+
+632
+01:13:24,817 --> 01:13:26,683
+Shining on all of us.
+Brillando sobre todos nosotros.
+
+633
+01:13:31,449 --> 01:13:34,362
+- Have a seat, doc. - Thank you.
+Siéntese, Doc.
+
+634
+01:13:34,535 --> 01:13:44,533
+Quite an honor. - The honor is all ours. - Thank you. But I do believe that, given time, exceptional niggers like Bright Boy here...
+Un verdadero honor. - El honor es todo nuestro. - Gracias. ...pero sí creo que, con el tiempo... ...los negros excepcionales, como este chico brillante...
+
+635
+01:13:45,338 --> 01:13:47,570
+...become if not frequent...
+...vendrán frecuentemente...
+
+636
+01:13:48,345 --> 01:13:50,040
+...more frequent.
+...más frecuentemente.
+
+637
+01:13:51,711 --> 01:13:56,399
+Bright Boy, you are that one in 10,000.
+Chico brillante... ...eres uno en diez mil.
+
+638
+01:13:56,491 --> 01:13:59,436
+The name of the game is keep up, not catch up, nigger.
+El nombre del juego es continuar, no ponerse al día, negro.
+
+639
+01:14:12,323 --> 01:14:13,700
+- Whoa!
+
+
+640
+01:14:15,201 --> 01:14:18,626
+- Touch your guns, you die. - Everybody, calm down!
+Si tocan sus armas, mueren. ¡Todos calmados!
+
+641
+01:14:18,788 --> 01:14:26,800
+Now I saw the whole thing. No harm done. Are you kidding me? - This nigger just... - I said no harm done! Now take your hand off your pistol!
+Vi todo, no hubo daño. ¿Me estás jodiendo? Este negro-- ¡Dije que no hubo daño! ¡Saquen sus manos de las pistolas!
+
+642
+01:14:27,880 --> 01:14:31,170
+Butch, that means you too.
+¡Butch! También es para ti.
+
+643
+01:14:31,884 --> 01:14:34,888
+Everybody stop antagonizing my guest.
+Todos dejen de molestar a mis huéspedes.
+
+644
+01:14:36,389 --> 01:14:39,219
+Hoot! Get back up on your horse.
+¡Hoot! Vuelve a tu caballo.
+
+645
+01:14:39,350 --> 01:14:40,971
+He broke my collarbone!
+¡Rompió mi clavícula!
+
+646
+01:14:41,060 --> 01:14:48,731
+For God's sake, somebody please help Hoot here back up on his goddamn horse. - Yessir, boss. - Oh, now you are one lucky nigger.
+Por Dios, alguien que ayude a Hoot por favor a subir a su maldito caballo. Es un negro con suerte.
+
+647
+01:14:49,944 --> 01:14:56,245
+You better listen to your boss, white boy. Oh, I'm gonna go walking in the moonlight with you. You wanna hold my hand?
+Tiene que escuchar a su jefe, muchacho blanco. Te puedo acompañar a un paseo a la luz de la luna. ¿Y vamos agarrados de la mano?
+
+648
+01:15:02,362 --> 01:15:05,315
+Willie, take us home.
+¡Willie! Llévanos a casa.
+
+649
+01:15:07,420 --> 01:15:09,411
+Start moving!
+
+
+650
+01:15:15,803 --> 01:15:17,055
+Head 'em out!
+
+
+651
+01:16:02,683 --> 01:16:05,768
+You got a problem with your eyeball, boy? No, sir.
+¿Tiene un problema en el ojo, muchacho? No, señor.
+
+652
+01:16:05,811 --> 01:16:08,234
+You want a boot heel in it?
+¿Quiere un taco de bota en él?
+
+653
+01:16:08,522 --> 01:16:12,686
+No, sir. Then you keep your goddamn eyeballs off me.
+No, señor. Entonces, sácame tu maldito ojo de encima.
+
+654
+01:16:12,860 --> 01:16:16,225
+You flash that bad look at me again, I'll give you a reason not to like me.
+Mírame así de nuevo... ...y te daré un motivo para no gustarte.
+
+655
+01:16:16,259 --> 01:16:17,795
+Now move, nigger!
+¡Ahora muévete, negro!
+
+656
+01:16:19,910 --> 01:16:22,057
+You niggers are gonna understand something about me.
+Ustedes negros, van a entender algo sobre mí.
+
+657
+01:16:22,174 --> 01:16:24,089
+I'm worse than any of these white men here.
+Soy peor que cualquiera de estos hombres blancos.
+
+658
+01:16:24,267 --> 01:16:27,851
+You get the molasses out your ass, you keep your goddamn eyeballs off me.
+Saquen la melaza de su trasero y sáquenme su maldito ojo de encima.
+
+659
+01:16:27,953 --> 01:16:31,153
+He is a rambunctious sort, ain't he?
+Es un poco bullicioso, ¿no es así?
+
+660
+01:16:31,209 --> 01:16:32,575
+Indeed.
+¡En efecto!
+
+661
+01:16:35,059 --> 01:16:38,437
+May we stop for a moment so I may put a word in my man's ear?
+¿Podría detenerse por un momento? ¿Así puedo hablar con mi hombre al oído?
+
+662
+01:16:38,615 --> 01:16:42,349
+You know, I'm expecting to fall in love once I see the specimens at Candyland,
+Sí, estoy esperando enamorarme una vez que vea los especímenes en Candyland...
+
+663
+01:16:42,389 --> 01:16:50,116
+so before that moment, it would be good if I could have a confidential strategy meeting with my confidant.
+...antes de ese momento, sería bueno si pudiera tener... ...una reunión estratégica en privado con mi confidente.
+
+664
+01:16:53,087 --> 01:16:54,929
+You mind telling me what the hell you doing?
+¿Le importaría decirme qué demonios está sucediendo?
+
+665
+01:16:55,003 --> 01:16:57,539
+I confirmed that Broomhilda's at Candyland.
+He confirmado que Broomhilda está en Candyland.
+
+666
+01:17:01,088 --> 01:17:07,300
+- You're sure it's her? - He didn't call her by name, but she's a young lady, whip marks on her back and speaks German.
+¿Seguro que es ella? No la llamó por el nombre, pero es una joven dama... ...marcas de látigo en su espalda y habla alemán.
+
+667
+01:17:07,477 --> 01:17:09,343
+Now, while it's not wise to assume,
+
+
+668
+01:17:09,363 --> 01:17:16,779
+in this instance, I think it's pretty safe. Point being, don't get so carried away with your retribution.
+En este caso, creo que es bastante seguro. El punto es... ...no te dejes arrastrar por la venganza.
+
+669
+01:17:16,789 --> 01:17:28,662
+You lose sight of why we're here. - You think I lost sight of that? - Yes, I do. Stop antagonizing Candie. You're going to blow this whole charade, or more than likely get us both killed.
+No te olvides por qué estamos aquí. ¿Crees que me olvido? ¡Sí, así es! ¡Deja de enfrentarte a Candie! Vas a revelar toda esta farsa y, lo más probable, tendrás dos muertos...
+
+670
+01:17:28,663 --> 01:17:33,496
+And I, for one, don't intend to die in Chickasaw County, Mississippi, USA.
+...y por mi parte, no tengo intención de morir en Chickasaw, Mississippi, EE.UU.
+
+671
+01:17:33,652 --> 01:17:39,405
+I'm not antagonizing him. I'm intriguing him. You're yelling abuse at these poor slaves.
+No me estoy enfrentando. Lo estoy intrigando. ¡Te estás quejando ante el abuso de estos pobres esclavos!
+
+672
+01:17:40,186 --> 01:17:45,801
+I recall the man who had me kill another man in front of his son
+Recuerdo el hombre... ...que me hizo matar a otro enfrente de su hijo...
+
+673
+01:17:45,848 --> 01:17:47,772
+and he didn't bat a eye.
+...sin inmutarse.
+
+674
+01:17:49,056 --> 01:17:50,456
+You remember that?
+¿Recuerdas eso?
+
+675
+01:17:52,377 --> 01:17:57,524
+Yeah, of course I remember. What you said was that this is my world...
+¡Por supuesto que lo recuerdo! Lo que tú dijiste fue... "Este no es mi mundo.
+
+676
+01:17:58,355 --> 01:18:00,477
+...and in my world you gotta get dirty.
+En mi mundo tú tienes que ensuciarte."
+
+677
+01:18:01,243 --> 01:18:04,368
+So that's what I'm doing. I'm gettin' dirty.
+Así que eso es lo que hago. Me ensucio.
+
+678
+01:18:07,849 --> 01:18:11,200
+Well, you're paraphrasing a tad, but...
+Estás parafraseando un poco, pero...
+
+679
+01:18:12,534 --> 01:18:14,761
+...that was the general gist.
+...esa era la idea.
+
+680
+01:18:18,423 --> 01:18:20,243
+See you at Candyland.
+Nos vemos en Candyland.
+
+681
+01:18:27,189 --> 01:18:30,307
+All right, niggers, back at it.
+¡Listos, negros! Vamos.
+
+682
+01:18:31,376 --> 01:18:33,650
+That means you too, Moonlight.
+Tú también, Luz de Luna.
+
+683
+01:19:20,780 --> 01:19:23,906
+I'll be. D'Artagnan!
+Ahí está. ¡D'Artagnan!
+
+684
+01:19:24,050 --> 01:19:27,315
+Now, boy, why do a fool thing like run off?
+¿Por qué hiciste algo tan tonto como huir?
+
+685
+01:19:27,421 --> 01:19:29,595
+I can't fight no more, Monsieur Candie.
+No puedo pelear más, Monsieur Candie.
+
+686
+01:19:29,744 --> 01:19:46,897
+Yes, you can. You might not be able to win, but your ass can fight. Mr. Stonesipher, would you please shut these goddamn dogs up? - I cannot hear myself think! - Quiet down, Marsha! Marsha, hush up! Marsha! Hush up! Hey! Get these goddamn dogs away from this nigger!
+¡Sí que puedes! Tal vez no seas capaz de ganar, pero tu trasero puede pelear. Sr. Stonesipher, ¿podría callar a esos malditos perros? ¡No puedo escuchar ni lo que pienso! ¡Basta, Marsha! ¡Silencio, Marsha! ¡Marsha, silencio! ¡Alejen los perros de ese negro!
+
+687
+01:19:56,075 --> 01:20:01,655
+Come on now, boy... get on out that tree. Yessir.
+Eso es. - Baja del árbol. - Sí, señor.
+
+688
+01:20:23,869 --> 01:20:29,752
+How long was he loose? A night. Day.
+¿Cuánto tiempo estuvo perdido? Una noche... ...un día...
+
+689
+01:20:29,775 --> 01:20:31,545
+Half the other night.
+...más la mitad de otra noche.
+
+690
+01:20:32,388 --> 01:20:34,218
+How far he get off the property?
+¿A qué distancia se alejó de la propiedad?
+
+691
+01:20:34,320 --> 01:20:36,099
+'Bout 20 miles off the prop.
+Como veinte quilómetros.
+
+692
+01:20:36,269 --> 01:20:39,940
+Pretty far considering that limp he got. Hm.
+Bastante lejos, considerando su cojera.
+
+693
+01:20:40,989 --> 01:20:46,310
+Mr. Moguy, who was D'Artagnan supposed to fight on Friday? One-a this new lot.
+Sr. Moguy, ¿con quién tenía que pelear D'Artagnan el viernes? Uno del nuevo lote.
+
+694
+01:20:47,445 --> 01:20:50,231
+Well, way he looks now, a blind Indian wouldn't bet a bead on him.
+Por cómo se ve, ni un indio ciego apostaría un cordón por él.
+
+695
+01:20:50,294 --> 01:20:57,116
+Please, Monsieur Candie, I ain't got it in me no more. - Now, now, now, now, now. - I can't... Now, no beggin'.
+Por favor, Sr Candie, no puedo hacerlo. No puedo más-- No, no, no, no, no empieces.
+
+696
+01:20:57,290 --> 01:20:59,759
+No playin' on my soft heart.
+No quieras ablandarme el corazón.
+
+697
+01:21:03,169 --> 01:21:05,761
+- You in trouble now, son. - Yessir.
+Hijo, estás en problemas.
+
+698
+01:21:08,676 --> 01:21:12,226
+I done paid $500 for you.
+Pagué 500 dólares por ti.
+
+699
+01:21:12,388 --> 01:21:19,813
+When I pay $500, then I expect to get five fights out of a nigger - 'fore he roll over and play dead. - Sir.
+Cuando los pagué... ...esperaba tener cinco peleas antes de verte morir.
+
+700
+01:21:19,905 --> 01:21:26,830
+You got to understand that I'm runnin' a business here. - You fought three fights. - But I won every one.
+Tienes que entender, es mi negocio. Peleaste tres veces. Pero gané todas.
+
+701
+01:21:26,878 --> 01:21:28,469
+Yes, you did. Yes, you did.
+Así es. Así es.
+
+702
+01:21:28,485 --> 01:21:31,575
+But that last one, you muddled the line between winnin' and losin'.
+Pero en la última apenas lo conseguiste.
+
+703
+01:21:31,741 --> 01:21:32,788
+Yessir.
+
+
+704
+01:21:35,178 --> 01:21:37,501
+Still, the fact remains:
+Así que el trato continúa.
+
+705
+01:21:37,538 --> 01:21:41,293
+I pay $500, I want five goddamn fights!
+Si pago 500 dólares, quiero cinco malditas peleas.
+
+706
+01:21:41,459 --> 01:21:44,008
+So what about my $500, huh?
+¿Qué hay de mis 500 dólares?
+
+707
+01:21:45,789 --> 01:21:47,803
+What about my $500?
+¿Qué hacemos con mis 500 dólares?
+
+708
+01:21:49,161 --> 01:21:50,878
+You gonna reimburse me?
+¿Me los vas a reembolsar?
+
+709
+01:21:56,859 --> 01:22:01,483
+You even know what "reimburse" means? Huh?
+¿Sabes lo que esa palabra significa?
+
+710
+01:22:07,529 --> 01:22:09,484
+I'll reimburse you!
+¡Yo se lo reembolsaré!
+
+711
+01:22:13,018 --> 01:22:14,447
+You will?
+¿Sí?
+
+712
+01:22:15,660 --> 01:22:17,196
+Yep.
+
+
+713
+01:22:19,859 --> 01:22:26,292
+You'll pay $500 for practically a one-eyed old Joe ain't fit to push a broom?
+Pagará 500 dólares... ...¿por un casi tuerto que ni siquiera puede usar una escoba?
+
+714
+01:22:26,316 --> 01:22:27,716
+No, he won't.
+No, no lo hará.
+
+715
+01:22:29,723 --> 01:22:31,934
+He just tired of you toyin' with him is all.
+Solo está harto de verlo jugar con él.
+
+716
+01:22:32,843 --> 01:22:34,800
+Matter of fact, so am I.
+De hecho, yo también.
+
+717
+01:22:34,971 --> 01:22:37,440
+But we ain't payin' a penny for that pickaninny.
+Pero no pagaremos nada por ese negro...
+
+718
+01:22:37,482 --> 01:22:39,568
+Ain't got no use for him. Ain't that right, doc?
+No tenemos ni un uso para él. ¿Verdad, Doc?
+
+719
+01:22:40,997 --> 01:22:42,349
+You heard him.
+¡Ya lo escuchó!
+
+720
+01:22:51,529 --> 01:22:59,113
+You're gonna have to excuse Mr. Stonesipher's slack-jawed gaze. He ain't never seen a nigger like you ever in his life.
+Tendrá que disculparme, Sr. Stonesipher, mandíbula floja... ...nunca vio a un negro como este en su vida.
+
+721
+01:22:59,768 --> 01:23:01,869
+Ain't that right, Mr. Stonesipher?
+¿Tengo razón, Sr. Stonesipher?
+
+722
+01:23:04,041 --> 01:23:05,593
+That right.
+Es verdad.
+
+723
+01:23:06,392 --> 01:23:07,929
+For that matter...
+El tema es que...
+
+724
+01:23:09,213 --> 01:23:11,077
+...nor have I.
+...no hay acuerdo.
+
+725
+01:23:16,645 --> 01:23:18,059
+Now...
+Ahora...
+
+726
+01:23:19,073 --> 01:23:22,352
+...seein' as you won't pay a penny for this pickaninny here...
+Ya que no pagará nada por este negro...
+
+727
+01:23:24,774 --> 01:23:28,188
+...you won't mind me handlin' this nigger any way I see fit?
+...no le importará que haga lo que quiera con él.
+
+728
+01:23:29,100 --> 01:23:30,853
+He's your nigger.
+Es su negro.
+
+729
+01:23:34,539 --> 01:23:36,708
+Mr. Stonesipher?
+¿Sr. Stonesipher?
+
+730
+01:23:37,491 --> 01:23:41,462
+Let Marsha and her bitches send D'Artagnan to nigger heaven.
+Haga que Marsha y sus perras envíen a D'Artagnan al cielo de los negros.
+
+731
+01:23:41,594 --> 01:23:46,411
+- Marsha! Marsha, hey, get him!
+¡Marsha! ¡Al negro!
+
+732
+01:23:47,877 --> 01:23:50,096
+Get 'im, get 'im!
+
+
+733
+01:23:51,130 --> 01:23:53,622
+- Yeah! - Whoo!
+
+
+734
+01:23:53,799 --> 01:23:55,210
+Whoo-ee!
+
+
+735
+01:24:23,537 --> 01:24:27,952
+Your boss looks a little green around the gills for a blood sport like nigger fighting.
+Su jefe se ve un poco descompuesto ante... ...un deporte sangriento como la pelea de negros.
+
+736
+01:24:28,039 --> 01:24:32,893
+Nah, he just ain't used to seein' a man ripped apart by dogs is all.
+No. No le gusta ver a un hombre siendo destripado por perros. Eso es todo.
+
+737
+01:24:33,339 --> 01:24:34,625
+Hm.
+
+
+738
+01:24:35,612 --> 01:24:37,093
+You are used to it?
+¿Usted está acostumbrado?
+
+739
+01:24:37,237 --> 01:24:46,883
+I'm just a little more used to Americans than he is. - Hm. - Now, Monsieur Candie... ...whenever you're ready.
+Soy un poco más norteamericano que él. Ahora, Monsieur Candie... ...cuando quiera.
+
+740
+01:24:47,023 --> 01:24:52,222
+We rode five hours so you could show off your stock. Let's get to it.
+Cabalgamos cinco horas para ver su mercancía. Hagámoslo.
+
+741
+01:24:53,442 --> 01:24:57,811
+'Cause as of now, if he's an example, I ain't impressed.
+Porque si esta es una muestra... ...no estoy impresionado.
+
+742
+01:24:59,963 --> 01:25:01,443
+Follow me.
+Síganme.
+
+743
+01:26:58,734 --> 01:27:01,442
+Line 'em up to the left here now, boy.
+Hagan una fila, negros.
+
+744
+01:27:03,072 --> 01:27:04,449
+Stand up straight, now!
+
+
+745
+01:27:05,616 --> 01:27:06,902
+Get up there.
+Eso es.
+
+746
+01:27:07,076 --> 01:27:09,659
+Get up there, boy. Come on.
+
+
+747
+01:27:09,698 --> 01:27:11,578
+Give me a line! Give me a line!
+Una fila, una fila.
+
+748
+01:27:11,622 --> 01:27:13,716
+Get in line there! Straighten up!
+Ahora, una fila.
+
+749
+01:28:13,245 --> 01:28:15,070
+Hello! Stephen, my boy!
+¡Hola, Steven!
+
+750
+01:28:15,109 --> 01:28:17,818
+Yeah, yeah, yeah. Hello, my ass.
+Sí, "hola" mi trasero.
+
+751
+01:28:17,838 --> 01:28:20,950
+Who this nigger up on that nag?
+¿Quién es ese negro en el jamelgo?
+
+752
+01:28:21,101 --> 01:28:34,782
+Stephen, you have nails for breakfast? What's-a matter? Why you so ornery? - You miss me, huh? - Oh, yessir. I miss you like a hog miss slop! - Like a baby miss mammy's titty.
+Steven desayunó mal. ¿Qué te pasa, por qué tan intratable, me extrañaste? Sí, señor, lo extraño, como cerdo que extraña su charco... ...como bebé extraña la teta de mamá.
+
+753
+01:28:34,824 --> 01:28:39,047
+I miss you like I misses a rock in my shoe.
+Lo extrañé como extraño una piedra en mi zapato.
+
+754
+01:28:41,080 --> 01:28:45,710
+Now, I axed you: Who this nigger on that nag?
+Ahora le pregunto, ¿quién es ese negro en ese jamelgo?
+
+755
+01:28:45,758 --> 01:28:47,514
+Hey, Snowball?
+Oiga, Bola de nieve.
+
+756
+01:28:48,620 --> 01:28:52,303
+Wanna know my name or the name of my horse, you ask me.
+Si quiere saber mi nombre o el de mi caballo sólo tiene que preguntármelo.
+
+757
+01:28:52,473 --> 01:28:55,306
+Just who the hell you callin' "Snowball," horse boy?
+¿Cómo te atreves a llamarme "Bola de nieve"?
+
+758
+01:28:55,310 --> 01:29:05,407
+I'll snatch your black ass off that nag there - and in the mud so fast... - Whoa, whoa, whoa! - ...make your head spin. - Stephen, Stephen, Stephen. Let's keep it funny. Django here's a free man.
+Voy a partirte ese culo negro en el barro-- Steven, Steven. Sigamos divirtiéndonos. Django es un hombre libre.
+
+759
+01:29:05,544 --> 01:29:14,321
+- This nigger here? - That nigger there. Let me at least introduce the two of you. Django, this is another cheeky black bugger like yourself, Stephen.
+- ¿Este negro? - Ese negro. Déjeme al menos presentarlos a ustedes dos. Django, este es otro moco de mejillas negras como tú, Steven.
+
+760
+01:29:14,340 --> 01:29:17,738
+Stephen, this here's Django. You two oughta hate each other.
+Steven, este de ahí es Django. Ustedes dos deben de odiarse.
+
+761
+01:29:17,756 --> 01:29:21,920
+Calvin, just who the hell is this nigger you feels the need to entertain?
+Calvin, ¿quién demonios es este negro al que siente la necesidad de entretener?
+
+762
+01:29:21,967 --> 01:29:26,000
+Django and his friend in gray here, Dr. Schultz, are customers.
+Django, y su amigo de gris, el Dr. Schultz, son clientes...
+
+763
+01:29:26,066 --> 01:29:27,618
+And they are our guests, Stephen.
+...y son nuestros huéspedes, Steven...
+
+764
+01:29:27,627 --> 01:29:35,727
+And you, you old decrepit bastard, oughta show them every hospitality. - You understand that? - Yessir. Him I understand. But I don't know why I got to take lip off this nigger.
+...y tú, decrépito viejo bastardo, les vas a mostrar hospitalidad. - ¿Entiendes eso? - Sí, señor, yo aquí entiendo... ...pero no sé por qué debo hablar a este negro.
+
+765
+01:29:35,761 --> 01:29:38,761
+You don't have to know why. Do you understand?
+No tienes que entender por qué. ¿Comprendes?
+
+766
+01:29:39,263 --> 01:29:45,819
+Yessir. I understand. Well, good. They're spendin' the night. Go up in the guest bedrooms and get two ready.
+Sí, señor, comprendo. ¡Muy bien! Pasarán la noche aquí, ve arriba a las habitaciones de huéspedes y alista dos.
+
+767
+01:29:46,740 --> 01:29:51,040
+He gonna stay in The Big House? Stephen, he's a slaver. It's different.
+¿Él se va a quedar en la casa grande? Steven, él es un esclavista. Es diferente.
+
+768
+01:29:51,046 --> 01:29:53,804
+- In The Big House? - Well, you got a problem with that?
+¿En la casa grande? Bueno, ¿tienes algún problema con eso?
+
+769
+01:29:53,827 --> 01:29:56,260
+Oh, no. I ain't got no problem with it,
+¡No, no, no tengo ningún problema con eso...
+
+770
+01:29:56,315 --> 01:30:07,920
+if you ain't got no problem with burnin' the bed, the sheets, the pillowcases, everything else when this black-ass motherfucker's gone! That is my problem! They are mine to burn! Now your problem right now is makin' a good impression! And I want you to start solvin' that problem right now
+...si usted no tiene problema con quemar la cama, las sábanas, las fundas... ...todo, cuando este negro hijo de puta se haya ido! ¡Ese es mi problema, son míos para quemarlos! ¡Tu problema ahora es causar buena impresión! ¡Y quiero que comiences a resolver ese problema ahora mismo...
+
+771
+01:30:07,954 --> 01:30:09,623
+and get them goddamn rooms ready!
+...y alista las dos malditas habitaciones!
+
+772
+01:30:11,739 --> 01:30:13,683
+Yessir, Monsieur Candie.
+Sí, señor, monsieur Candie.
+
+773
+01:30:14,862 --> 01:30:16,311
+Go on, now.
+Ve ahora.
+
+774
+01:30:17,104 --> 01:30:19,636
+Can't believe you brought a nigger to stay in The Big House.
+No puedo creer que trajera a un negro a quedarse en la casa grande.
+
+775
+01:30:19,641 --> 01:30:24,861
+Your daddy rollin' over in his goddamned grave. Man, the lip on him. Whoo! He's gettin' worse and worse.
+Su papá se debe estar revolcando en su tumba ahora mismo. ¡Vaya con la boca de él! Un negro en la propiedad principal. ¿Qué mierda es esa?
+
+776
+01:30:24,886 --> 01:30:26,196
+Now...
+¡Ahora!
+
+777
+01:30:26,199 --> 01:30:34,291
+Where is my beautiful sister?! There she is! Whoo-hoo-hoo-hoo!
+¿Dónde está mi hermosa hermana? ¡Ahí está ella!
+
+778
+01:30:34,450 --> 01:30:39,502
+Dr. Schultz, this attractive Southern belle is my widowed sister.
+Dr. Schultz, esta atractiva belleza sureña es mi hermana viuda.
+
+779
+01:30:39,663 --> 01:30:43,668
+Darlin', you are a tonic for tired eyes.
+Querida, eres un diamante para los ojos cansados.
+
+780
+01:30:44,729 --> 01:30:55,350
+May I present to you Lara Lee Candie-Fitzwilly. Chester, Rodney, Chicken Charly. Y'all get your ass over by that pen. - Come on, Charly. Come on, now! - Let's go. You know where it is.
+¿Puedo presentarle a usted a Lara Lee Candie-Fitzwilly? Chester, Rodney, Chicken Charlie, vayan a poner esos culos arriba de esa colina. Ven, Charlie, vamos ya. Vamos, ahora. Ya saben dónde es.
+
+781
+01:30:55,512 --> 01:30:57,253
+Like you on a rope!
+¡Te quiero en una cuerda!
+
+782
+01:30:58,281 --> 01:31:01,216
+Niggers don't walk around here, niggers run!
+¡Los negros no caminan por aquí! ¡Los negros corren!
+
+783
+01:31:01,523 --> 01:31:04,939
+- Monsieur Candie? - Hm?
+¿Monsieur Candie?
+
+784
+01:31:05,105 --> 01:31:13,208
+Yeah. About that matter about the nigger girl you were talking about? Nigger gal? Yeah, I believe you mentioned she spoke German.
+¿Acerca de ese asunto, de la chica negra de la que hablábamos? ¿Chica negra? Sí, ¿creo que usted mencionó que hablaba alemán?
+
+785
+01:31:13,363 --> 01:31:15,946
+Ah, yes! Hildi, what about her?
+Sí, Hildi, ¿qué pasa con ella?
+
+786
+01:31:16,116 --> 01:31:20,416
+Do you think before the demonstration, you could send her around to my room?
+¿Cree usted que antes de la demostración podría enviarla a mi habitación?
+
+787
+01:31:20,454 --> 01:31:40,301
+You little dickens, you. I don't see why not. Stephen, when you get through showin' them to their rooms, go fetch Hildi, get her cleaned up and smellin' real nice, and sent over to Dr. Schultz's room here. Actually, Monsieur Candie, sir, there's-a somethin' I ain't told you 'bout yet. - What? - Uh, Hildi in the Hot Box.
+¡Usted pequeño Dickens, vaya! No veo por qué no. Steven, cuando termines de mostrarles sus habitaciones, ve por Hildi... ...haz que la limpien y que huela lindo, y envíala al cuarto del Dr. Schultz. De hecho, monsieur Candie, hay algo que aún no le he dicho. ¿Qué? Bueno, Hildi está en la caja caliente.
+
+788
+01:31:41,809 --> 01:31:43,089
+What's she doin' there?
+¿Qué está haciendo ahí?
+
+789
+01:31:43,117 --> 01:31:50,033
+What you think she doin' there in the Hot Box? She bein' punished. - What she do? - She run off again.
+¿Qué cree que está haciendo ahí, en la caja caliente? Está siendo castigada. - ¿Qué es lo que hizo? - Ella huyó de nuevo.
+
+790
+01:31:50,192 --> 01:31:52,965
+Jesus Christ, Stephen, how many people ran away while I was gone?
+Por Dios, Steven, ¿cuánta gente huyó mientras estuve ausente?
+
+791
+01:31:53,012 --> 01:31:55,520
+- Two. - When did she go?
+Dos. ¿Y cuándo huyó?
+
+792
+01:31:55,581 --> 01:32:01,243
+Last night. They brung her back this morning. How bad did Stonesipher's dogs tear her up?
+Anoche, ellos la trajeron de regreso esta mañana. ¿Qué tan mal la dejaron los perros de Stonesipher?
+
+793
+01:32:01,808 --> 01:32:09,925
+Lucky for her, they was out chasin' D'Artagnan's ass. Bill and Cody went lookin' for her, found her, brung her back.
+Por suerte para ella, estaban detrás del culo de D'Artagnan. Bill y Cody salieron a buscarla, la encontraron y la trajeron de vuelta.
+
+794
+01:32:10,078 --> 01:32:14,379
+Now, she a little beat-up. But she done that to her own damn self runnin' through them damn bushes and shit.
+Ahora está un poco golpeada... ...pero se lo ha hecho ella misma, por correr entre los arbustos y mierda.
+
+795
+01:32:14,404 --> 01:32:25,220
+How long she been in the box? How long you think she been in there? All damn day. And the little bitch got ten more days to be in there. - Still, take her out. - Take her out? Why?
+¿Cuánto tiempo ha estado en la caja? ¿Cuánto cree usted? ¡Ha estado ahí todo el maldito día! Y la pequeña perra le quedan aún diez días más ahí. Steven, sácala. ¿Sacarla, por qué?
+
+796
+01:32:25,293 --> 01:32:29,308
+Because I said so, that's why. Dr. Schultz is my guest.
+Porque yo lo digo, por eso. El Dr. Schultz es mi huésped.
+
+797
+01:32:29,313 --> 01:32:33,812
+Hildi is my nigger. Southern hospitality dictates I make her available to him.
+Hildi es mía, la hospitalidad sureña dicta que la ponga a su disposición.
+
+798
+01:32:33,881 --> 01:32:39,734
+- But, Monsieur Candie, she run off. - Jesus Christ, Stephen. What is the point of havin' a nigger that speaks German
+¡Pero monsieur Candie, ella huyó! Por Dios, Steven, ¿cuál es el punto de tener una negra que habla alemán...
+
+799
+01:32:39,797 --> 01:32:42,377
+if you can't wheel 'em out when you have a German guest?
+...si no puedes sacarla cuando tienes un huésped alemán?
+
+800
+01:32:42,381 --> 01:32:48,046
+Now, I realize it is inconvenient, but still, you take her ass out. Yessir.
+Me doy cuenta que es un inconveniente, pero aún así, saca su culo fuera de ahí. Sí, señor.
+
+801
+01:32:49,058 --> 01:33:02,046
+Lara Lee! Will you and Cora be responsible for gettin' Hildi cleaned up and presentable for Dr. Schultz here. Of course, darlin'. Now, gentlemen, I do apologize, but I am weary from our travels beyond words.
+Lara Lee, ¿Cora y tú se encargarían... ...de asear y poner presentable a Hildi para el Dr. Schultz aquí presente? Por supuesto, querido. Ahora, caballeros, me disculpo, pero estoy cansado del viaje...
+
+802
+01:33:02,072 --> 01:33:05,101
+It is time for me to rest my tired eyes.
+...es tiempo para dar un descanso a mis cansados ojos.
+
+803
+01:33:09,704 --> 01:33:12,680
+Y'all done heard the man! Get her ass up outta there!
+¡Todos escucharon al hombre, traigan sus culos para acá!
+
+804
+01:33:12,858 --> 01:33:27,320
+Cora! Come here! Get over there and get her cleaned up, bring her back over here to Dr... - What he say your name is? Shoots? - Schultz. Schultz. Get her back over here. Hurry up, girl. - Yessir.
+¡Cora, ven acá! Ve hacia allá, límpiala y tráela de vuelta aquí con el doctor... ...¿qué, cómo dijo que se llama, Schut? - Schultz. - ¡Schultz! Tráela para acá, apresúrate niña. Sí, señor.
+
+805
+01:34:10,916 --> 01:34:13,624
+Come on, girl. Stand up.
+
+
+806
+01:34:43,064 --> 01:34:47,207
+Is you comin' with me or is you gonna sleep in that little box over yonder?
+¿Vienes conmigo, o vas a dormir en esa pequeña caja de por allá?
+
+807
+01:36:22,237 --> 01:36:27,375
+Hello, ladies. Dr. Schultz. May I introduce to you Broomhilda?
+Hola, señoras. Dr. Schultz, ¿puedo presentarle a Broomhilda?
+
+808
+01:36:31,310 --> 01:36:34,025
+Hildi, this is Dr. Schultz.
+Hildi, éste es el doctor Schultz.
+
+809
+01:36:35,451 --> 01:36:37,605
+It's a pleasure to meet you, Broomhilda.
+Es un placer conocerla, Broomhilda.
+
+810
+01:36:38,603 --> 01:36:40,991
+I've heard a lot of good things about you.
+He oído muchas cosas buenas de usted.
+
+811
+01:36:41,002 --> 01:36:44,502
+Well, it's not every nigger speaks German, don't ya know.
+Bueno, no es que todos las negras hablen alemán, ¿no lo cree?
+
+812
+01:36:47,180 --> 01:36:54,327
+As I look at you now, Broomhilda, I can see all the passions you inspire are completely justified.
+Ahora que la veo, Broomhilda... ...puedo ver que todas las pasiones que inspira son completamente justificadas.
+
+813
+01:36:57,632 --> 01:37:00,010
+The doctor here speaks German.
+¡El doctor habla alemán!
+
+814
+01:37:01,899 --> 01:37:04,099
+And I've been informed you do as well?
+¿Y me han informado que usted también?
+
+815
+01:37:05,323 --> 01:37:07,669
+Go ahead, girl. Speak a little German.
+Adelante chica, habla un poco de alemán.
+
+816
+01:37:09,587 --> 01:37:13,187
+
+Sería un placer para mí hablar con usted en alemán.
+
+817
+01:37:14,224 --> 01:37:15,840
+Ha!
+
+
+818
+01:37:15,937 --> 01:37:19,584
+Astonishing.
+Sorprendente. Por favor, entre, señorita.
+
+819
+01:37:24,844 --> 01:37:27,313
+- And I shall bring you... - Much obliged.
+- Y debo traer-- - Muchas gracias.
+
+820
+01:37:33,214 --> 01:37:37,820
+Ja.
+- ¿Puedo servirle un vaso de agua? - Sí.
+
+821
+01:38:00,981 --> 01:38:02,697
+Don't be afraid.
+No tenga miedo.
+
+822
+01:38:05,794 --> 01:38:06,794
+
+Discúlpeme.
+
+823
+01:38:13,295 --> 01:38:18,495
+
+Estoy consciente que no ha hablado alemán en mucho tiempo.
+
+824
+01:38:22,596 --> 01:38:25,496
+
+Así que hablaré lentamente.
+
+825
+01:38:30,797 --> 01:38:35,297
+
+Sólo le estoy hablando en alemán en caso de que la gente de Candie nos oiga.
+
+826
+01:38:40,769 --> 01:38:43,261
+Hm. Pardon.
+Perdón.
+
+827
+01:38:46,640 --> 01:38:48,540
+
+Que hermosa es usted.
+
+828
+01:38:50,641 --> 01:38:52,148
+Danke.
+Gracias.
+
+829
+01:39:01,042 --> 01:39:05,242
+
+Un amigo mutuo y yo...
+
+830
+01:39:06,443 --> 01:39:09,343
+
+...hemos pasado por muchos problemas...
+
+831
+01:39:09,444 --> 01:39:12,344
+
+...y hemos cabalgado muchos kilómetros...
+
+832
+01:39:12,845 --> 01:39:14,645
+
+...para encontrarla a usted, mi señorita...
+
+833
+01:39:17,646 --> 01:39:19,146
+
+...para rescatarla.
+
+834
+01:39:20,947 --> 01:39:22,447
+
+Por favor, beba.
+
+835
+01:39:26,548 --> 01:39:30,748
+
+Ahora, es mi intención y la nuestro mutuo amigo...
+
+836
+01:39:31,049 --> 01:39:33,349
+
+...llevarla lejos de aquí para siempre.
+
+837
+01:39:33,650 --> 01:39:35,450
+
+Yo no tengo amigos.
+
+838
+01:39:37,151 --> 01:39:39,951
+
+Sí, los tiene.
+
+839
+01:39:40,652 --> 01:39:41,652
+
+¿Quién?
+
+840
+01:39:41,953 --> 01:39:44,553
+
+Eso no se lo puedo decir.
+
+841
+01:39:47,054 --> 01:39:51,654
+
+Nuestro mutuo amigo tiene una debilidad por lo dramático.
+
+842
+01:39:53,255 --> 01:39:55,455
+
+¿Dónde está este amigo?
+
+843
+01:39:57,856 --> 01:40:00,056
+
+Parado detrás de esa puerta.
+
+844
+01:40:07,757 --> 01:40:10,457
+
+¿Me promete que no gritará?
+
+845
+01:40:14,658 --> 01:40:18,458
+
+Diga, "lo prometo".
+
+846
+01:40:37,459 --> 01:40:39,187
+Hey, Little Trouble Maker.
+Hola, pequeña "provoca problemas".
+
+847
+01:40:47,771 --> 01:40:51,071
+You silver-tongued devil, you.
+Tú, demonio lengua de plata.
+
+848
+01:40:52,345 --> 01:40:53,994
+- Hurry up, girl. - These ready, Miss Cora.
+¡Apresúrate chica!
+
+849
+01:40:54,046 --> 01:41:06,578
+No, no, no, they drinkin' tonight. Go downstairs, get the big jug with the red stuff Monsieur Candie like, hear? - Get your big pretty ass out the way. - You know you like it. That's 'cause you knows what I like. Ooh! Come on with these biscuits, girl.
+No, no, no, beberán toda la noche. Ve abajo por la jarra grande de mezcla que le gusta al Sr. Candie. - ¡Estás grande, Theresa! - Sabes que te gusta. Como si supieras lo que me gusta.
+
+850
+01:41:06,701 --> 01:41:12,551
+Look, Monsieur Candie, they were all fine specimens, no doubt about it.
+Mire, Monsieur Candie, todos eran finos especímenes, sin duda.
+
+851
+01:41:12,605 --> 01:41:17,081
+But the best three by far were Samson...
+Pero los tres mejores, por mucho, fueron... ...Sansón...
+
+852
+01:41:17,648 --> 01:41:32,873
+- What's that other one's name? - Goldie. Goldie. And Eskimo Joe. By the way, why is he called Eskimo Joe? You never know how these nigger nicknames get started. His name was Joe, maybe one day he said he was cold. Who knows?
+- Cuál es el nombre de nuevo? - Goldie. Goldie y Joe el Esquimal. Por cierto, ¿por qué le dicen Joe el esquimal? Usted ni se imagina cómo comenzaron los apodos de estos negros. Su nombre era Joe, tal vez un día dijo que estaba frío, ¿quién sabe?
+
+853
+01:41:35,985 --> 01:41:41,333
+Well, regardless, Samson's your best. We all know that.
+Bueno, no importa...
+
+854
+01:41:41,378 --> 01:41:49,125
+You will never sell him, and I can see why. He's a champion. Hm-hm. All three are champions.
+...nunca lo va a vender, y puedo ver por qué, es un campeón. Los tres son campeones.
+
+855
+01:41:49,563 --> 01:41:51,885
+Samson's the champion.
+Samson es campeón.
+
+856
+01:41:51,901 --> 01:41:53,841
+Them other two pretty good.
+Los otros dos son muy buenos.
+
+857
+01:41:54,984 --> 01:42:13,698
+Calvin, now what's this nigger you let... It's all right. You have to understand, Monsieur Candie, while admittedly a neophyte in the nigger fight game, I do have a little bit of a background in the European traveling circus. Is that right? Hence, I have big ideas when it comes to presentation.
+- Calvin, ¨qué negro... - Deja-- Está bien, está bien. Tiene que entender, señor Candie... ...aunque admito que soy un neófito en las peleas de negros... ...conozco un poco de antecedentes en circos itinerantes europeos. ¿Es eso cierto? Por consiguiente, tengo grandes ideas cuando se trata de presentaciones.
+
+858
+01:42:13,857 --> 01:42:17,452
+Hm. I need something more than just a big nigger.
+Necesito algo más que sólo un negro grande.
+
+859
+01:42:19,126 --> 01:42:24,668
+Yeah, he needs to have panache. - Need to have what? What? - Panache. Uh...
+Necesito que tenga estilo. - ¿Necesita tener qué cosa? - Estilo.
+
+860
+01:42:24,826 --> 01:42:27,575
+- A sense of showmanship. - Showmanship, yes.
+- Sentido de espectáculo. - Espectáculo, sí.
+
+861
+01:42:27,612 --> 01:42:31,359
+I want to be able to bill hirn as The Black Hercules.
+Quiero poder promocionarlo como el "Hércules Negro".
+
+862
+01:42:32,711 --> 01:42:36,003
+The Black Hercules, isn't that clever? More like Nigger-les.
+Hércules Negro, ¿no es astuto? Más como Négrules.
+
+863
+01:42:37,690 --> 01:42:53,935
+I said, and I quote: "I would pay top dollar for... ...'the right nigger."' Now I'm not saying that Eskimo Joe is the wrong nigger, per se. But is he right as rain?
+Dije, y cito: Pagaré la cantidad de dólares necesarios por el negro correcto. No estoy diciendo que Joe el Esquimal es el negro incorrecto, en sí. ¿Pero sería la inversión correcta?
+
+864
+01:42:54,814 --> 01:43:28,285
+Oh, Dr. Schultz, I will have you know there is no one in the nigger fight game that appreciates the value of showmanship more than Monsieur Calvin J. Candie here. Nobody. But one must not forget the most important thing - in the nigger fight game. - Hm-mm. And that is a nigger that can win fights. Hm-mm. Now that should be your first, second, third, fourth, and fifth concern. Now, after you have that, and you know you have that, then you can start to implement a grand design. In other words, first thing is first. First thing's first.
+Dr. Schultz, tendrá que saber... ...que no hay ningún negro en las peleas que agradezca... ...el valor de un presentador más que el señor Calvin J. Candie. Nadie. Pero no debe olvidar lo más importante en las peleas de negros. Y es que un negro pueda ganar peleas. Esa debería ser su primera, segunda, tercera, cuarta y quinta preocupación. Después de que tenga eso, y sabe que tendrá eso... ...entonces puede empezar a implementar un gran proyecto. En otras palabras, lo primero es lo primero. Lo primero es lo primero.
+
+865
+01:43:35,563 --> 01:43:41,323
+Ooh! I see you two gettin' on. Famously.
+Veo que ustedes dos se llevan bien. Increíblemente.
+
+866
+01:43:41,667 --> 01:43:47,906
+Oh, Monsieur Candie, you can't imagine what it's like not to hear your native tongue in four years.
+Señor Candie, no puede imaginar cómo es... ...no escuchar su lengua nativa en cuatro años.
+
+867
+01:43:48,012 --> 01:43:50,673
+Well, hell, I can't imagine two weeks in Boston.
+Bueno, diablos, no puedo imaginar dos semanas en Boston.
+
+868
+01:43:52,241 --> 01:44:08,948
+Two weeks in Boston! - Monsieur Candie, you a mess! Two weeks in Boston! I can't express the joy I felt conversing in my mother tongue. And Hildi is a charming conversation companion.
+Dos semanas en Boston, ese es su-- ¡Vaya! ¡Dos semanas en Boston! No puedo expresar la felicidad que sentí conversando en mi lengua materna. Y Hildi es una encantadora compañía para conversar.
+
+869
+01:44:09,013 --> 01:44:11,008
+Well, be careful now, Dr. Schultz.
+Tenga cuidado, Dr. Schultz...
+
+870
+01:44:11,057 --> 01:44:13,811
+You might-a caught yourself - a little dose of nigger love. - Hm!
+...podría quedar atrapado en una pequeña dosis de amor negro.
+
+871
+01:44:13,977 --> 01:44:20,014
+Nigger love's a powerful emotion, boy. - Hm! - It's like a pool of black tar. Once it catches your ass, you're caught.
+Amor negro es una emoción poderosa, chico. Es como una piscina de alquitrán negro, una vez que te agarra el culo, no pued--
+
+872
+01:44:20,071 --> 01:44:23,161
+Yessir, you stuck.
+Sí, señor, no puede.
+
+873
+01:44:23,223 --> 01:44:31,954
+I don't know, doctor. You can lay on all the German sweet talk you want, but it looks like this pony's got big eyes for Django.
+No sé, doctor, puede hablar todo el dulce alemán que quiera, pero... ...parece que este poni tiene la mirada puesta en Django.
+
+874
+01:44:34,302 --> 01:44:43,594
+Well, naturally. It is the soaring eagle that attracts her attention, - not the plucked chicken.
+Bueno, naturalmente, es el águila de alto vuelo que atrae su atención... ...no el pollo desplumado.
+
+875
+01:44:43,756 --> 01:44:48,372
+Dr. Schultz, don't be so down on yourself. You are quite the dapper European gentleman.
+Dr. Schultz, no se menosprecie... ...usted es un apuesto caballero europeo.
+
+876
+01:44:48,396 --> 01:44:54,124
+You got to clean these dishes, you got to put your elbow in these dishes, you hear me? You know that nigger, don't you?
+Tienes que acabar esto, tiene que meter el codo en esto, es esto, me escucha-- Conoces a ese negro, ¿no?
+
+877
+01:44:55,018 --> 01:44:59,572
+- Who? - "Who?" Don't "who" me, bitch. You know who I'm talkin' about.
+¿Quién? ¿Quién? No me contestes, zorra, sabes de quién te hablo.
+
+878
+01:45:01,078 --> 01:45:04,736
+At the table? I don't know him.
+¿En la mesa? No lo conozco.
+
+879
+01:45:04,888 --> 01:45:10,947
+- You don't know him. - No. - "No," what? - No, sir.
+¿No lo conoces? No. ¿No, qué? No, señor.
+
+880
+01:45:15,544 --> 01:45:18,049
+You wouldn't lie to me, now, would you?
+No me mentirías, ¿verdad?
+
+881
+01:45:22,134 --> 01:45:23,459
+OK.
+Bien.
+
+882
+01:45:24,707 --> 01:45:27,843
+Yeah. If you say so.
+Si tú lo dices.
+
+883
+01:45:34,003 --> 01:45:37,732
+Eskimo Joe's a quality nigger, no doubt about it.
+Joe el Esquimal es un negro de calidad, no hay duda de ello.
+
+884
+01:45:39,103 --> 01:45:44,280
+But if it was my money, I wouldn't pay no $12,000 for him.
+Pero si fuera mi dinero. No pagaría 12.000 dólares por él.
+
+885
+01:45:44,408 --> 01:45:46,786
+What would your price be?
+¿Cuál sería su precio?
+
+886
+01:45:46,885 --> 01:45:48,902
+Well, if I was inclined to be generous...
+Bueno, si estuviese dispuesto a ser generoso...
+
+887
+01:45:48,948 --> 01:45:52,531
+...and I don't know why I would be inclined to be generous...
+...y no sé por qué estaría dispuesto a ser generoso...
+
+888
+01:45:53,292 --> 01:45:56,891
+...9,000. Maybe.
+...9.000. Tal vez.
+
+889
+01:45:57,725 --> 01:46:03,800
+Dr. Schultz, let me reclarify how this whole negotiation came about.
+Dr. Schultz. Déjeme aclarar cómo surgió está negociación.
+
+890
+01:46:03,962 --> 01:46:06,235
+You see, it wasn't me who came to you to sell a nigger.
+Verá, no fui yo que fui a venderle un negro...
+
+891
+01:46:06,236 --> 01:46:09,165
+Sure wasn't. It was you who approached me to buy one.
+Claro, no fue. ...fue usted quien se acercó a comprarme uno.
+
+892
+01:46:09,166 --> 01:46:14,105
+- Sure was. - Now, that $9,000 figure Bright Boy's been bandyin' about, that ain't too far off from right.
+Claro, así es. Ahora esos 9.000 dólares de los que habla su chico maravilla... ...dista mucho de lo que quiero...
+
+893
+01:46:14,108 --> 01:46:23,387
+And if I wanted to sell Eskimo Joe for that, - I could do so any day of the week. - Any day. But, like you said in Greenville, doctor... I don't want to sell him.
+...y si quisiera vender a Joe el Esquimal por eso... ...podría hacerlo cualquier día. Cualquier día. Pero como dijo en Greenville, doctor... ...no quiero venderlos.
+
+894
+01:46:23,760 --> 01:46:31,027
+It was only your ridiculous offer of $12,000 - that made me even consider it. - Hm-mm.
+Solo fue su ridícula oferta... ...de 12.000 dólares que me hizo considerarlo.
+
+895
+01:46:39,118 --> 01:46:43,311
+You know, Monsieur Candie, you do possess the power of persuasion.
+Sabe, señor Candie, posee usted el poder de la persuasión.
+
+896
+01:46:47,213 --> 01:46:55,430
+Why not? Monsieur Candie, you have a deal. - Eskimo Joe, $12,000. - Hooray, doctor. Hooray. And a wise decision that is.
+¿Por qué no, señor Candie? Es un trato, Joe el Esquimal por 12.000 dólares. Hurra, doctor, hurra, y una sabia decisión, ¡eso es!
+
+897
+01:46:55,455 --> 01:46:59,146
+However, that is a tremendous amount of money.
+Sin embargo, esa es una enorme cantidad de dinero.
+
+898
+01:46:59,161 --> 01:47:04,443
+And the way you have your Mr. Moguy, I have a lawyer. Persnickety man named Tuttle.
+Y al igual que usted tiene al Sr. Moguy, yo tengo un abogado... ...un quisquilloso hombre llamado Tuttle...
+
+899
+01:47:04,517 --> 01:47:07,700
+And I would need my Mr. Tuttle to draw up a legal contract
+...y necesitaría que mi Sr. Tuttle redacte un contrato legal...
+
+900
+01:47:07,708 --> 01:47:16,844
+before I'd feel comfortable exchanging that amount of money for flesh. Hm-mm. Not to mention having Eskimo Joe examined - by a physician of my choosing. - Naturally.
+...antes de sentirme cómodo cambiando esa cantidad de dinero por carne. Además, quiero a Joe el Esquimal examinado por un médico de mi elección. Naturalmente.
+
+901
+01:47:16,868 --> 01:47:21,590
+So, say I return in about...
+Digo, que volveré en...
+
+902
+01:47:23,690 --> 01:47:32,809
+- ...five days time. - Five days? With my Mr. Tuttle. And then my Mr. Tuttle and your Mr. Moguy can hash out the finer details between themselves.
+- ...cinco días. - ¡Cinco días! Con mi Sr. Tuttle. Y entonces mi Sr. Tuttle... ...y su Sr. Moguy puede discutir los más íntimos detalles entre ellos.
+
+903
+01:47:33,474 --> 01:47:36,672
+I say splendid, doctor. Splendid.
+Digo, espléndido doctor. Espléndido.
+
+904
+01:47:37,152 --> 01:47:38,602
+Gentlemen...
+Caballeros...
+
+905
+01:47:39,464 --> 01:47:41,590
+...may I propose a toast.
+...puedo proponer un brindis...
+
+906
+01:47:43,695 --> 01:47:51,699
+To Eskimo Joe. Or shall we call him The Black Hercules? - To The Black Hercules.
+...por Joe el Esquimal. O, deberíamos llamarlo... ...el Hércules Negro. Por el Hércules Negro.
+
+907
+01:47:51,774 --> 01:47:53,238
+The Black Hercules.
+¡El Hércules Negro!
+
+908
+01:47:53,277 --> 01:47:54,815
+To The Black Hercules.
+¡El Hércules Negro!
+
+909
+01:47:54,844 --> 01:47:58,835
+You was right, doctor. That name do have pan-ass.
+Tenía razón, doctor, ese nombre ayuda a pagar un trasero.
+
+910
+01:47:58,993 --> 01:48:03,821
+Hm. Hildi, top my drink off.
+¡Hildi! No tengo más bebida.
+
+911
+01:48:06,689 --> 01:48:18,252
+So, Hildi, how you like servin' at the big table in The Big House, huh? When Monsieur Candie talk to you, you answers. - I like it a lot, Monsieur Candie. - Hm-mm.
+Hildi, ¿te gusta servir en la mesa grande en la casa grande? Cuando el señor Candie te habla, tú respondes. Me gusta mucho, señor Candie.
+
+912
+01:48:18,302 --> 01:48:22,692
+It's a lot better than sizzlin' in that Hot Box or draggin' your ass through a bramble bush.
+Es mucho mejor que chisporrotear en esa caja caliente... ...o arrastrar tu trasero a través de un arbusto espinoso.
+
+913
+01:48:22,709 --> 01:48:27,697
+But maybe it's not quite as much fun as gettin' to pleasure all them Mandingos, - huh, sugar bear? - Oh, Lord, she like them niggers.
+Quizá no sea tan divertido como obtener el placer de los mandingos. - ¿Cierto, dulzura? - Ahora le gustan.
+
+914
+01:48:27,700 --> 01:48:32,160
+- Sure do. - Like Samson? Huh? No, sir. You know, Monsieur Candie,
+- Como Samson, ¿no? - Sí, señor. ¿Sabe, Sr. Candie?
+
+915
+01:48:32,231 --> 01:48:53,552
+the doctor here might be interested in seein' Hildi's peeled back, seein' as how they don't have many niggers where he come from. Dr. Schultz, when you was alone with Hildi, here, did you just speak German or did you get to take her clothes off? No, we just talked and... Oh, so you haven't seen her back? - I haven't... - No, no, no, no. Stephen's right, you might find this interesting.
+El doctor quizás esté interesado en ver la espalda pelada de Hildi... ...ya que no hay muchos negros de donde él viene. Dr. Schultz, cuando estuvo a solas con Hildi... ...¿habló en alemán o simplemente le quitó la ropa? - No, solo hablamos y... - Entonces, ¿no vio su espalda? No. No, no, no, entonces Steven tiene razón, podría encontrar esto interesante.
+
+916
+01:48:53,589 --> 01:49:10,519
+Hildi, go on, take off your dress. Show Dr. Schultz your back here. - Go on. - Uh, Calvin. I just got her all dressed up and lookin' nice. But, Lara Lee, Dr. Schultz is from Dusseldorf. They don't got niggers there. He is a man of medicine. I'm sure it would fascinate him, the niggers' endurance for pain.
+Hildi, vamos, quítate el vestido, muéstrale tu espalda al Dr. Schultz. Calvin, acabo de vestirla y embellecerla. Pero, Lara Lee, el Dr. Schultz es de Düsseldorf, no tienen negros allí. Es un hombre de la medicina. Estoy seguro que le fascinará la resistencia al dolor de los negros.
+
+917
+01:49:10,639 --> 01:49:16,564
+These niggers are tough, Dr. Schultz, no doubt about it. Hildi's got somethin' like four lashes on her back.
+Estos negros son duros, Dr. Schultz, no hay duda sobre ello. Hildi tiene algo así como cuatro latigazos en la espalda.
+
+918
+01:49:16,630 --> 01:49:22,369
+Lara Lee just get one, she'd lose her goddamn mind. - Sure would. - Look at that, doctor. - It's like a paintin'. Look at that. - Calvin!
+Lara Lee, aflójale su maldito vestido. Mire eso, doctor, es como un cuadro. Mírelo. ¡Calvin!
+
+919
+01:49:23,096 --> 01:49:26,199
+We are eating. Ain't no one wanna look at her whipped up back.
+¡Estamos comiendo, nadie quiere mirar su espalda azotada!
+
+920
+01:49:27,874 --> 01:49:30,286
+- Fine. Fine, fine, fine, fine.
+Bien. Bien, bien, bien.
+
+921
+01:49:30,459 --> 01:49:33,133
+After dinner, then, Stephen. After dinner.
+Luego de la cena, Steven. Luego de la cena.
+
+922
+01:49:34,216 --> 01:49:36,136
+During the brandies, gentlemen, hm?
+Cuando tomemos los cocteles, caballeros.
+
+923
+01:49:42,147 --> 01:49:44,247
+Cora, come get this girl!
+¡Cora, ven a buscar a esta niña!
+
+924
+01:49:47,196 --> 01:49:54,867
+- She a mess. - Yes, ma'am. Oh! Why are you all undone? I just got you done up. Come on in here.
+- Está hecha un desastre. - ¿Sí, señora? ¿Qué han hecho? Acabo de arreglarte. ¡Ven aquí!
+
+925
+01:50:01,077 --> 01:50:07,285
+Baby, you on Stephen bad side, and you need to be on his blind side. You say you ain't know him.
+Cariño, sacaste el lado malo de Steven, pero necesitas estar en su lado oculto. ¿Dijiste que no lo conoces?
+
+926
+01:50:08,197 --> 01:50:15,263
+Huh? I said, you said you ain't know him.
+¿Qué? Dije: "Dijiste que no lo conoces.".
+
+927
+01:50:16,316 --> 01:50:19,790
+- I don't. - Yes, you do.
+No lo conozco. Sí, lo conoces.
+
+928
+01:50:21,730 --> 01:50:23,585
+Mr. Stephen...
+Señora Steven.
+
+929
+01:50:24,393 --> 01:50:25,712
+...I don't.
+No lo conozco.
+
+930
+01:50:25,765 --> 01:50:28,257
+Why is you lying to me?
+¿Por qué me mientes?
+
+931
+01:50:30,342 --> 01:50:31,988
+I ain't.
+No miento.
+
+932
+01:50:32,146 --> 01:50:34,638
+Then why is you crying?
+Entonces, ¿por qué lloras?
+
+933
+01:50:34,815 --> 01:50:41,065
+You scarin' me. - Why is I'm scaring you? - Because you scary.
+Me está asustando. ¿Por qué te asusto? Porque usted da miedo.
+
+934
+01:50:42,689 --> 01:50:49,122
+To speak German this afternoon with Hildi was positively soul-enriching.
+...hablar alemán con Hildi esta tarde... ...fue positivamente enriquecedor para el alma.
+
+935
+01:50:49,288 --> 01:50:55,166
+Doctor, that warms my heart to hear that. You stay right here.
+Quédate en esa silla.
+
+936
+01:51:00,442 --> 01:51:05,041
+You indicated earlier you'd be willing to part with Hildi.
+Hace un rato señaló que estaría dispuesto a marcharse con Hildi.
+
+937
+01:51:05,179 --> 01:51:08,012
+Why, yes. Yessiree bob, I did.
+Sí. Sí, señor Bob, lo hice.
+
+938
+01:51:09,860 --> 01:51:15,979
+In that case, allow me to propose another proposition.
+En ese caso, permítame hacerle otra propuesta.
+
+939
+01:51:16,073 --> 01:51:19,399
+I'm all ears. Hurry up, goddamn it!
+Soy todo oídos. ¡Apresúrate, maldición!
+
+940
+01:51:19,969 --> 01:51:21,972
+- Monsieur Candie... - Stephen!
+- Señor Candie-- - ¡Steven!
+
+941
+01:51:22,434 --> 01:51:25,124
+You just interrupted Dr. Schultz here.
+¡Acaba de interrumpir al Dr. Schultz!
+
+942
+01:51:25,818 --> 01:51:31,244
+I'm sorry, Dr. Schultz. My ears ain't worth a damn these days.
+Discúlpeme, Dr. Schultz, mis oídos ya casi ni funcionan.
+
+943
+01:51:31,414 --> 01:51:36,462
+Excuse him. Monsieur Candie, could I get a word with you in the kitchen?
+Señor Candie, ¿podría hablar con usted en la cocina?
+
+944
+01:51:36,522 --> 01:51:38,550
+You mean get up out of my chair?
+¿Se refiere a levantarme de mi silla?
+
+945
+01:51:38,618 --> 01:51:42,047
+- If'n you could manage it. - Why?
+Si es que puede hacerlo. ¿Por qué?
+
+946
+01:51:42,135 --> 01:51:50,881
+- It's about dessert. - What about dessert? I'd rather discuss that in private. We're having white cake!
+- Es sobre el postre. - ¿Qué hay con el postre? Prefiero discutirlo en privado. Comeremos torta blanca.
+
+947
+01:51:50,931 --> 01:51:53,436
+What sort of melodrama could be brewing back there?
+¿Qué clase de melodrama podría estar tramándose allí atrás?
+
+948
+01:51:53,561 --> 01:51:57,896
+You right, Monsieur Candie. You right. I'll handle it myself.
+Tiene razón Sr. Candie, tiene razón. Yo mismo me encargaré.
+
+949
+01:51:58,002 --> 01:52:10,318
+Meet me in the library. I just can't understand why you won't come talk to these niggers. Shit get fucked up around here, you blame me. Fine! Fine. Friend Stephen, I will be along momentarily.
+Encuéntreme en la biblioteca. Es solo que no comprendo por qué no quiere venir a hablar de la velada... ...que ella jodió y me culpa a mí. Bien, bien, amigo Steven. Iré en un momento.
+
+950
+01:52:10,409 --> 01:52:11,666
+Yessir.
+Sí, señor.
+
+951
+01:52:12,363 --> 01:52:21,966
+Well, gentlemen, as you can see, talented as they are, no doubt, in the kitchen, from time to time, adult supervision is required.
+Bueno... Caballeros, como pueden ver, aunque son talentosos en la cocina... ...de vez en cuando se requiere la supervisión de un adulto.
+
+952
+01:52:24,869 --> 01:52:26,827
+If you'll excuse me a moment.
+Si me disculpan un momento...
+
+953
+01:52:32,784 --> 01:52:34,884
+You may clear the dinner service.
+Pueden retirar la vajilla de la cena.
+
+954
+01:52:36,187 --> 01:52:45,148
+You heard him. Go on! Get! Hurry up, girl. So, Dr. Schultz, why don't you regale us with a tale of the circus.
+¡Apresúrate, niña! Entonces, Dr. Schultz... ...¿por qué no nos regala ese cuento del circo?
+
+955
+01:52:45,321 --> 01:52:47,995
+The circus?
+¡El circo!
+
+956
+01:52:54,295 --> 01:52:56,253
+What is the matter?
+¿Cuál es el problema?
+
+957
+01:53:01,404 --> 01:53:06,590
+Them motherfuckers ain't hereto buy no Mandingos.
+Esos hijos de puta no están aquí para comprar mandingos.
+
+958
+01:53:06,602 --> 01:53:10,309
+- They wants that girl.
+Quieren a la muchacha.
+
+959
+01:53:10,313 --> 01:53:16,554
+Stephen, what the hell are you talking about? Hm? They playing your ass for a fool is what I'm talking about.
+Steven, ¿de qué diablos habla? Que lo están tomando por estúpido, de eso estoy hablando.
+
+960
+01:53:16,727 --> 01:53:20,391
+They ain't here for no musclebound Jimmie.
+No vinieron por el excesivamente musculoso Jimmy...
+
+961
+01:53:20,564 --> 01:53:30,016
+They here for that girl. Wh... What girl? Hildi? Yeah, Hildi. Her and Django, them niggers know each other.
+...están aquí por la muchacha. ¿Qué muchacha? ¿Qué, Hildi? Sí, Hildi. ¿Ella y Django? Esos negros se conocen.
+
+962
+01:53:31,001 --> 01:53:35,163
+He just bought Eskimo Joe. - Did he give you any money? - No! Not yet. But...
+- Acaba de comprar a Joe el Esquimal. - ¿Le dio dinero? No, aún no, pero ellos van--
+
+963
+01:53:35,232 --> 01:53:37,798
+Then he ain't bought diddly. Not yet, nohow.
+Entonces no comprarán nada, al menos no ahora.
+
+964
+01:53:37,912 --> 01:53:43,596
+But he's just about to buy who he come here to buy when I interrupted him.
+Pero ya estaba por comprar a quien vino de verdad a comprar cuando interrumpí.
+
+965
+01:53:43,660 --> 01:53:46,758
+"Thank you, Stephen." You're welcome, Calvin.
+Gracias, Steven. De nada, Calvin.
+
+966
+01:53:51,966 --> 01:53:54,213
+Where you gettin' all this?
+¿De dónde sacas todo esto?
+
+967
+01:53:55,002 --> 01:53:57,105
+Why would they go through all that trouble for a nigger
+¿Por qué se molestarían tanto por una negra...
+
+968
+01:53:57,120 --> 01:53:59,913
+with a chewed up back, ain't worth $300?
+...con una espalda destruida que no vale ni trescientos dólares?
+
+969
+01:53:59,937 --> 01:54:04,238
+They doin' it 'cause that nigger Django's in love with Hildi.
+Lo están haciendo porque ese negro Django está enamorado de Hildi.
+
+970
+01:54:04,265 --> 01:54:12,458
+She probably his wife. Now, why that German gives a fuck who that uppity son of a bitch is in love with, I'm sure I don't know.
+Es probable que ella sea su esposa. Ahora, por qué a ese alemán le importa un carajo... ...de quién está enamorado ese arrogante hijo de puta... ...estoy seguro de no saberlo.
+
+971
+01:54:15,035 --> 01:54:16,992
+If she's who they want...
+Si ella es a quien quieren...
+
+972
+01:54:17,330 --> 01:54:25,535
+...why this whole snake oil pitch about Mandingos, then? You wouldn't pay no never mind to no $300.
+...¿por qué toda esta farsa sobre comprar mandingos? Usted no prestaría nada de atención a $300.
+
+973
+01:54:25,670 --> 01:54:31,186
+But that 12,000? That made you real friendly, now, didn't it?
+Pero ¿y a $12.000? Eso lo haría muy amigable, ¿no?
+
+974
+01:54:33,639 --> 01:54:35,561
+Yes, it did.
+Sí, así es.
+
+975
+01:54:38,746 --> 01:54:40,509
+His Wife, huh?
+Su esposa, ¿no?
+
+976
+01:54:44,398 --> 01:54:48,290
+If it had been a snake, it would have bit me.
+Si hubiera sido una serpiente... ...nos habría mordido.
+
+977
+01:54:51,405 --> 01:55:00,237
+Those lying... ...goddamn time-wastin' sons of bitches.
+Esos malditos mentirosos... ...hijos de puta que hacen perder el tiempo.
+
+978
+01:55:02,224 --> 01:55:03,784
+Sons of bitches!
+¡Hijos de puta!
+
+979
+01:55:03,917 --> 01:55:09,041
+...out of New Orleans, so I have quite a bit of practice with theater types.
+...fuera de Nueva Orleáns... ...así que tuve algo de experiencia en algunos tipos de teatros.
+
+980
+01:55:10,095 --> 01:55:11,767
+Oh, there you are.
+¡Allí estás!
+
+981
+01:55:11,845 --> 01:55:15,420
+I was beginning to think that you and that old crow run off together.
+Comenzaba a pensar que usted y ese viejo cuervo habían huido juntos.
+
+982
+01:55:16,514 --> 01:55:18,831
+That'd be a hell of a note, wouldn't it?
+Vaya sorpresa que hubiera sido, ¿cierto?
+
+983
+01:55:18,849 --> 01:55:21,971
+Lara Lee, I was just looking out the big window.
+Lara Lee. Estaba mirando por la ventana grande.
+
+984
+01:55:22,045 --> 01:55:30,445
+Billy Crash is out there dealing with some shady slaver trying to sell a passel of ponies. Would you be a dear, go out there and give them gals an eyeball? Hm?
+Billy Crash anda por ahí negociando con... ...un traficante de esclavos sospechoso tratando de vender unos ponis. ¿Serías tan amable de ir a echarles una vistazo a las chicas?
+
+985
+01:55:30,501 --> 01:55:33,301
+- Of course, brother. - Thank you, darling.
+- Por supuesto, hermano. - Gracias, querida.
+
+986
+01:55:45,947 --> 01:55:49,847
+- Yeah. Business never sleeps. - Hm-mm.
+Bien. Los negocios no se toman descanso.
+
+987
+01:55:51,654 --> 01:55:58,982
+Apropos, before your exit, we were discussing the possibility of my purchasing Broomhilda.
+La oferta. Antes de que se fuera, hablábamos sobre la posibilidad... ...de que yo comprara a Broomhilda.
+
+988
+01:55:59,027 --> 01:56:04,387
+Ah, yes. Yes, we were, doctor. And we will again. In a moment.
+¡Sí! Sí, así es. Y lo volveremos a hacer; en un momento.
+
+989
+01:56:20,488 --> 01:56:22,876
+Who's your little friend?
+¿Quién es su amiguito?
+
+990
+01:56:27,750 --> 01:56:29,337
+This is Ben.
+Él es Ben.
+
+991
+01:56:30,671 --> 01:56:35,666
+He's a old Joe that lived around here for a long time.
+Era un negro que vivió aquí durante mucho tiempo.
+
+992
+01:56:35,811 --> 01:56:38,255
+And I do mean a long damn time.
+Y cuando digo "mucho tiempo" hablo de una maldita eternidad.
+
+993
+01:56:39,303 --> 01:56:43,170
+Old Ben here took care of my daddy...
+Este Ben... ...cuidó a mi padre...
+
+994
+01:56:43,733 --> 01:56:46,024
+...and my daddy's daddy.
+...y al padre de mi padre.
+
+995
+01:56:46,129 --> 01:56:48,769
+Till he up and keeled over one day...
+Y hasta que un día empezó la temporada de caza de ciervos...
+
+996
+01:56:51,377 --> 01:56:53,282
+...Old Ben took care of me.
+...me cuidó a mí.
+
+997
+01:56:55,633 --> 01:57:05,696
+Growing up the son of a huge plantation owner in Mississippi puts a white man in contact with a whole lotta black faces.
+Crecí como hijo del dueño de una enorme plantación en Misisipi... ...en donde hombres blancos vivían con muchos rostros negros.
+
+998
+01:57:07,300 --> 01:57:12,624
+I spent my whole life here, right here in Candyland...
+Pasé toda mi vida aquí, precisamente aquí, en Candyland...
+
+999
+01:57:13,704 --> 01:57:17,670
+...surrounded by black faces.
+...rodeado de rostros negros.
+
+1000
+01:57:19,546 --> 01:57:25,385
+Now, seeing them every day, day in, day out, I only had one question:
+Y los he visto a diario, día tras día. Sólo una cosa me intrigaba.
+
+1001
+01:57:28,987 --> 01:57:31,573
+- Why don't they kill us?
+¿Por qué no nos matan?
+
+1002
+01:57:34,568 --> 01:57:44,834
+Now, right out there on that porch, three times a week for 50 years, Old Ben here would shave my daddy with a straight razor.
+¡Ahora mismo, en el porche! Tres veces por semana durante cincuenta años... ...el viejo Ben afeitaba a mi padre con una navaja.
+
+1003
+01:57:44,995 --> 01:57:50,126
+Now, if I was Old Ben, I woulda cut my daddy's goddamn throat
+Si yo fuera Ben, le habría cortado a mi padre la maldita garganta...
+
+1004
+01:57:50,185 --> 01:57:53,925
+and it wouldn't have taken me no 50 years to do it, neither.
+...y no hubiera tardado cincuenta años en hacerlo.
+
+1005
+01:57:56,256 --> 01:57:57,758
+But he never did.
+Pero él no lo hizo.
+
+1006
+01:57:59,532 --> 01:58:00,921
+Why not?
+¿Por qué no?
+
+1007
+01:58:02,186 --> 01:58:12,353
+You see, the science of phrenology is crucial to understanding the separation of our two species.
+Verán... ...la analogía en la ciencia... ...es crucial para comprender las diferencias entre dos especies.
+
+1008
+01:58:13,873 --> 01:58:20,228
+In the skull of the African here, the area associated with submissiveness
+En el cráneo de este africano... ...la zona asociada con la obediencia...
+
+1009
+01:58:20,296 --> 01:58:25,871
+is larger than any human or any other subhuman species on planet Earth.
+...es más grande que en la de cualquier humano... ...o especie subhumana del planeta Tierra.
+
+1010
+01:58:41,385 --> 01:58:43,342
+If you examine...
+Si examinan...
+
+1011
+01:58:44,590 --> 01:58:46,884
+...this piece of skull here...
+...este trozo de cráneo...
+
+1012
+01:58:52,930 --> 01:58:56,982
+...you will notice three distinct dimples.
+...verán tres hoyuelos.
+
+1013
+01:59:00,100 --> 01:59:16,834
+Here, here and here. Now... ...if I was holding the skull of an Isaac Newton or Galileo, these three dimples would be found in the area of the skull most associated with... creativity.
+Aquí, aquí y aquí. Ahora bien... Si yo tuviera en mi mano el cráneo de Isaac Newton o de Galileo... ...estos tres hoyuelos estarían en la región craneal asociada con... ...la creatividad.
+
+1014
+01:59:17,224 --> 01:59:19,336
+But this is the skull of Old Ben.
+Pero este es el cráneo de Ben.
+
+1015
+01:59:19,965 --> 01:59:28,896
+And in the skull of Old Ben, unburdened by genius, these three dimples exist in the area of the skull most associated with...
+Y en el cráneo de Ben, depositario de la carga genética... ...los tres hoyuelos están en la región craneal asociada con...
+
+1016
+01:59:29,675 --> 01:59:31,360
+...servility.
+...el servilismo.
+
+1017
+01:59:32,352 --> 01:59:34,093
+Now, Bright Boy...
+Muchacho listo...
+
+1018
+01:59:34,767 --> 01:59:37,184
+...I will admit you are pretty clever.
+...reconoceré que es bastante inteligente.
+
+1019
+01:59:39,651 --> 01:59:41,745
+But if I took this hammer here...
+Pero si tomara este martillo...
+
+1020
+01:59:43,753 --> 01:59:46,208
+...and I bashed in your skull with it...
+...y le abriera el cráneo...
+
+1021
+01:59:47,062 --> 01:59:52,549
+...you would have the same three dimples in the same place...
+...tendría esos tres hoyuelos... ...en los mismos lugares...
+
+1022
+01:59:53,791 --> 01:59:55,259
+...as Old Ben.
+...que el viejo Ben.
+
+1023
+01:59:56,376 --> 01:59:59,960
+Hey! Now lay your palms flat on that tabletop!
+¡Extienda las manos sobre la mesa!
+
+1024
+02:00:00,008 --> 02:00:03,100
+If you lift those palms off that turtle shell tabletop,
+¡Si quita las manos de esa mesa...
+
+1025
+02:00:03,104 --> 02:00:06,501
+Mr. Pooch is gonna let loose with both barrels of that sawed-off.
+...el Sr. Butch le disparará con ambos cañones de esa carabina recortada!
+
+1026
+02:00:07,454 --> 02:00:10,796
+There have been a lot of lies said around this dinner table here tonight,
+¡Se han dicho muchas mentiras sentados a la mesa, esta noche...
+
+1027
+02:00:10,822 --> 02:00:13,235
+but that you can believe!
+...pueden estar seguros de eso!
+
+1028
+02:00:13,393 --> 02:00:18,733
+Mr. Moguy, would you be so kind as to collect the pistol hanging off these boys' hips here?
+Sr. Moguy... ...¿sería tan amable de recoger las pistolas... ...que tienen los muchachos en sus caderas?
+
+1029
+02:00:23,445 --> 02:00:26,023
+- Thank you ever so much. - Doctor.
+Se lo agradezco mucho. Doctor.
+
+1030
+02:00:30,402 --> 02:00:31,787
+Where were we?
+¿En dónde estábamos?
+
+1031
+02:00:36,180 --> 02:00:37,661
+Jackass.
+Idiota.
+
+1032
+02:00:41,365 --> 02:00:43,174
+Ah, yes.
+Sí, ya sé.
+
+1033
+02:00:43,314 --> 02:00:48,729
+I do believe you were just getting ready to make me a proposition to buy Broomhilda.
+Creo que estaba por hacerme una oferta para comprar a Broomhilda.
+
+1034
+02:00:48,751 --> 02:00:50,264
+Am I right?
+¿Me equivoco?
+
+1035
+02:00:54,230 --> 02:00:55,820
+Right.
+Entonces, continuemos.
+
+1036
+02:00:57,822 --> 02:00:59,523
+Bring Out Hildi!
+¡Tráela, Hildi!
+
+1037
+02:01:02,276 --> 02:01:03,812
+Get over there yonder.
+Pasa, querida.
+
+1038
+02:01:05,217 --> 02:01:10,761
+- Sit your ass in that goddamn... Lay your hand flat on that tabletop. Now shut your mouth!
+¡Siéntate en la maldita silla! Coloca tus manos sobre la mesa. ¡Y cierra la boca!
+
+1039
+02:01:14,597 --> 02:01:24,962
+Dr. Schultz, in Greenville, you yourself said that for the right nigger you'd be willin' to pay what some may consider is a ridiculous amount.
+Dr. Schultz. En Greenville, usted dijo... ...que por "una negra especial" estaría dispuesto a pagar... ...lo que algunos considerarían una suma ridícula.
+
+1040
+02:01:25,079 --> 02:01:32,314
+To which me myself said, "What is your definition of ridiculous?" To which you said, "$12,000."
+Por eso le pregunté "¿Qué es lo que entiende por ridículo?". A lo cual respondió, "12.000 dólares".
+
+1041
+02:01:32,989 --> 02:01:49,821
+- Now, considering y'all have ridden a whole lot of miles, went through a whole lot of trouble, and done spread a whole lot of bull to purchase this lovely lady right here, it would appear that Broomhilda is, in fact... the right nigger.
+Considerando que viajó miles de kilómetros... ...se metió en miles de problemas... ...e hizo miles de cosas para comprar a esta encantadora dama... ...todo indica que ¡Broomhilda es esa "negra especial"!
+
+1042
+02:01:49,990 --> 02:01:53,745
+And if y'all want to leave Candyland with Broomhilda,
+Y si quieren irse de Candyland con Broomhilda...
+
+1043
+02:01:53,829 --> 02:02:03,693
+the price is $12,000. And I take it you prefer the "take it or leave it" style of negotiation?
+...su precio es de 12.000 dólares. ¿Supongo que usted prefiere el "Tómalo o déjalo" para negociar?
+
+1044
+02:02:05,615 --> 02:02:07,435
+Yes, I do, doctor.
+Sí, así es, doctor.
+
+1045
+02:02:07,976 --> 02:02:20,135
+You see, under the laws of Chickasaw County, Broomhilda here is my property. And I can choose to do with my property whatever I so desire!
+Según la ley del condado Chickasaw... ...Broomhilda es de mi propiedad... ...¡y con mis pertenencias puedo hacer lo que quiera!
+
+1046
+02:02:21,064 --> 02:02:30,528
+And if y'all think my price... ...for this nigger here is too steep... - ...what I'm gonna desire to do is...
+¡Y si consideran que el precio... ...que pido por esta negra es muy alto... ...entonces lo que haré...
+
+1047
+02:02:33,550 --> 02:02:37,580
+...take this goddamn hammer here and beat her ass to death with it!
+...es tomar este maldito martillo y darle una golpiza!
+
+1048
+02:02:37,651 --> 02:02:44,546
+- Right in front of both y'all! - Easy, big fella. Then we can examine the three dimples inside Broomhilda's skull!
+¡Frente a ustedes! Tranquilo, amigo. ¡Así podremos examinar los tres hoyuelos en el cráneo de Broomhilda!
+
+1049
+02:02:44,647 --> 02:02:48,887
+Now, what's it gonna be, doc? Huh?
+¡Ahora! ¿Qué vamos a hacer, Doc?
+
+1050
+02:02:49,049 --> 02:02:54,430
+- What's it gonna be? May I lift the hands off the tabletop in order to remove my billfold?
+¿Qué haremos? ¿Puedo quitar las manos de la mesa para poder sacar mi billetera?
+
+1051
+02:02:55,597 --> 02:02:56,982
+Yes, you may.
+Sí, claro que puede.
+
+1052
+02:03:10,578 --> 02:03:11,943
+That 12.
+Son doce.
+
+1053
+02:03:15,826 --> 02:03:17,859
+- Sold!
+¡Vendida!
+
+1054
+02:03:17,957 --> 02:03:24,081
+To the man with the exceptional beard and his unexceptional nigger.
+Al hombre de la barba excepcional y su negro ordinario.
+
+1055
+02:03:29,701 --> 02:03:32,210
+- Mr. Moguy. - Yes, Calvin?
+- Sr. Moguy. - ¿Sí, Calvin?
+
+1056
+02:03:32,384 --> 02:03:36,071
+Will you make these gentlemen a receipt for $12,000, please?
+Por favor, hágale al caballero un recibo por 12.000 dólares.
+
+1057
+02:03:36,221 --> 02:03:39,054
+$12,000.
+12.000 dólares.
+
+1058
+02:03:41,074 --> 02:03:43,474
+It was a pleasure doing business with y'all.
+Fue un placer hacer negocios con ustedes.
+
+1059
+02:03:44,046 --> 02:03:45,887
+Now, gentlemen...
+Caballeros...
+
+1060
+02:03:46,834 --> 02:03:48,973
+...if you care to join me in the parlor...
+...si me acompañan a la sala...
+
+1061
+02:03:49,771 --> 02:03:52,412
+...we will be serving white cake.
+...podrán degustar torta blanca.
+
+1062
+02:05:20,445 --> 02:05:22,085
+Well done, Calvin.
+Buen trabajo, Calvin.
+
+1063
+02:05:24,579 --> 02:05:27,633
+Excuse me. Excuse me, ma'am?
+Disculpe. Disculpe, señora.
+
+1064
+02:05:28,821 --> 02:05:32,607
+Could you please stop playing Beethoven? Take your hands off the harp!
+¿Sería tan amable de dejar de tocar Beethoven? ¡Quite sus manos del arpa!
+
+1065
+02:05:36,842 --> 02:05:43,565
+Doctor! - Doctor, you can't go in there! - Stephen, Stephen. He ain't got no business going in there. Let it be.
+¡Doctor! - ¡Doc, no puede entrar ahí! - ¡Tranquilo, Steven, calma! - No tiene nada que hacer ahí. - Déjalo.
+
+1066
+02:05:43,723 --> 02:05:47,220
+He's just a little upset, that's all. I'll handle this.
+Está un poco enojado, eso es todo. Yo me encargaré.
+
+1067
+02:06:12,941 --> 02:06:14,372
+White cake?
+¿Torta blanca?
+
+1068
+02:06:15,204 --> 02:06:18,004
+I don't go in for sweets, thank you.
+No me atraen los dulces, gracias.
+
+1069
+02:06:18,675 --> 02:06:19,881
+Hm.
+
+
+1070
+02:06:27,530 --> 02:06:30,309
+You brooding about me getting the best of you, huh?
+Está pensativo porque estoy tratando de sacar lo mejor de usted, ¿no es así?
+
+1071
+02:06:30,911 --> 02:06:37,774
+Actually, I was thinking of that poor devil you fed to the dogs today. D'Artagnan.
+Más bien pensaba en ese pobre diablo con el que hoy alimentó a los perros. D'Artagnan.
+
+1072
+02:06:38,467 --> 02:06:44,051
+And I was wondering What Dumas would make of all this. Come again?
+Y me preguntaba qué habría hecho Dumas con todo esto. ¿Cómo dijo?
+
+1073
+02:06:46,936 --> 02:06:51,117
+Alexandre Dumas. He wrote The Three Musketeers.
+Alejandro Dumas, escribió Los Tres Mosqueteros.
+
+1074
+02:06:51,207 --> 02:06:54,703
+Yes, of course, doctor. I figured you must be an admirer.
+Sí, por supuesto, doctor. Supuse que debería ser usted un admirador...
+
+1075
+02:06:54,713 --> 02:06:59,262
+You named your slave after his novel's lead character.
+...pues el nombre de su perro es el del personaje más importante de su novela.
+
+1076
+02:06:59,424 --> 02:07:05,350
+Now, if Alexandre Dumas had been there today, I wonder what he would have made of it.
+Entonces, si Alejandro Dumas hubiera estado hoy allí... ...me pregunto qué habría hecho con eso.
+
+1077
+02:07:07,307 --> 02:07:09,139
+You doubt he'd approve, huh?
+¿Duda que lo aprobaría?
+
+1078
+02:07:11,151 --> 02:07:16,530
+Yes. His approval would be a dubious proposition at best.
+Sí, su aprobación sería como mucho una dudosa propuesta.
+
+1079
+02:07:18,574 --> 02:07:20,616
+Soft-hearted Frenchie.
+¿Un francesito de corazón blando?
+
+1080
+02:07:22,377 --> 02:07:24,708
+Alexandre Dumas is black.
+Alejandro Dumas es negro.
+
+1081
+02:07:28,469 --> 02:07:34,710
+- Are these Broomhilda's papers? - Yes, they are. - May I? - Of course. Thank you.
+¿Esos son los documentos de Broomhilda? - Así es. - ¿Me permite? - ¡Por supuesto! - Gracias.
+
+1082
+02:07:36,836 --> 02:07:42,127
+That is her bill of sale, her ownership history, and, of course, her freedom papers, doctor.
+Ese es su recibo de compra, su historial de propiedad... ...y, por supuesto, sus documentos de libertad.
+
+1083
+02:07:42,291 --> 02:07:44,519
+Would you have ink and pen for me?
+¿Me proporcionaría tinta y una pluma?
+
+1084
+02:07:45,653 --> 02:07:49,017
+- Right over there on that little table. - Thank you.
+Allí, sobre la mesita. Gracias.
+
+1085
+02:08:09,888 --> 02:08:11,288
+Thank you.
+Gracias.
+
+1086
+02:08:14,773 --> 02:08:17,078
+Broomhilda Von Shaft...
+Broomhilda Von Shaft...
+
+1087
+02:08:19,084 --> 02:08:21,715
+...consider yourself a free woman.
+...considérate una mujer libre.
+
+1088
+02:08:33,500 --> 02:08:35,600
+Mr. Candie...
+Sr. Candie...
+
+1089
+02:08:37,248 --> 02:08:41,353
+...normally, I would say auf Wiedersehen.
+Normalmente diría yo: auf wiedersehen.
+
+1090
+02:08:41,480 --> 02:08:45,986
+But since what auf Wiedersehen actually means is "till I see you again"
+Pero como auf wiedersehen significa "hasta la vista"...
+
+1091
+02:08:46,156 --> 02:08:53,323
+and since I never wish to see you again, to you, sir... I say, "goodbye."
+...y como yo quisiera no verlo nunca más, a usted, señor... ...le digo "adiós".
+
+1092
+02:08:56,983 --> 02:08:58,494
+Let's go.
+Vámonos.
+
+1093
+02:08:59,461 --> 02:09:00,997
+Come on.
+Andando.
+
+1094
+02:09:02,714 --> 02:09:05,258
+One more moment, doctor!
+¡Un momento, doctor!
+
+1095
+02:09:06,650 --> 02:09:07,726
+What?
+¿Qué?
+
+1096
+02:09:12,293 --> 02:09:14,560
+It's a custom here in the South...
+Es costumbre aquí, en el sur...
+
+1097
+02:09:14,996 --> 02:09:20,541
+...once a business deal is concluded that the two parties shake hands.
+...que una vez que se ha concluido un trato, las dos partes... ...se den la mano.
+
+1098
+02:09:21,274 --> 02:09:23,322
+It implies good faith.
+Eso implica buena fe.
+
+1099
+02:09:23,474 --> 02:09:26,523
+- I'm not from the South. - But you are...
+- No soy del sur. - Pero está...
+
+1100
+02:09:26,592 --> 02:09:28,983
+...in my house, doctor.
+...en mi casa, doctor...
+
+1101
+02:09:29,711 --> 02:09:35,088
+- So I'm afraid I must insist. - Insist? On what? That I shake your hand?
+...así que temo que debo insistir. ¿Insistir? ¿En qué? ¿En que yo estreche su mano?
+
+1102
+02:09:35,105 --> 02:09:38,421
+Oh, then I'm afraid I must insist in the opposite direction.
+Bien, entonces temo que debo insistir en la dirección opuesta.
+
+1103
+02:09:38,940 --> 02:09:44,010
+- You know what I think you are? - What you think I am? No, I don't.
+¿Sabe lo que pienso de usted? ¿Lo que piensa de mí? No, no lo sé.
+
+1104
+02:09:45,490 --> 02:09:50,884
+- I think you are a bad loser. - And I think you're an abysmal winner.
+Pienso que es usted un perdedor. Y yo pienso que usted es un pésimo ganador.
+
+1105
+02:09:51,026 --> 02:09:56,015
+Nevertheless, here in Chickasaw County, a deal ain't done
+No obstante... ...aquí en el Condado Chickasaw, un trato no se ha cumplido...
+
+1106
+02:09:56,110 --> 02:09:58,801
+until the two parties have shook hands.
+...hasta que las dos partes se estrechen la mano.
+
+1107
+02:09:59,375 --> 02:10:02,520
+Even after all that paper signin', don't mean shit...
+Aún después de eso, todas esas firmas no valen una mierda...
+
+1108
+02:10:03,341 --> 02:10:06,976
+...you don't shake my hand.
+...si usted no estrecha mi mano.
+
+1109
+02:10:07,729 --> 02:10:13,624
+If I don't shake your hand, you're gonna throw away $12,000?
+¿Si no le doy la mano... ...va a arrojar a la basura 12 mil dólares?
+
+1110
+02:10:13,688 --> 02:10:15,787
+I don't think so.
+No lo creo.
+
+1111
+02:10:16,538 --> 02:10:18,289
+Mr. Pooch?
+Sr. Butch...
+
+1112
+02:10:19,541 --> 02:10:24,263
+If she tries to leave here before this nigger-loving German shakes my hand,
+...si ella intenta irse antes de que ese alemán... ...amante de los negros estreche mi mano...
+
+1113
+02:10:24,421 --> 02:10:26,592
+you cut her ass down.
+...la matas de inmediato.
+
+1114
+02:10:48,171 --> 02:10:51,528
+You really want me to shake your hand?
+¿En verdad quiere que le de la mano?
+
+1115
+02:10:52,951 --> 02:10:54,792
+I insist.
+Insisto en ello.
+
+1116
+02:10:55,869 --> 02:10:58,543
+If you insist.
+Si insiste.
+
+1117
+02:11:15,138 --> 02:11:18,212
+No! Calvin!
+¡Calvin!
+
+1118
+02:11:19,108 --> 02:11:21,206
+Calvin!
+¡Calvin!
+
+1119
+02:11:26,976 --> 02:11:29,642
+I'm sorry. I couldn't resist.
+Lo siento. No pude resistirlo.
+
+1120
+02:11:41,915 --> 02:11:44,078
+Nigger's gone crazy! Help!
+¡El negro se está volviendo loco, al diablo--
+
+1121
+02:11:44,250 --> 02:11:47,396
+- Help, he's killing everyone!
+¡Socorro, está acabando con todos!
+
+1122
+02:11:52,008 --> 02:11:53,055
+Ah!
+
+
+1123
+02:12:03,102 --> 02:12:04,217
+Holy...!
+
+
+1124
+02:12:04,395 --> 02:12:06,614
+Shit! Son of a bitch!
+¡Mierda! ¡Hijo de puta!
+
+1125
+02:12:10,728 --> 02:12:11,983
+Damn it! Fuckin'...!
+¡Agarren a ese maldito--
+
+1126
+02:12:12,153 --> 02:12:14,497
+- Get the...!
+¡Agarren a ese maldito--
+
+1127
+02:12:16,491 --> 02:12:21,443
+Damn it, son of a bitch! What...? Fucking... Goddamn it!
+¡Maldito hijo de puta! ¿Qué mierda hizo? ¡Maldición!
+
+1128
+02:12:22,789 --> 02:12:25,076
+- What the fuck is going on?
+¿Qué--
+
+1129
+02:12:25,250 --> 02:12:34,995
+You shot me! - You stupid son of a bitch! - Sorry, Jessie! Who the fuck gave a nigger a goddamn gun?
+¡No dispares! ¡Estúpido hijo de puta! ¡Lo siento, Jessie! ¡¿Quién diablos le dio un arma al negro?!
+
+1130
+02:13:04,789 --> 02:13:05,904
+Aim low!
+
+
+1131
+02:13:08,190 --> 02:13:10,515
+Nigger! Gonna kill...!
+Ningún negro va a--
+
+1132
+02:13:10,922 --> 02:13:16,138
+God! Oh, my God! Motherfucker!
+¡Dios! ¡Dios mío! ¡Hijo de puta!
+
+1133
+02:13:24,183 --> 02:13:25,355
+Shit!
+
+
+1134
+02:14:22,325 --> 02:14:23,406
+Shit.
+
+
+1135
+02:14:35,588 --> 02:14:37,454
+Hold your fire!
+¡Alto el fuego!
+
+1136
+02:14:40,294 --> 02:14:42,114
+Hold your fire!
+¡Alto el fuego!
+
+1137
+02:14:43,597 --> 02:14:45,712
+Stop shootin', goddamn it!
+¡Deja de disparar, maldición!
+
+1138
+02:14:54,284 --> 02:14:55,867
+Django!
+¡Django!
+
+1139
+02:14:56,025 --> 02:14:57,405
+What?
+¿Qué?
+
+1140
+02:15:00,267 --> 02:15:02,104
+We got your woman!
+¡Tenemos a tu mujer!
+
+1141
+02:15:03,273 --> 02:15:08,880
+Billy Crash here got his pistol upside her head. - You don't stop all that carrying on,
+¡Billy Crash tiene el arma apuntando a su cabeza! Si no dejas de disparar...
+
+1142
+02:15:08,955 --> 02:15:16,137
+- he gonna blow her goddamn brains out. And that ain't no threat, horse boy. That there is a promise.
+...le va a volar los sesos. ¡Y no es ninguna amenaza, vaquero! Es una promesa.
+
+1143
+02:15:17,509 --> 02:15:18,961
+Or...
+O...
+
+1144
+02:15:18,970 --> 02:15:22,646
+...you can give up, throw your gun out...
+Puedes entregarte. Arroja tu arma.
+
+1145
+02:15:22,960 --> 02:15:29,317
+- ...we won't kill Hildi. - Horseshit! Honest Injun, Django. I swear 'fore God.
+No mataremos a Hildi. ¡Mierda! De verdad, sucio indio Django. Lo juro por Dios.
+
+1146
+02:15:30,177 --> 02:15:35,024
+You give up, ain't no harm gonna come to her.
+¿Te entregas? No te haremos daño.
+
+1147
+02:15:36,306 --> 02:15:41,858
+And I'm supposed to believe your black ass? Personally, I don't give a good goddamn what you believe or don't believe!
+¿Y debo creerle a tu culo negro? ¡Personalmente, me importa un carajo lo que creas o dejes de creer!
+
+1148
+02:15:41,890 --> 02:15:49,038
+I believe if you don't give up in the next ten seconds, we gonna blow this bitch's brains out! Believe that!
+¡Creo que si no te entregas en los próximos diez segundos... ...le volaremos los sesos a esta puta! ¡Cree eso!
+
+1149
+02:15:51,289 --> 02:16:00,514
+Don't do it. You give me up. - Six! - Just let me go. - Seven! - They got too much. - Django. - Eight!
+Déjame. ¡Seis! ¡Déjame ir! ¡Siete! - Me importas mucho. - Django. ¡Ocho!
+
+1150
+02:16:00,524 --> 02:16:03,165
+- I love you. - Nine!
+Te amo. ¡Nueve!
+
+1151
+02:16:03,180 --> 02:16:05,436
+- Hold it! - No.
+- ¡Un momento! - ¡No!
+
+1152
+02:16:07,279 --> 02:16:08,607
+I give up.
+Me entrego.
+
+1153
+02:16:09,420 --> 02:16:12,466
+I can't hear you, nigger.
+No te oigo, negro.
+
+1154
+02:16:12,469 --> 02:16:15,135
+I said I give up!
+¡Dije que me entrego!
+
+1155
+02:16:38,252 --> 02:16:40,801
+No!
+
+
+1156
+02:16:41,964 --> 02:16:43,432
+No!
+
+
+1157
+02:18:14,682 --> 02:18:17,265
+Cock-a-doodle-do, nigger.
+Hora de despertarse, negro.
+
+1158
+02:18:22,496 --> 02:18:24,775
+So y'all bounty hunters, huh?
+Son cazadores de recompensa, ¿no?
+
+1159
+02:18:25,600 --> 02:18:28,393
+I knew there was something fishy about y'all.
+Sabía que había algo sospechoso en todos ustedes.
+
+1160
+02:18:29,356 --> 02:18:34,418
+We found your wanted posters... ...and book of figures in your saddlebags.
+Encontramos tu afiche de "buscado" y un libro de dibujos en tus alforjas.
+
+1161
+02:18:35,762 --> 02:18:37,444
+I got to say...
+Debo decir...
+
+1162
+02:18:38,115 --> 02:18:44,742
+...I ain't never heard of no black bounty hunter before. Black boy paid to kill white men? How'd you like that line of work?
+...que nunca antes había escuchado de algún cazarrecompensas negro. Le pagan a un negro para que mate a los blancos, ¿cuánto te gustaba ese trabajo?
+
+1163
+02:18:45,570 --> 02:18:48,370
+Probably pretty good while it lasted, huh?
+Probablemente bastante, mientras duró, ¿no?
+
+1164
+02:18:57,808 --> 02:19:08,911
+Time to say good night to them nuts, blackie. - On three. One... - I got you. Two... - Calm down, now, here it comes.
+Es hora de decirles buenas noches a tus pelotas, negro. A la cuenta de tres... Uno... Te tengo. Dos... Tranquilo negro, aquí viene--
+
+1165
+02:19:09,070 --> 02:19:13,563
+Captain? Miss Lara want to see you.
+¿Capitán? La señorita Lara desea verlo.
+
+1166
+02:19:14,265 --> 02:19:18,322
+Something to do with the Old Man's funeral.
+Eso tiene algo que ver con el funeral del viejo.
+
+1167
+02:19:18,455 --> 02:19:22,285
+Oh, and she changed her mind 'bout snipping Django.
+Y cambió de opinión acerca de dispararle a Django.
+
+1168
+02:19:23,079 --> 02:19:26,381
+She gonna give him to the LeQuint Dickey people.
+Va a entregarlo a la gente de LeQuint Dickey.
+
+1169
+02:19:27,671 --> 02:19:30,231
+Well, she didn't waste a minute telling me.
+Bueno, no perdió el tiempo en contarme.
+
+1170
+02:19:37,010 --> 02:19:39,197
+How disappointing.
+Qué decepcionante.
+
+1171
+02:20:01,815 --> 02:20:03,215
+You leavin'.
+Te irás.
+
+1172
+02:20:04,875 --> 02:20:08,273
+This here what you take with you.
+Éstos de aquí son... ...lo que puedes llevar contigo.
+
+1173
+02:20:11,298 --> 02:20:14,854
+Your black ass has been all them motherfuckers at The Big House
+De tu culo negro es de lo único que esos hijos de puta en la Casa Grande...
+
+1174
+02:20:14,909 --> 02:20:18,352
+could talk about for the last few hours.
+...han estado hablando durante las últimas horas.
+
+1175
+02:20:18,446 --> 02:20:22,342
+Seem like white folk ain't never had a bright idea in they life
+Parece que a esos muchachos no se les ocurrió ni una buena idea...
+
+1176
+02:20:22,363 --> 02:20:30,621
+was coming up with all kinds of ways to kill your ass. Now, mind you, most of them ideas had to do with fuckin' with your fun parts.
+...acerca de cómo matarte. La mayoría de sus ideas tenían que ver con destrozarte las partes íntimas.
+
+1177
+02:20:30,697 --> 02:20:36,276
+Now, that may seem like a good idea, but truth is...
+Ahora, eso puede parecer una buena idea, pero la verdad es que...
+
+1178
+02:20:37,669 --> 02:20:46,258
+...when you snip a nigger's nuts, most of them bleed out in, oh, about, hm... seven minutes. Most of 'em.
+...cuando le disparas a un negro en las bolas, la mayoría se desangran en... ...siete minutos, la mayoría de ellos.
+
+1179
+02:20:46,459 --> 02:20:49,622
+Well, more than most.
+Bueno, más de la mayoría.
+
+1180
+02:20:50,140 --> 02:21:00,390
+Then I says: "Shitfire." "The niggers we sell to LeQuint Dickey got it worse than that."
+Entonces digo... Maldición... ...los negros que vendimos a LeQuint Dickey les fue peor que eso.
+
+1181
+02:21:01,244 --> 02:21:04,140
+And they still sayin', "Let's whip him to death."
+Y todavía dicen "Vamos a azotarlos hasta la muerte...
+
+1182
+02:21:04,145 --> 02:21:07,610
+Or "Throw him to the Mandingos." "Feed him to Stonesipher's dogs."
+...tirarlos a los mandingos, alimentar a los perros de Stonesipher con ellos".
+
+1183
+02:21:07,772 --> 02:21:19,606
+And I said, "What's so special about that?" "We do that shit all the time." "Hell's bells, the niggers we sell to LeQuint Dickey got it worse than that."
+Y yo digo, "¿Qué tiene eso de especial? ¡Hacemos esa mierda todo el tiempo!" Madre mía, los negros que vendimos a LeQuint Dickey... ...les fue peor que eso.
+
+1184
+02:21:20,410 --> 02:21:32,739
+Lo and behold, out of nowhere, Miss Lara come up with the bright idea of giving your ass to the LeQuint Dickey Mining Company.
+Y vaya sorpresa... ...de la nada, la señorita Lara aparece con la idea brillante... ...de entregarle tu trasero a la Compañía Minera de LeQuint Dickey.
+
+1185
+02:21:34,170 --> 02:21:54,111
+And as a slave of the LeQuint Dickey Mining Company, henceforth, till the day you die, all day, every day, you will be swinging a sledgehammer, turning big rocks into little rocks.
+Y como esclavo de la Compañía Minera de LeQuint Dickey... ...a partir de ahora, hasta el día de tu muerte... ...todo el día, todos los días... ...estarás martillando... ...convirtiendo grandes rocas en rocas pequeñas.
+
+1186
+02:21:54,276 --> 02:22:01,944
+Now, when you get there, they gonna take away your name, give you a number and a sledgehammer,
+Ahora, cuando llegues ahí, ellos te quitarán tu nombre... ...te darán un número, y un mazo...
+
+1187
+02:22:02,021 --> 02:22:04,530
+and say, "Get to work!"
+...y dirán "Ponte a trabajar".
+
+1188
+02:22:04,662 --> 02:22:07,115
+One word of sass, they cuts out your tongue.
+A la primera impertinencia, te cortan la lengua...
+
+1189
+02:22:07,187 --> 02:22:09,633
+And they good at it too. You won't bleed out.
+...son buenos en ello también, no te desangrarás.
+
+1190
+02:22:09,770 --> 02:22:13,456
+Oh, they does that real good.
+Lo hacen realmente bien.
+
+1191
+02:22:13,502 --> 02:22:20,376
+They gonna work ya. All day, every day, till your back give out.
+Te harán trabajar todo el día, todos los días... ...hasta que tu espalda se rinda.
+
+1192
+02:22:20,407 --> 02:22:25,717
+Then they're gonna hit you in the head with a hammer, throw your ass down the nigger hole.
+Entonces te golpearán en la cabeza con un martillo... ...arrojarán tu trasero al pozo de los negros.
+
+1193
+02:22:25,881 --> 02:22:31,273
+And that will be the story of you, Django.
+Y esa... será tu historia, Django.
+
+1194
+02:23:10,311 --> 02:23:12,871
+And what's the golden rule, Frankie, eh?
+
+
+1195
+02:23:12,938 --> 02:23:15,066
+You don't root abos.
+
+
+1196
+02:23:19,820 --> 02:23:21,716
+Hey, white boy.
+Oye, blanco.
+
+1197
+02:23:22,823 --> 02:23:24,985
+I said, hey, white boy.
+He dicho: oye, blanco.
+
+1198
+02:23:25,159 --> 02:23:38,011
+Shut up, black. You ain't got nothing to say I want to hear. How'd you like to make $11,000? Do what, now? I said how'd you like to make $11,000? 11,500, actually.
+Cállate, negro, no me interesa lo que digas. ¿Qué tanto te gustaría ganarte once mil dólares? ¿Hacer qué? Dije, ¿qué tanto te gustaría ganarte once mil dólares? Once mil quinientos, en realidad.
+
+1199
+02:23:38,172 --> 02:23:40,235
+What the fuck are you talking about?
+¿De qué carajos estás hablando?
+
+1200
+02:23:40,299 --> 02:23:45,126
+Back there at that plantation, Candyland, there was an $11,500 fortune,
+Allá en la plantación Candyland... ...había una fortuna de 11.500 dólares...
+
+1201
+02:23:45,137 --> 02:23:47,970
+just sittin' there. And y'all rode right past it.
+...esperando ahí, y todos ustedes la dejaron pasar.
+
+1202
+02:23:48,510 --> 02:23:56,600
+You be damned, blackie, we're not bandits. I ain't saying that. Nice thing about this fortune is it ain't illegal. You can't steal it.
+Maldito seas, negrito, no somos bandidos. No estoy diciendo eso, hablo de una linda fortuna. No es ilegal, no tienes que robarla...
+
+1203
+02:23:56,774 --> 02:23:58,447
+You got to earn it, white boy.
+...debes ganártela, blanquito.
+
+1204
+02:23:59,133 --> 02:24:01,392
+You got something to say, mate, you say it.
+Si tienes algo que decir, compañero, lo dices.
+
+1205
+02:24:01,457 --> 02:24:07,236
+The $11,500 fortune waitin' for you back at Candyland is in the form of a "Wanted Dead or Alive" bounty
+La fortuna de los 11.500 dólares los espera en Candyland... ...está como recompensa de "se busca vivo o muerto"...
+
+1206
+02:24:07,243 --> 02:24:11,352
+on Smitty Bacall and the Bacall Gang. Who the fuck is Smitty Bacall?
+...en Smitty Bacall, y la Pandilla Bacall. ¿Quién mierda es Smitty Bacall?
+
+1207
+02:24:11,372 --> 02:24:14,672
+Smitty Bacall is the leader of this murderous gang of stagecoach robbers,
+Smitty Bacall es líder de una pandilla asesina de ladrones de diligencias...
+
+1208
+02:24:14,784 --> 02:24:16,426
+the Bacall Gang.
+...la Pandilla Bacall.
+
+1209
+02:24:16,526 --> 02:24:29,637
+There's a $7,000 "Wanted Dead or Alive" bounty on him, $1,500 for each of his three accomplices: Dandy Michaels, Gerald Nash, and Crazy Craig Koons.
+Hay una recompensa "vivo o muerto" sobre él de 7.000 dólares... ...y 1.500 dólares por cada uno de sus tres cómplices. Dandy Michaels... ...Gerald Nash... ...Y el Loco Craig Koons.
+
+1210
+02:24:29,686 --> 02:24:39,059
+Now, all four of them gentlemen, they back there at Candyland laughing their ass off. You know why? 'Cause they just got away with murder. But it ain't got to be that way.
+Ahora esos cuatro, caballeros, se encuentran allá en Candyland... ...cagándose de la risa. ¿Saben por qué? Porque se salieron con la suya. Pero no será así.
+
+1211
+02:24:39,085 --> 02:24:42,533
+You and your mates, y'all can ride back there and y'all can go get that money.
+Tú y tus amigos, pueden volver allí y pueden conseguir ese dinero.
+
+1212
+02:24:42,559 --> 02:24:43,856
+What'd these jokers do again?
+¿Qué es lo que hacen estos idiotas?
+
+1213
+02:24:43,903 --> 02:24:50,859
+These sons of bitches, they killed innocent people. Stagecoach robbery. Innocent white people.
+Esos hijos de putas, ellos-- ellos asesinaron a personas inocentes. Robaron diligencias. ¡Gente blanca inocente!
+
+1214
+02:24:51,836 --> 02:24:56,296
+I got the handbill right here in my pocket, if you let me get it. Get it out.
+Tengo el folleto aquí en mi bolsillo si me dejas mostrártelo. Sácalo.
+
+1215
+02:24:58,015 --> 02:25:03,300
+"Wanted. Dead or alive. Smitty Bacall and the Smitty Bacall Gang."
+Se busca vivo o muerto... Smitty Bacall y la Pandilla de Smitty Bacall.
+
+1216
+02:25:03,301 --> 02:25:04,853
+- But you're a slave. - "For murder..."
+¡Pero eres un esclavo!
+
+1217
+02:25:04,967 --> 02:25:07,459
+- I ain't no goddamn slave. - "...and stagecoach robbery."
+¡No soy ningún maldito esclavo!
+
+1218
+02:25:07,533 --> 02:25:08,921
+Do I sound like a fuckin' slave?
+¿Acaso sueno como un maldito esclavo?
+
+1219
+02:25:08,976 --> 02:25:13,647
+- "$7,000 for Smitty Bacall." - Hm? - That's a shitload. - I'm a bounty hunter.
+7000 dólares por Smitty Bacall... ¡Eso es una maldita cantidad de dinero! Soy un cazarrecompensas.
+
+1220
+02:25:14,837 --> 02:25:24,062
+Yesterday, as a free man, I rode into Candyland on a horse with my German white partner, Dr. King Schultz.
+Ayer, como un hombre libre, fui cabalgando hacia Candyland... ...con mi compañero blanco alemán, el Dr. King Schultz.
+
+1221
+02:25:24,222 --> 02:25:28,992
+We tracked the Bacall Gang all the way from Texas to Chickasaw County.
+Rastreamos a la pandilla Bacall todo el camino desde Texas al Condado Chikasaw.
+
+1222
+02:25:29,088 --> 02:25:32,071
+We finally found their ass layin' low in Candyland.
+Finalmente encontramos sus traseros descansando en Candyland.
+
+1223
+02:25:32,102 --> 02:25:43,594
+We went in there to get 'em, things went sour, my partner got killed, Calvin Candie got shot, then everybody there decided to blame me, so here I am.
+Fuimos para allá para agarrarlos, la cosa se puso ácida... ...mataron a mi compañero, Calvin Candie recibió un disparo. Entonces todos decidieron culparme a mí, así que aquí estoy.
+
+1224
+02:25:45,447 --> 02:25:47,514
+But y'all know I ain't on that manifest.
+Pero todos ustedes saben que no estoy en esa lista...
+
+1225
+02:25:47,539 --> 02:25:50,475
+And all y'all know I ain't supposed to be on this trip.
+...y todos ustedes saben que no debería estar en este viaje.
+
+1226
+02:25:50,616 --> 02:25:53,971
+But them four men is still back there, they're still wanted,
+Pero esos cuatro hombres aún están allá, todavía los buscan...
+
+1227
+02:25:54,062 --> 02:26:01,763
+and that 11,500 is up for grabs, and the last thing they'd expect is y'all ridin' back in there and gettin' it. What's the deal?
+...y esos 11.500 están esperando que se los ganen... ...y lo último que esperan es a ustedes yendo hacia allá y consiguiéndolo. ¿Cuál es el trato?
+
+1228
+02:26:01,940 --> 02:26:08,448
+You tell us who they are and we turn you loose? No, no, no, no. I ain't gonna tell you who they are.
+¿Nos dices quiénes son y te liberamos? No te diré quienes son.
+
+1229
+02:26:08,504 --> 02:26:16,790
+But, you give me a pistol, one of them horses, and $500 of that 11,500, and I'll point 'em out to you.
+Mira, me das una pistola, uno de sus caballos... ...y 500 dólares de esos 11.500... ...y te los señalaré.
+
+1230
+02:26:16,838 --> 02:26:28,389
+This is a real handbill. Now just 'cause it's a real handbill doesn't mean that other bunch of malarkey is. Now why would a slave have a "Wanted Dead or Alive" handbill in his pocket?
+Este es un folleto real. Que sea un folleto real no significa que no sean un montón de tonterías. Ahora, ¿por qué un esclavo tendría un folleto de "Se busca" en su bolsillo?
+
+1231
+02:26:32,846 --> 02:26:36,046
+Did that black ride into Candyland yesterday?
+¿Ese ese negro fue a Candyland ayer?
+
+1232
+02:26:42,014 --> 02:26:46,160
+All right, I'm gonna ask you again.
+Muy bien. Te preguntaré de nuevo...
+
+1233
+02:26:47,310 --> 02:26:49,978
+I want you to remember, I don't like liars.
+Quiero que recuerden que no me gustan los mentirosos.
+
+1234
+02:26:50,534 --> 02:27:03,048
+Is he a Candyland slave, or did he ride in with a white man on a horse yesterday? Yeah. They walked us from the Greenville auction, and he rode in on a horse with a white man.
+¿Él es un esclavo de Candyland o llegó a caballo con un hombre blanco ayer? Sí. Ellos nos acompañaron desde la subasta de Greenville y... ...él iba a caballo con un hombre blanco.
+
+1235
+02:27:03,659 --> 02:27:07,886
+Now this white man, was the black his slave?
+Y de este hombre blanco... ...¿el negro era su esclavo?
+
+1236
+02:27:08,048 --> 02:27:09,635
+He weren't no slave.
+Él no era ningún esclavo.
+
+1237
+02:27:09,716 --> 02:27:13,562
+- You fuckin' sure about that? - Damn sure.
+¿Estás seguro de eso? Muy seguro.
+
+1238
+02:27:17,504 --> 02:27:26,529
+- What happened over in Candyland? - Bunch-a shootin'. Massa got shot. - Who shot him? - The German. Why'd he do that?
+¿Qué pasó allá en Candyland? Un tremendo tiroteo... ...y le dieron al amo. - ¿Quién les disparó? - El alemán. ¿Por qué lo hizo?
+
+1239
+02:27:26,911 --> 02:27:30,651
+Nigger and the German was actin' like they were slavers but they wasn't.
+El negro y el alemán dijeron que eran esclavistas, pero no lo eran.
+
+1240
+02:27:30,724 --> 02:27:34,284
+- Well, what were they? - Bounty hunters.
+Bien, ¿y qué eran? Cazarrecompensas.
+
+1241
+02:27:34,992 --> 02:27:38,326
+Fuck me, Roy. I mean, this could be big, mate.
+Maldición, Roy. ¡Esto puede ser grande, amigo!
+
+1242
+02:27:39,174 --> 02:27:42,679
+Well, smoke, you got a deal.
+Bueno, negro... ...tenemos un trato.
+
+1243
+02:27:43,941 --> 02:27:46,923
+- I got one more condition. - What's that?
+Con una condición más. ¿Cuál?
+
+1244
+02:27:47,007 --> 02:27:50,876
+When we get there, when time come...
+Cuando lleguemos allá, cuando llegue el momento...
+
+1245
+02:27:52,184 --> 02:27:55,229
+- ...you let me help you kill 'em. - Hey...
+...me dejan que los mate.
+
+1246
+02:27:55,331 --> 02:27:57,060
+...you're a funny bugger.
+¡Vaya! ¡Eres gracioso, amiguito!
+
+1247
+02:27:57,216 --> 02:28:01,564
+- Cut him loose. - Yeah, yeah. You got yourself a deal, blackie.
+- Suéltalo. - Sí, sí. Ya tienes un trato, negrito.
+
+1248
+02:28:01,607 --> 02:28:03,889
+You got yourself a deal, mate.
+Tienes un trato, amigo.
+
+1249
+02:28:04,062 --> 02:28:08,693
+Hey! You're all right for a black fella. Oh, yeah.
+Lo haces bien para ser negro.
+
+1250
+02:28:13,774 --> 02:28:17,118
+There we go. There you go, mate. Yeah.
+Ahí va... Listo, amigo.
+
+1251
+02:28:17,267 --> 02:28:22,077
+We're gonna give you that packhorse over there. What them saddlebags got in 'em?
+Para ti, te vamos a dar ese caballo de allá. ¿Qué contienen esas bolsas?
+
+1252
+02:28:22,131 --> 02:28:26,214
+- Dynamite. - No. I ain't ridin' no horse with no goddamn dynamite on its back.
+Dinamita. No voy a montar un caballo con una maldita carga de dinamita.
+
+1253
+02:28:26,247 --> 02:28:28,242
+I can understand that.
+Entiendo eso.
+
+1254
+02:28:28,284 --> 02:28:33,867
+Frankie, why don't you take them sticks off that horse and stick 'em in the nigger cage.
+Frankie, por qué no quitas los cartuchos de ese caballo... ...y mételos en la jaula de los negros.
+
+1255
+02:28:34,885 --> 02:28:38,256
+A little dynamite for you black fellas to play with.
+Un poco de dinamita para que jueguen, negritos.
+
+1256
+02:28:48,607 --> 02:28:51,393
+Now, Floyd, you got that rifle up on the wagon, don't ya?
+Oye, Floyd, tienes el rifle en la carreta, ¿no?
+
+1257
+02:28:51,424 --> 02:28:52,433
+Yeah, right.
+Sí, claro.
+
+1258
+02:28:52,479 --> 02:28:55,160
+Why don't you give him your gun and gun belt?
+¿Por qué no le das tu arma y tu correa?
+
+1259
+02:28:55,322 --> 02:28:56,608
+Righto.
+
+
+1260
+02:28:56,782 --> 02:29:04,558
+Now, don't drop the fuckin' thing, all right? I've just had the sights fixed and they're perfect. Oh, that's good to know.
+No dejes caer la maldita cosa, ¿sí? Le acabo de ajustar la mira y quedó perfecta. Eso es bueno saberlo.
+
+1261
+02:30:36,672 --> 02:30:38,648
+Throw me up that dynamite.
+Pásame esa dinamita.
+
+1262
+02:32:08,807 --> 02:32:10,533
+- Jake! - Yeah?
+- ¡Jake! - ¿Sí?
+
+1263
+02:32:10,558 --> 02:32:14,126
+Get out there and see what's wrong with them goddamn dogs!
+¡Ve a ver qué les pasa a esos malditos perros!
+
+1264
+02:32:18,581 --> 02:32:20,732
+D'Artagnan, motherfuckers!
+¡D'Artagnan, maldito!
+
+1265
+02:32:26,032 --> 02:32:27,534
+- Hey!
+
+
+1266
+02:33:50,262 --> 02:33:51,916
+Auf Wiedersehen.
+Auf wiedersehen.
+
+1267
+02:34:52,137 --> 02:34:53,813
+It's me, baby.
+Soy yo, nena.
+
+1268
+02:36:12,550 --> 02:36:15,758
+Would you prepare us some coffee?
+Cora... ...¿nos prepararías un poco de café?
+
+1269
+02:36:15,804 --> 02:36:19,441
+Sheba, you help her. Come on.
+Sheba, ayúdala. Vamos.
+
+1270
+02:36:29,605 --> 02:36:33,406
+Oh, y'all gonna be together with Calvin in the by-and-by, all right.
+Todos ustedes se van a reunir con Calvin en el más allá.
+
+1271
+02:36:39,591 --> 02:36:41,940
+Just a bit sooner than y'all was expectin'.
+Y un poco más temprano de lo que creían.
+
+1272
+02:36:50,289 --> 02:36:53,846
+Billy Crash. - Now, where were we?
+¡Billy Crash! ¿Dónde estábamos?
+
+1273
+02:36:53,946 --> 02:36:56,478
+Oh, that's right.
+Eso es.
+
+1274
+02:36:56,525 --> 02:37:01,005
+Last time I seen you, you had your hands on my...
+La última vez que nos vimos, tenías tus manos en mis--
+
+1275
+02:37:13,418 --> 02:37:17,080
+D-jango! You black son of a bitch!
+¡D-jango! ¡Negro hijo de puta!
+
+1276
+02:37:17,112 --> 02:37:18,617
+The D is silent, hillbilly.
+La "D" es muda, ignorante.
+
+1277
+02:37:19,200 --> 02:37:21,066
+Oh, no!
+¡No!
+
+1278
+02:37:22,874 --> 02:37:29,325
+Now, all you black folks, I suggest you get away from all these white folks.
+Ahora, a los negros les sugiero que se alejen de todos estos blancos.
+
+1279
+02:37:30,230 --> 02:37:31,968
+Not you, Stephen.
+Tú no, Steven.
+
+1280
+02:37:32,505 --> 02:37:34,868
+You right where you belong.
+Te quedas aquí donde perteneces.
+
+1281
+02:37:36,799 --> 02:37:41,478
+Cora, before you go, will you tell Miss Lara goodbye?
+Cora, antes de que te vayas... ...¿podrías despedirte de la Srta. Lara?
+
+1282
+02:37:41,639 --> 02:37:46,486
+- Do what now? - I said, "Tell Miss Lara goodbye."
+¿Qué haga qué? Dije, que te despidas de la Srta. Lara.
+
+1283
+02:37:47,992 --> 02:37:50,323
+- Bye, Miss Lara.
+Adiós, Srta. Lara.
+
+1284
+02:37:54,011 --> 02:37:55,633
+Y'all two run along now.
+Ahora, ustedes dos se pueden ir.
+
+1285
+02:38:13,797 --> 02:38:18,257
+Stephen, how you like my new duds?
+¡Steven! ¿Te gusta mi... nuevo traje?
+
+1286
+02:38:19,024 --> 02:38:21,843
+You know, before now I didn't know that burgundy was my color.
+Hasta ahora no sabía que el rojo borgoña me iba bien.
+
+1287
+02:38:33,256 --> 02:38:35,406
+I count six shots, nigger.
+Conté seis balas, negro.
+
+1288
+02:38:36,816 --> 02:38:38,916
+I count two guns, nigger.
+Y yo cuento dos pistolas, negro.
+
+1289
+02:38:42,314 --> 02:38:44,635
+You said in 76 years on this plantation,
+Dijiste que con 76 años en esta plantación...
+
+1290
+02:38:44,636 --> 02:38:47,336
+you seen all manner-a shit done to niggers.
+...habías visto todas las mierdas que les hacen a los negros.
+
+1291
+02:38:47,390 --> 02:38:54,163
+But I notice, you didn't mention kneecappin'. Oh, God! Motherfucker! Damn it!
+Pero, me di cuenta... ...que no mencionaste ponerse de rodillas. ¡Maldición, hijo de puta!
+
+1292
+02:38:54,320 --> 02:38:59,809
+- Seventy-six years, Stephen. How many niggers you think you see come and go, huh? Seven thousand?
+76 años, Steven... ...¿cuántos negros crees que pasaron? ¿7.000?
+
+1293
+02:38:59,968 --> 02:39:01,836
+Eight thousand?
+¿8.000?
+
+1294
+02:39:01,845 --> 02:39:03,552
+Nine thousand?
+¿9.000?
+
+1295
+02:39:03,721 --> 02:39:10,570
+Nine thousand, nine hundred and ninety-nine? Every single word that came out of Calvin Candie's mouth was nothin' but horseshit.
+¿9.999? Cada palabra que salía de la boca de Calvin Candie era pura mierda.
+
+1296
+02:39:10,572 --> 02:39:14,574
+But he was right about one thing: I am that one nigger in 10,000.
+Pero tenía razón en una cosa. Yo soy un negro en 10.000.
+
+1297
+02:39:17,233 --> 02:39:22,062
+You son of a bitch! You motherfucker!
+¡Hijo de puta! ¡Hijo de puta!
+
+1298
+02:39:22,217 --> 02:39:24,894
+Oh, sweet Jesus, let me kill this nigger!
+¡Jesús, por favor, déjame matar a este negro!
+
+1299
+02:39:26,086 --> 02:39:29,089
+You ain't gonna get away with this, Django!
+No te vas a librar de esta, Django.
+
+1300
+02:39:29,132 --> 02:39:31,238
+They gonna catch your black ass.
+Van a atrapar tu maldito trasero.
+
+1301
+02:39:31,338 --> 02:39:36,710
+You gonna be on the wanted posters now, nigger. The bounty hunters gonna be lookin' for you.
+Tú eres el vas a estar en los folletos de "Se busca" ahora, negro... ...los cazarrecompensas de van a buscar.
+
+1302
+02:39:36,880 --> 02:39:45,215
+You can run, nigger, but they gonna find your ass! And when they do, oh, Lord, what they gonna do to your ass!
+Podrás correr, negro... ...¡pero te van a encontrar! Y cuando lo hagan, me va a gustar lo que te van a hacer.
+
+1303
+02:39:45,388 --> 02:39:50,007
+They ain't gonna just kill you, nigger! You done fucked up!
+¡Te van a matar, negro! ¡Estás muerto, maldito!
+
+1304
+02:39:50,069 --> 02:39:52,279
+This Candyland, nigger!
+¡Esto es Candyland, negro!
+
+1305
+02:39:52,386 --> 02:39:59,139
+You can't destroy Candyland! We been here! There's always gonna be a Candyland!
+¡No puedes destruir a Candyland! Hemos estado aquí mucho tiempo, ¡esto siempre será Candyland!
+
+1306
+02:40:09,781 --> 02:40:16,283
+Can't no nigger gunfighter kill all the white folks in the world! They gonna find your black ass!
+Ningún negro pistolero puede venir de quién sabe dónde a...
+
+1307
+02:40:20,840 --> 02:40:23,423
+Django!
+¡Django!
+
+1308
+02:40:23,436 --> 02:40:26,285
+You uppity son of a...
+¡Maldito hijo de p--
+
+1309
+02:41:00,520 --> 02:41:02,291
+Hey, Little Trouble Maker.
+Hola, pequeña "provoca problemas".
+
+1310
+02:41:02,666 --> 02:41:04,889
+Hey, Big Trouble Maker.
+Hola, gran "provoca problemas".
+
+1311
+02:41:32,092 --> 02:41:36,834
+You know what they are going to call you? "The fastest gun in the South."
+¿Sabes cómo te van a llamar? El pistolero más rápido del sur.
+
+1312
+02:41:44,465 --> 02:41:46,306
+Let's get outta here.
+Larguémonos de aquí.
+
+1313
+02:45:14,926 --> 02:45:16,462
+Who was that nigger?
+
+
+1314
+02:45:18,462 --> 02:45:28,462
+Subtitles merged by DualSub
+http://bonigarcia.github.io/dualsub/
+

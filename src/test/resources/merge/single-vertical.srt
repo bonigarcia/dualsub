@@ -1,0 +1,21 @@
+1
+00:00:01,000 --> 00:00:03,000
+Hola
+
+2
+00:00:05,000 --> 00:00:07,500
+Esta línea es suficientemente larga para partirla
+
+3
+00:00:10,000 --> 00:00:12,000
+Primera
+
+4
+00:00:30,000 --> 00:00:31,000
+Solo a la derecha
+
+5
+00:00:33,000 --> 00:00:43,000
+Subtitles translated by DualSub
+http://bonigarcia.github.io/dualsub/
+

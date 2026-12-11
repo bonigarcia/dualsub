@@ -1,0 +1,28 @@
+1
+00:00:01,000 --> 00:00:03,000
+|\h\h\h\h\h\h\h\hHello there\h\h\h\h\h\h\h||\h\h\h\h\h\h\h\h\h\h\hHola\h\h\h\h\h\h\h\h\h\h\h|
+
+2
+00:00:05,000 --> 00:00:07,500
+|\h\h\h\h\hThis line is long\h\h\h\h||\h\h\h\h\h\h\hEsta línea es\h\h\h\h\h\h|
+|\h\h\henough to be split in\h\h||\h\h\hsuficientemente larga\h\h|
+|\h\h\h\h\h\h\hseveral lines\h\h\h\h\h\h||\h\h\h\h\h\h\hpara partirla\h\h\h\h\h\h|
+
+3
+00:00:10,000 --> 00:00:12,000
+|\h\h\h\h\h\h\h\hFirst line\h\h\h\h\h\h\h\h||\h\h\h\h\h\h\h\h\h\hPrimera\h\h\h\h\h\h\h\h\h|
+|\h\h\h\h\h\h\h\hSecond line\h\h\h\h\h\h\h||\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h|
+
+4
+00:00:20,000 --> 00:00:21,000
+|\h\h\h\h\hOnly on the left\h\h\h\h\h||\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h|
+
+5
+00:00:30,000 --> 00:00:31,000
+|\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h\h||\h\h\h\h\hSolo a la derecha\h\h\h\h|
+
+6
+00:00:33,000 --> 00:00:43,000
+Subtitles merged by DualSub
+http://bonigarcia.github.io/dualsub/
+

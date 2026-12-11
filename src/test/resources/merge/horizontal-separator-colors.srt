@@ -1,0 +1,35 @@
+1
+00:00:01,000 --> 00:00:03,000
+<font color="#ffff00">Hello there</font>
+|
+<font color="#ffffff">Hola</font>
+
+2
+00:00:05,000 --> 00:00:07,500
+<font color="#ffff00">This line is long enough to be split in several lines</font>
+|
+<font color="#ffffff">Esta línea es suficientemente larga para partirla</font>
+
+3
+00:00:10,000 --> 00:00:12,000
+<font color="#ffff00">First line Second line</font>
+|
+<font color="#ffffff">Primera</font>
+
+4
+00:00:20,000 --> 00:00:21,000
+<font color="#ffff00">Only on the left</font>
+|
+<font color="#ffffff"></font>
+
+5
+00:00:30,000 --> 00:00:31,000
+<font color="#ffff00"></font>
+|
+<font color="#ffffff">Solo a la derecha</font>
+
+6
+00:00:33,000 --> 00:00:43,000
+Subtitles merged by DualSub
+http://bonigarcia.github.io/dualsub/
+

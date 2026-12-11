@@ -1,0 +1,28 @@
+1
+00:00:01,000 --> 00:00:04,000
+         Hello there                    Hola            
+
+2
+00:00:05,000 --> 00:00:09,980
+  This line is long enough          Esta línea es       
+   to be split in several       suficientemente larga   
+            lines                   para partirla       
+
+3
+00:00:10,000 --> 00:00:14,000
+         First line                    Primera          
+         Second line                                  
+
+4
+00:00:20,000 --> 00:00:22,000
+      Only on the left                                
+
+5
+00:00:30,000 --> 00:00:32,000
+                                Solo a la derecha     
+
+6
+00:00:34,000 --> 00:00:44,000
+Subtitles merged by DualSub
+http://bonigarcia.github.io/dualsub/
+

@@ -1,0 +1,2 @@
+# Expected merged subtitles are compared byte by byte (CRLF line endings)
+src/test/resources/merge/*.srt -text
