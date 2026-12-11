@@ -17,6 +17,12 @@ import {
 } from './core/encoding.js';
 import { MkvFile, isMkvName, trackLabel } from './core/mkv.js';
 import { setLanguage, getLanguage, t, languageName } from './i18n.js';
+import {
+  prepareCues, guessLanguage, route, translatedFileName,
+} from './core/translation.js';
+import {
+  availableLanguages, downloadSize, translateTexts,
+} from './translator.js';
 
 const STORAGE_KEY = 'dualsub-online';
 
@@ -40,6 +46,7 @@ const slots = [null, null];
 let output = []; // laid out cues
 let current = 0; // index of the previewed cue
 let fileNameEdited = false;
+let translation = { sources: [], targets: [], pairs: [] }; // languages
 
 // ------------------------------------------------------------------ options
 
@@ -161,6 +168,8 @@ function renderSlot(i) {
   $('.drop', el).hidden = Boolean(s);
   $('.file', el).hidden = !s;
   $('.remove', el).hidden = !s;
+  $('.remove', el).title = s && s.job ? t('translateCancel') : t('remove');
+  renderTranslateRow(i);
   if (!s) return;
   $('.file-name', el).textContent = s.name;
   const progress = $('progress', el);
@@ -183,7 +192,8 @@ function renderSlot(i) {
   $('.encoding-field', el).hidden = Boolean(s.mkv) || !s.bytes;
   if (s.bytes) fillEncodings($('.encoding', el), s.encoding);
   const count = $('.count', el);
-  count.textContent = s.cues ? `${t('cues', { n: s.cues.length })} · ${s.format.toUpperCase()}` : '';
+  count.textContent = s.cues
+    ? `${t('cues', { n: s.cues.length })} · ${s.translation ? t('translation') : s.format.toUpperCase()}` : '';
   if (s.status) count.textContent = s.status;
 }
 
@@ -308,9 +318,18 @@ function setupSlot(i) {
     if (files[1] && !slots[1 - i]) loadFile(1 - i, files[1]);
   });
   $('.remove', el).addEventListener('click', () => {
+    if (slots[i] && slots[i].job) slots[i].job.abort();
     setSlot(i, null);
     refresh();
   });
+  $('.translate', el).addEventListener('click', () => {
+    translateInto(i, $('.translate-from', el).value, $('.translate-to', el).value);
+  });
+  $('.translate-from', el).addEventListener('change', (e) => {
+    fillTargets(i, e.target.value, $('.translate-to', el).value);
+    updateTranslateNote(i);
+  });
+  $('.translate-to', el).addEventListener('change', () => updateTranslateNote(i));
   $('.encoding', el).addEventListener('change', (e) => {
     const s = slots[i];
     s.encoding = e.target.value;
@@ -326,6 +345,128 @@ function setupSlot(i) {
     renderSlot(i);
     refresh();
   });
+}
+
+// ------------------------------------------------------------------ translation
+
+const ISO3 = {
+  eng: 'en', spa: 'es', fre: 'fr', fra: 'fr', ger: 'de', deu: 'de', ita: 'it', por: 'pt',
+};
+
+/** Language of the subtitle of a slot (guessed once). */
+function slotLanguage(s) {
+  if (s.lang === undefined) {
+    let lang = null;
+    if (s.translation) lang = s.translation.to;
+    else if (s.mkv) {
+      const tr = s.mkv.tracks.find((x) => x.number === s.track);
+      const code = tr && tr.language ? tr.language.toLowerCase() : '';
+      lang = ISO3[code] || code.split('-')[0] || null;
+      if (lang === 'und') lang = null;
+    }
+    s.lang = lang || guessLanguage(s.cues || [], s.name);
+  }
+  return s.lang;
+}
+
+function translatable(s) {
+  return Boolean(s && s.cues && s.cues.length && !s.error && !s.job);
+}
+
+function fillTargets(i, from, selected) {
+  const select = $('.translate-to', slotEl(i));
+  const targets = translation.targets.filter((to) => route(from, to, translation.pairs));
+  select.replaceChildren(...targets.map((to) => new Option(languageName(to), to, false, to === selected)));
+  if (!targets.includes(selected)) {
+    const ui = getLanguage();
+    select.value = targets.includes(ui) && ui !== from ? ui
+      : targets.includes('en') ? 'en' : (targets[0] || '');
+  }
+  $('.translate', slotEl(i)).disabled = !targets.length;
+}
+
+async function updateTranslateNote(i) {
+  const el = slotEl(i);
+  const from = $('.translate-from', el).value;
+  const to = $('.translate-to', el).value;
+  const note = $('.translate-note', el);
+  note.textContent = t('translateNote');
+  if (!from || !to) return;
+  const bytes = await downloadSize(from, to);
+  if (bytes && $('.translate-from', el).value === from && $('.translate-to', el).value === to) {
+    note.textContent = `${t('translateNote')} ${t('translateDownload', { mb: Math.round(bytes / 1e6) })}`;
+  }
+}
+
+/** Shows, in an empty slot, the option to translate the other subtitle. */
+function renderTranslateRow(i) {
+  const el = slotEl(i);
+  const row = $('.translate-row', el);
+  const source = slots[1 - i];
+  const show = !slots[i] && translatable(source) && translation.sources.length > 0;
+  row.hidden = !show;
+  if (!show) {
+    row.dataset.source = '';
+    return;
+  }
+  $('.translate-from-label', el).textContent = t('translateFrom', { n: 2 - i });
+  const key = `${source.name}#${source.track || ''}#${getLanguage()}`;
+  if (row.dataset.source === key) return;
+  row.dataset.source = key;
+  const saved = loadSettings().translation || {};
+  const detected = slotLanguage(source);
+  const from = translation.sources.includes(detected) ? detected
+    : translation.sources.includes(saved.from) ? saved.from : translation.sources[0];
+  const fromSelect = $('.translate-from', el);
+  fromSelect.replaceChildren(...translation.sources.map((l) => new Option(languageName(l), l, false, l === from)));
+  const preferred = saved.to && saved.to !== from ? saved.to
+    : from === getLanguage() ? (from === 'en' ? 'es' : 'en') : getLanguage();
+  fillTargets(i, from, preferred);
+  updateTranslateNote(i);
+}
+
+async function translateInto(i, from, to) {
+  const source = slots[1 - i];
+  if (!translatable(source) || !from || !to) return;
+  saveSettings({ translation: { from, to } });
+  const job = new AbortController();
+  const s = {
+    name: translatedFileName(source.name, to), job, progress: 0, status: t('downloadingModel', { p: 0 }),
+  };
+  setSlot(i, s);
+  const { texts, build } = prepareCues(source.cues);
+  const onProgress = ({ phase, done, total }) => {
+    const p = total ? done / total : 0;
+    if (phase === 'download') {
+      s.progress = p;
+      s.status = t('downloadingModel', { p: Math.floor(p * 100) });
+    } else if (phase === 'load') {
+      s.progress = undefined;
+      s.status = t('loadingModel');
+    } else {
+      s.progress = p;
+      s.status = t('translatingP', { p: Math.floor(p * 100) });
+    }
+    const k = slots.indexOf(s);
+    if (k !== -1) renderSlot(k);
+  };
+  let result;
+  try {
+    const translations = await translateTexts(texts, from, to, { onProgress, signal: job.signal });
+    result = {
+      name: s.name, cues: build(translations), format: 'srt', translation: { from, to }, lang: to,
+    };
+  } catch (e) {
+    result = {
+      name: s.name,
+      error: e.name === 'AbortError' ? t('translationCanceled') : t('translationError', { msg: e.message }),
+    };
+  }
+  const k = slots.indexOf(s);
+  if (k === -1) return; // removed meanwhile
+  setSlot(k, result);
+  fileNameEdited = false;
+  refresh();
 }
 
 // ------------------------------------------------------------------ merge & preview
@@ -391,10 +532,12 @@ function scaleScreen() {
 }
 
 function refresh() {
+  renderTranslateRow(0);
+  renderTranslateRow(1);
   const v = readForm();
   updateVisibility(v);
   const o = formatOptions(v);
-  const [a, b] = slots.map((s) => (s && s.cues && !s.error ? s.cues : null));
+  const [a, b] = slots.map((s) => (s && s.cues && !s.error && !s.job ? s.cues : null));
   const ready = Boolean(a || b);
   if (ready) {
     const segments = merge(a || [], b || [], mergeOptions(v));
@@ -485,6 +628,7 @@ function init() {
   $('#ui-lang').addEventListener('change', (e) => {
     setLanguage(e.target.value);
     saveSettings({ lang: e.target.value });
+    for (const row of document.querySelectorAll('.translate-row')) row.dataset.source = '';
     renderSlot(0);
     renderSlot(1);
     fileNameEdited = false;
@@ -533,6 +677,10 @@ function init() {
   window.addEventListener('drop', (e) => e.preventDefault());
   window.addEventListener('resize', scaleScreen);
   refresh();
+  availableLanguages().then((languages) => {
+    translation = languages;
+    refresh();
+  });
 }
 
 init();

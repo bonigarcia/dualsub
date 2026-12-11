@@ -1,0 +1,26 @@
+{
+  "source": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json",
+  "license": "MPL-2.0",
+  "models": {
+    "en-es": {
+      "from": "en",
+      "to": "es",
+      "files": {
+        "model": "en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/model.enes.intgemm.alphas.bin.gz",
+        "lex": "en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/lex.50.50.enes.s2t.bin.gz",
+        "vocab": "en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/vocab.enes.spm.gz"
+      },
+      "size": 25373354
+    },
+    "es-en": {
+      "from": "es",
+      "to": "en",
+      "files": {
+        "model": "es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/model.esen.intgemm.alphas.bin.gz",
+        "lex": "es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/lex.50.50.esen.s2t.bin.gz",
+        "vocab": "es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/vocab.esen.spm.gz"
+      },
+      "size": 26241052
+    }
+  }
+}

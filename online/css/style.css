@@ -133,6 +133,12 @@ main { max-width: 1200px; margin: 0 auto; padding: 12px 20px 24px; }
 .drop u { color: var(--accent); text-decoration: none; font-weight: 600; }
 .drop-formats { font-size: 12px; }
 
+.translate-row { font-size: 14px; }
+.translate-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.translate-line select { padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); max-width: 11em; }
+.translate-line .translate { width: auto; margin: 0 0 0 auto; padding: 5px 12px; }
+.translate-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
 .file { display: flex; flex-direction: column; gap: 8px; }
 .file-name { font-weight: 600; overflow-wrap: anywhere; }
 .file-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--muted); }
