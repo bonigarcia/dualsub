@@ -11,6 +11,21 @@ Features
 - Layouts: one language above the other (the "horizontal" mode of the desktop app), side by side (the "vertical" mode, padding each column with the width of the chosen font) and top and bottom of the screen (ASS only).
 - Colors, separator, persistence (with progressive extension), delays per subtitle with automatic estimation of the delay of subtitle 2.
 - Output: SRT (several encodings), WebVTT and ASS.
+- Translation: when only one subtitle is loaded, the other slot can be filled with its automatic translation, made in the browser (see below).
+
+Translation
+-----------
+
+The translation is local: it uses the engine of Firefox Translations ([Bergamot](https://github.com/browsermt/bergamot-translator), WebAssembly, in `vendor/bergamot/`) and the models of Mozilla ([model registry](https://mozilla.github.io/translations/model-registry/)), both under MPL-2.0. It needs no key, no account and no server, and the subtitles never leave the device.
+
+- `js/core/translation.js` prepares the text (the lines of a sentence are joined, each line of a dialogue is translated apart, tags are removed but italics are kept, long translations are split in two lines), chooses the models (English is the pivot between two other languages) and guesses the language of a subtitle.
+- `js/translator.js` downloads the models of the pair (about 25 MB, gzipped) the first time and keeps them in the Cache Storage of the browser; the text is translated in batches by up to three web workers.
+- The models are not kept in master. The Mozilla bucket does not allow requests from other sites (no CORS), so they are published with the site, in `models/` (with `models/index.json`, which says which pairs there are). To download them (by default English ↔ Spanish; other pairs can be added, for instance `en-fr fr-en`):
+
+```
+cd online
+node tools/fetch-models.mjs en-es es-en
+```
 
 Merge algorithm
 ---------------
@@ -47,11 +62,11 @@ npm test
 Deployment
 ----------
 
-The site is the `online/` folder of the `gh-pages` branch. To publish a new version, copy the content of this folder (except `test/`, `package.json` and this README) to that folder of `gh-pages`:
+The site is the `online/` folder of the `gh-pages` branch. To publish a new version, download the models (see above) and copy the content of this folder (except `test/`, `tools/`, `package.json` and this README) to that folder of `gh-pages`. The models only need to be copied again when they change (they are big, so it is better not to commit them again with the same content):
 
 ```
 git worktree add /tmp/gh-pages gh-pages
 rm -rf /tmp/gh-pages/online && mkdir /tmp/gh-pages/online
-cp -r online/index.html online/css online/js online/img online/vendor /tmp/gh-pages/online/
+cp -r online/index.html online/css online/js online/img online/vendor online/models /tmp/gh-pages/online/
 cd /tmp/gh-pages && git add -A online && git commit -m "Update DualSub online" && git push
 ```
