@@ -19,6 +19,7 @@ package io.github.bonigarcia.dualsub.gui;
 import io.github.bonigarcia.dualsub.util.Charset;
 import io.github.bonigarcia.dualsub.util.I18N;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
@@ -37,6 +38,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextPane;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
@@ -115,7 +117,10 @@ public class AboutDialog extends JDialog {
 		JLabel lblDualSub = new JLabel();
 		lblDualSub.setIcon(new ImageIcon(ClassLoader
 				.getSystemResource("img/dualsub-about.png")));
-		lblDualSub.setBounds(66, 0, 330, 140);
+		lblDualSub.setHorizontalAlignment(SwingConstants.CENTER);
+		lblDualSub.setOpaque(true);
+		lblDualSub.setBackground(Color.WHITE);
+		lblDualSub.setBounds(0, 0, 470, 140);
 		aboutTab.add(lblDualSub);
 
 		scrollPane = new JScrollPane();
