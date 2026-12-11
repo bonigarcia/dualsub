@@ -16,10 +16,11 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,7 +32,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.nio.file.Files;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import io.github.bonigarcia.dualsub.mkv.MkvParser;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
@@ -261,8 +262,11 @@ public class TestMkv {
 		assertEquals("01:02:03,004", MkvSubtitleFile.formatTime(3723004));
 	}
 
-	@Test(expected = IOException.class)
+	@Test
 	public void testNotMkv() throws Exception {
-		MkvParser.listSubtitleTracks(new File(Thread.currentThread().getContextClassLoader().getResource("Exceptions (English).srt").toURI()));
+		File srt = new File(Thread.currentThread().getContextClassLoader()
+				.getResource("Exceptions (English).srt").toURI());
+		assertThrows(IOException.class,
+				() -> MkvParser.listSubtitleTracks(srt));
 	}
 }
