@@ -19,9 +19,6 @@ package io.github.bonigarcia.dualsub.srt;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 /**
  * Entry.
  * 
@@ -29,8 +26,6 @@ import org.slf4j.LoggerFactory;
  * @since 1.0.0
  */
 public class Entry {
-
-	private static final Logger log = LoggerFactory.getLogger(Entry.class);
 
 	public List<String> subtitleLines;
 
@@ -60,12 +55,6 @@ public class Entry {
 
 	public void set(int index, String element) {
 		subtitleLines.set(index, element);
-	}
-
-	public void log() {
-		for (String s : subtitleLines) {
-			log.info(s);
-		}
 	}
 
 	public void addAll(Entry newEntry) {

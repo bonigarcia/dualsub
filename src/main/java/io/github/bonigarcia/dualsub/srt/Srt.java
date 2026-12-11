@@ -49,12 +49,13 @@ import io.github.bonigarcia.dualsub.util.Charset;
  */
 public class Srt {
 
-	private static final Logger log = LoggerFactory.getLogger(Merger.class);
+	private static final Logger log = LoggerFactory.getLogger(Srt.class);
 
 	private static final Pattern TIME_PATTERN = Pattern.compile(
 			"^(\\d{1,2}):(\\d{2}):(\\d{2})(?:[,.](\\d{1,3}))?\\s*-->\\s*"
 					+ "(\\d{1,2}):(\\d{2}):(\\d{2})(?:[,.](\\d{1,3}))?");
 	private static final Pattern INDEX_PATTERN = Pattern.compile("\\d+");
+	private static final Pattern TAG_PATTERN = Pattern.compile("<([^>]+)>");
 
 	private Map<String, Entry> subtitles;
 	private String fileName;
@@ -300,20 +301,7 @@ public class Srt {
 	}
 
 	public static String removeTags(String line) {
-		Pattern pattern = Pattern.compile("<([^>]+)>");
-		Matcher matcher = pattern.matcher(line);
-		return matcher.replaceAll("");
-	}
-
-	public void log() {
-		Entry list;
-		for (String time : subtitles.keySet()) {
-			list = subtitles.get(time);
-			for (int i = 0; i < list.size(); i++) {
-				log.info(time + " " + list.get(i) + " ");
-			}
-			log.info("");
-		}
+		return TAG_PATTERN.matcher(line).replaceAll("");
 	}
 
 	public Map<String, Entry> getSubtitles() {

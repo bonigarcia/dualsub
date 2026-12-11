@@ -86,24 +86,6 @@ public class DualSrt {
 		}
 	}
 
-	public void log() {
-		String left = null, right = null, line = "";
-		for (String time : subtitles.keySet()) {
-			for (int i = 0; i < Math.max(subtitles.get(time)[0].size(),
-					subtitles.get(time)[1].size()); i++) {
-				left = i < subtitles.get(time)[0].size()
-						? subtitles.get(time)[0].get(i)
-						: SrtUtils.getBlankLine();
-				right = i < subtitles.get(time)[1].size()
-						? subtitles.get(time)[1].get(i)
-						: SrtUtils.getBlankLine();
-				line = left + right;
-				log.info(time + " " + line + " " + SrtUtils.getWidth(line));
-			}
-			log.info("");
-		}
-	}
-
 	private void addPadding() {
 		Map<String, Entry[]> output = new TreeMap<String, Entry[]>();
 		Entry[] newEntry;

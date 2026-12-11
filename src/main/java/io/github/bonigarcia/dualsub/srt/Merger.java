@@ -183,14 +183,6 @@ public class Merger {
 		return outputFolder;
 	}
 
-	public boolean isProgressive() {
-		return progressive;
-	}
-
-	public void setCharset(String charset) {
-		this.charset = charset;
-	}
-
 	public String getCharset() {
 		return charset;
 	}

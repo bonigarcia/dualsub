@@ -31,8 +31,8 @@ import org.mozilla.universalchardet.UniversalDetector;
  */
 public class Charset {
 
-	public static String ISO88591 = "ISO-8859-1";
-	public static String UTF8 = "UTF-8";
+	public static final String ISO88591 = "ISO-8859-1";
+	public static final String UTF8 = "UTF-8";
 
 	private static Charset singleton = null;
 

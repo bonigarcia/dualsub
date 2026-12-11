@@ -34,7 +34,7 @@ import org.slf4j.LoggerFactory;
  */
 public class SrtUtils {
 
-	private static final Logger log = LoggerFactory.getLogger(Merger.class);
+	private static final Logger log = LoggerFactory.getLogger(SrtUtils.class);
 
 	private static final String SPACE = " ";
 	private static final String HARD_SPACE = "\\h";
@@ -47,8 +47,6 @@ public class SrtUtils {
 	public static final String FONT_INIT = "<font color=\"%s\">";
 	public static final String FONT_END = "%s</font>";
 
-	private Font font;
-	private FontMetrics fontMetrics;
 	private TextMeasurer measurer;
 	private float maxWidth;
 	private float separatorWidth;
@@ -58,7 +56,6 @@ public class SrtUtils {
 	private SimpleDateFormat simpleDateFormat;
 	private String padding;
 	private String separator;
-	private boolean usingSpace;
 	private boolean usingSeparator;
 	private boolean horizontal;
 	private String leftColor;
@@ -90,9 +87,6 @@ public class SrtUtils {
 				.getFontMetrics(font);
 		init(maxWidth, fontMetrics::stringWidth, space, separator,
 				separatorChar, guard, horizontal, leftColor, rightColor);
-		SrtUtils srtUtils = getSingleton();
-		srtUtils.font = font;
-		srtUtils.fontMetrics = fontMetrics;
 	}
 
 	/**
@@ -103,19 +97,16 @@ public class SrtUtils {
 			boolean space, boolean separator, String separatorChar, int guard,
 			boolean horizontal, String leftColor, String rightColor) {
 		SrtUtils srtUtils = getSingleton();
-		srtUtils.font = null;
-		srtUtils.fontMetrics = null;
 		srtUtils.measurer = measurer;
 		srtUtils.maxWidth = Float.parseFloat(maxWidth) - guard;
 		srtUtils.simpleDateFormat = new SimpleDateFormat("HH:mm:ss,SSS");
 		srtUtils.separator = separator ? separatorChar : "";
 		srtUtils.padding = space ? SrtUtils.SPACE : SrtUtils.HARD_SPACE;
-		srtUtils.usingSpace = space;
 		srtUtils.usingSeparator = separator;
 		srtUtils.horizontal = horizontal;
 		srtUtils.leftColor = leftColor;
 		srtUtils.rightColor = rightColor;
-		srtUtils.separatorWidth = separator & !horizontal ? getWidth(srtUtils.separator)
+		srtUtils.separatorWidth = separator && !horizontal ? getWidth(srtUtils.separator)
 				: 0;
 
 		// Even if hard space is used, the width of the padding is the same
@@ -202,20 +193,8 @@ public class SrtUtils {
 				+ SrtUtils.format(dateTo);
 	}
 
-	public static Font getFont() {
-		return SrtUtils.getSingleton().font;
-	}
-
 	public static float getMaxWidth() {
 		return SrtUtils.getSingleton().maxWidth;
-	}
-
-	public static FontMetrics getFontMetrics() {
-		return SrtUtils.getSingleton().fontMetrics;
-	}
-
-	public static float getSeparatorWidth() {
-		return SrtUtils.getSingleton().separatorWidth;
 	}
 
 	public static float getSpaceWidth() {
@@ -250,10 +229,6 @@ public class SrtUtils {
 
 	public static String getPadding() {
 		return SrtUtils.getSingleton().padding;
-	}
-
-	public static boolean isUsingSpace() {
-		return SrtUtils.getSingleton().usingSpace;
 	}
 
 	public static boolean isUsingSeparator() {

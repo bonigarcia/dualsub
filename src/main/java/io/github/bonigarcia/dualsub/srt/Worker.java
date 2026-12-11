@@ -160,7 +160,6 @@ public class Worker extends SwingWorker<Integer, String> {
 				error = true;
 				break;
 			} catch (Throwable exc) {
-				// exc.printStackTrace();
 				ExceptionDialog exceptionDialog = parent.getException();
 				if (exceptionDialog == null) {
 					exceptionDialog = new ExceptionDialog(parent, true, exc);
