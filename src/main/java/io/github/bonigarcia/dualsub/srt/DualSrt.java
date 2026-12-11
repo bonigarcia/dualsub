@@ -25,6 +25,9 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -50,8 +53,12 @@ public class DualSrt {
 	private final MergeOptions options;
 	private final Layout layout;
 	private boolean prepared;
+	private double bilingualRatio;
 
 	private final String SPACE_HTML = "&nbsp;";
+
+	/** Name of the charset UTF-8 with byte order mark (only for SRT). */
+	public static final String UTF8_BOM = "UTF-8-BOM";
 
 	public DualSrt(MergeOptions options) {
 		this.options = options;
@@ -208,29 +215,59 @@ public class DualSrt {
 	}
 
 	/**
-	 * Writes the merged subtitles in a SRT file. The characters of the
-	 * subtitles that cannot be encoded with the given charset are dropped.
+	 * Writes the merged subtitles in a file, in the format of the options. The
+	 * charset of the options is used only in SRT (WebVTT and ASS are always
+	 * UTF-8). The characters that cannot be encoded with the charset are
+	 * dropped.
 	 * 
 	 * @param fileOuput
 	 *            path of the output file
 	 * @throws IOException
 	 */
-	public void writeSrt(String fileOuput) throws IOException {
-		prepare();
-
-		Charset charset = Charset.forName(options.getCharset());
+	public void write(String fileOuput) throws IOException {
+		OutputFormat format = options.getFormat();
+		String charsetName = options.getCharset();
+		boolean bom = format == OutputFormat.SRT
+				&& charsetName.equalsIgnoreCase(UTF8_BOM);
+		Charset charset = format == OutputFormat.SRT && !bom
+				? Charset.forName(charsetName)
+				: StandardCharsets.UTF_8;
 		CharsetEncoder encoder = charset.newEncoder();
 		encoder.onMalformedInput(CodingErrorAction.IGNORE);
 		encoder.onUnmappableCharacter(CodingErrorAction.IGNORE);
-		ByteBuffer entries = encoder.encode(CharBuffer.wrap(formatEntries()));
-		ByteBuffer signature = ByteBuffer
-				.wrap(formatSignature().getBytes(charset));
+		String text = format();
+		if (bom) {
+			text = "\uFEFF" + text;
+		}
+		ByteBuffer content = encoder.encode(CharBuffer.wrap(text));
 
 		try (FileOutputStream fileOutputStream = new FileOutputStream(
 				new File(fileOuput));
 				FileChannel fileChannel = fileOutputStream.getChannel()) {
-			fileChannel.write(entries);
-			fileChannel.write(signature);
+			fileChannel.write(content);
+		}
+	}
+
+	/**
+	 * Same as {@link #write(String)}.
+	 */
+	public void writeSrt(String fileOuput) throws IOException {
+		write(fileOuput);
+	}
+
+	/**
+	 * Returns the merged subtitles in the format of the options.
+	 * 
+	 * @return content of the file
+	 */
+	public String format() {
+		switch (options.getFormat()) {
+		case VTT:
+			return toVtt();
+		case ASS:
+			return toAss();
+		default:
+			return toSrt();
 		}
 	}
 
@@ -242,6 +279,118 @@ public class DualSrt {
 	public String toSrt() {
 		prepare();
 		return formatEntries() + formatSignature();
+	}
+
+	/**
+	 * Returns the merged subtitles in WebVTT format.
+	 * 
+	 * @return content of the WebVTT file
+	 */
+	public String toVtt() {
+		prepare();
+		return DualFormats.vtt(getCues(), options, signatureLines(),
+				signatureTiming());
+	}
+
+	/**
+	 * Returns the merged subtitles in ASS format.
+	 * 
+	 * @return content of the ASS file
+	 */
+	public String toAss() {
+		prepare();
+		return DualFormats.ass(getCues(), options, signatureLines(),
+				signatureTiming());
+	}
+
+	/**
+	 * Merged subtitles after the layout and the extension of the timings, e.g.
+	 * to preview them. In the side by side layout, both lists of lines have
+	 * the same size (the columns, padded with spaces).
+	 *
+	 * @return merged subtitles, sorted by time
+	 */
+	public List<Cue> getCues() {
+		prepare();
+		boolean side = !layout.isHorizontal();
+		List<Cue> cues = new ArrayList<Cue>();
+		for (Map.Entry<String, Entry[]> subtitle : subtitles.entrySet()) {
+			Entry[] entries = subtitle.getValue();
+			List<String> top = lines(entries[0]);
+			List<String> bottom = entries.length > 1 ? lines(entries[1])
+					: new ArrayList<String>();
+			if (side && entries.length > 1) {
+				while (top.size() < bottom.size()) {
+					top.add(layout.getBlankLine());
+				}
+				while (bottom.size() < top.size()) {
+					bottom.add(layout.getBlankLine());
+				}
+			}
+			cues.add(new Cue(SrtTime.start(subtitle.getKey()),
+					SrtTime.end(subtitle.getKey()), top, bottom));
+		}
+		return cues;
+	}
+
+	private static List<String> lines(Entry entry) {
+		List<String> lines = new ArrayList<String>();
+		if (entry != null) {
+			for (String line : entry.getSubtitleLines()) {
+				if (!line.trim().isEmpty()) {
+					lines.add(line);
+				}
+			}
+		}
+		return lines;
+	}
+
+	/**
+	 * Fraction of the time (0 to 1) in which both languages are shown, before
+	 * extending the subtitles.
+	 */
+	public double getBilingualRatio() {
+		return bilingualRatio;
+	}
+
+	void setBilingualRatio(double bilingualRatio) {
+		this.bilingualRatio = bilingualRatio;
+	}
+
+	/**
+	 * A merged subtitle: its timing (ms) and the lines of each language.
+	 */
+	public static final class Cue {
+		private final long start;
+		private final long end;
+		private final List<String> top;
+		private final List<String> bottom;
+
+		public Cue(long start, long end, List<String> top,
+				List<String> bottom) {
+			this.start = start;
+			this.end = end;
+			this.top = Collections.unmodifiableList(top);
+			this.bottom = Collections.unmodifiableList(bottom);
+		}
+
+		public long getStart() {
+			return start;
+		}
+
+		public long getEnd() {
+			return end;
+		}
+
+		/** Lines of the top (left) subtitle. */
+		public List<String> getTop() {
+			return top;
+		}
+
+		/** Lines of the bottom (right) subtitle. */
+		public List<String> getBottom() {
+			return bottom;
+		}
 	}
 
 	/**
@@ -261,7 +410,7 @@ public class DualSrt {
 		if (options.isExtend()) {
 			shiftSubs(options.getExtensionMillis(), options.isProgressive());
 		}
-		if (horizontal) {
+		if (horizontal && options.isJoinLines()) {
 			// Each subtitle in a single line
 			for (Entry[] entries : subtitles.values()) {
 				for (Entry entry : entries) {
@@ -279,8 +428,6 @@ public class DualSrt {
 		String blankLine = horizontal ? "" : layout.getBlankLine();
 		String separator = layout.getSeparator().trim().isEmpty() ? SPACE_HTML
 				: layout.getSeparator();
-		String horizontalSeparator = SrtUtils.EOL
-				+ (layout.isUsingSeparator() ? separator + SrtUtils.EOL : "");
 
 		StringBuilder out = new StringBuilder();
 		int j = 0;
@@ -295,19 +442,12 @@ public class DualSrt {
 			for (int i = 0; i < limit; i++) {
 				String line;
 				if (horizontal) {
-					// Each subtitle in its own line, skipping the empty ones
-					List<String> parts = new LinkedList<String>();
-					if (i < entries[0].size()
-							&& !entries[0].get(i).isEmpty()) {
-						parts.add(String.format(layout.getLeftFormat(),
-								entries[0].get(i)));
+					// All the lines of the top subtitle, then the bottom one
+					if (i > 0) {
+						break;
 					}
-					if (entries.length > 1 && i < entries[1].size()
-							&& !entries[1].get(i).isEmpty()) {
-						parts.add(String.format(layout.getRightFormat(),
-								entries[1].get(i)));
-					}
-					line = String.join(horizontalSeparator, parts);
+					line = String.join(SrtUtils.EOL,
+							horizontalLines(entries, separator));
 				} else {
 					String left = i < entries[0].size() ? entries[0].get(i)
 							: blankLine;
@@ -329,32 +469,67 @@ public class DualSrt {
 		return out.toString();
 	}
 
+	private List<String> horizontalLines(Entry[] entries, String separator) {
+		List<String> top = new ArrayList<String>();
+		for (String line : lines(entries[0])) {
+			top.add(String.format(layout.getLeftFormat(), line));
+		}
+		List<String> bottom = new ArrayList<String>();
+		if (entries.length > 1) {
+			for (String line : lines(entries[1])) {
+				bottom.add(String.format(layout.getRightFormat(), line));
+			}
+			if (options.isKeepPosition()) {
+				if (top.isEmpty() && !bottom.isEmpty()) {
+					top.add(SPACE_HTML);
+				} else if (bottom.isEmpty() && !top.isEmpty()) {
+					bottom.add(SPACE_HTML);
+				}
+			}
+		}
+		List<String> out = new ArrayList<String>(top);
+		if (layout.isUsingSeparator() && !lines(entries[0]).isEmpty()
+				&& entries.length > 1 && !lines(entries[1]).isEmpty()) {
+			out.add(separator);
+		}
+		out.addAll(bottom);
+		return out;
+	}
+
 	private String formatSignature() {
+		long[] timing = signatureTiming();
+		if (timing == null) {
+			return SrtUtils.EOL;
+		}
 		StringBuilder out = new StringBuilder();
-		for (String s : signature()) {
+		out.append(subtitles.size() + 1).append(SrtUtils.EOL);
+		out.append(SrtTime.timing(timing[0], timing[1])).append(SrtUtils.EOL);
+		for (String s : signatureLines()) {
 			out.append(s).append(SrtUtils.EOL);
 		}
 		return out.append(SrtUtils.EOL).toString();
 	}
 
 	/**
-	 * Adds an entry in the end of the merged subtitles with the program author.
-	 * 
-	 * @param subs
-	 * @throws ParseException
+	 * @return start and end (ms) of the final entry with the credit to
+	 *         DualSub, or null if there is no such entry
 	 */
-	private List<String> signature() {
+	private long[] signatureTiming() {
+		if (!options.isSignature() || subtitles.isEmpty()) {
+			return null;
+		}
+		long end = SrtTime.end(subtitles.lastKey());
+		return new long[] { end + options.getSignatureGap(),
+				end + options.getSignatureTime() };
+	}
+
+	/**
+	 * Lines of the final entry with the credit to DualSub.
+	 */
+	private List<String> signatureLines() {
 		boolean translate = options.isTranslate();
 		boolean merge = options.isMerge();
 		List<String> signature = new LinkedList<String>();
-		if (subtitles.isEmpty()) {
-			return signature;
-		}
-		long end = SrtTime.end(subtitles.lastKey());
-		String newTime = SrtTime.timing(end + options.getSignatureGap(),
-				end + options.getSignatureTime());
-		signature.add(String.valueOf(subtitles.size() + 1));
-		signature.add(newTime);
 		String signatureText = "";
 		if (translate && merge) {
 			signatureText = I18N.getText("Merger.signatureboth.text");

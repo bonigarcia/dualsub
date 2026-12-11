@@ -150,4 +150,24 @@ public class TestCli {
 		}
 	}
 
+	@Test
+	public void testFormats() throws IOException {
+		Path en = write("film.en.srt", EN);
+		Path es = write("film.es.vtt", ES);
+		assertEquals(0, run("--format", "vtt", en.toString(), es.toString()),
+				err.toString());
+		String vtt = read(tempDir.resolve("film.vtt"));
+		assertTrue(vtt.startsWith("WEBVTT"), vtt);
+
+		// The format is taken from the output name; screen layout is ASS
+		Path ass = tempDir.resolve("screen.ass");
+		assertEquals(0, run("--layout", "screen", "--no-credit", "-o",
+				ass.toString(), en.toString(), es.toString()), err.toString());
+		String content = read(ass);
+		assertTrue(content.contains(",Top,,0,0,0,,Hello"), content);
+		assertFalse(content.contains("merged by DualSub"), content);
+
+		assertTrue(run("--format", "pdf", en.toString(), es.toString()) != 0);
+	}
+
 }

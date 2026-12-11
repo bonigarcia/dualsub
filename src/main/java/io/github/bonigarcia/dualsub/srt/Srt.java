@@ -61,8 +61,22 @@ public class Srt {
 	private String charset;
 
 	public Srt(String fileName) throws IOException {
+		this(fileName, (String) null);
+	}
+
+	/**
+	 * Reads a subtitle file (SRT, WebVTT or ASS/SSA).
+	 *
+	 * @param fileName
+	 *            path of the file
+	 * @param charset
+	 *            charset of the file, or null to detect it
+	 * @throws IOException
+	 */
+	public Srt(String fileName, String charset) throws IOException {
 		this.fileName = fileName;
 		this.subtitles = new TreeMap<String, Entry>();
+		this.charset = charset;
 		this.readSrt(fileName);
 	}
 
@@ -82,6 +96,8 @@ public class Srt {
 		List<String> lines = Arrays.asList(content.split("\\r?\\n|\\r", -1));
 		if (Vtt.isVtt(fileName)) {
 			lines = Vtt.toSrtLines(lines);
+		} else if (Ass.isAss(fileName)) {
+			lines = Ass.toSrtLines(lines);
 		}
 		srt.parseSrt(lines);
 		return srt;
@@ -203,10 +219,12 @@ public class Srt {
 	 * @throws IOException
 	 */
 	private void readSrt(String file) throws IOException {
-		try (InputStream isForDetection = readSrtInputStream(file)) {
-			charset = Charset.detect(isForDetection);
+		if (charset == null) {
+			try (InputStream isForDetection = readSrtInputStream(file)) {
+				charset = Charset.detect(isForDetection);
+			}
+			log.info(file + " detected charset " + charset);
 		}
-		log.info(file + " detected charset " + charset);
 
 		try (BufferedReader br = new BufferedReader(
 				new InputStreamReader(readSrtInputStream(file), charset))) {
@@ -217,6 +235,8 @@ public class Srt {
 			}
 			if (Vtt.isVtt(file)) {
 				lines = Vtt.toSrtLines(lines);
+			} else if (Ass.isAss(file)) {
+				lines = Ass.toSrtLines(lines);
 			}
 			parseSrt(lines);
 		}

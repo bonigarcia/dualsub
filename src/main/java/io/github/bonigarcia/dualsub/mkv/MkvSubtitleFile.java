@@ -109,6 +109,42 @@ public class MkvSubtitleFile extends File {
 		return out;
 	}
 
+	/**
+	 * Reads the top and bottom subtitles, which can be subtitle files (SRT,
+	 * WebVTT, ASS) or tracks of MKV files. When both are tracks of the same
+	 * MKV, it is read only once.
+	 *
+	 * @param top
+	 *            top subtitle (null if none)
+	 * @param bottom
+	 *            bottom subtitle (null if none)
+	 * @return both subtitles (null if the file was null)
+	 */
+	public static Srt[] readPair(File top, File bottom) throws IOException {
+		if (top instanceof MkvSubtitleFile && bottom instanceof MkvSubtitleFile
+				&& top.getAbsoluteFile().equals(bottom.getAbsoluteFile())) {
+			MkvSubtitleFile topMkv = (MkvSubtitleFile) top;
+			MkvSubtitleFile bottomMkv = (MkvSubtitleFile) bottom;
+			long topTrack = topMkv.getTrack().getNumber();
+			long bottomTrack = bottomMkv.getTrack().getNumber();
+			Map<Long, List<MkvSubtitle>> subtitles = MkvParser.extract(top,
+					java.util.Arrays.asList(topTrack, bottomTrack));
+			return new Srt[] { topMkv.toSrt(subtitles.get(topTrack)),
+					bottomMkv.toSrt(subtitles.get(bottomTrack)) };
+		}
+		return new Srt[] { read(top), read(bottom) };
+	}
+
+	private static Srt read(File file) throws IOException {
+		if (file == null) {
+			return null;
+		}
+		if (file instanceof MkvSubtitleFile) {
+			return ((MkvSubtitleFile) file).toSrt();
+		}
+		return new Srt(file.getAbsolutePath());
+	}
+
 	/** Formats milliseconds as SRT time (HH:mm:ss,SSS). */
 	public static String formatTime(long ms) {
 		return SrtTime.format(ms);

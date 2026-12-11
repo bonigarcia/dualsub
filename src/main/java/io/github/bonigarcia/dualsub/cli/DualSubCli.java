@@ -35,6 +35,7 @@ import io.github.bonigarcia.dualsub.mkv.MkvTrackSelector;
 import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.MergeOptions;
+import io.github.bonigarcia.dualsub.srt.OutputFormat;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.TextMeasurer;
@@ -62,25 +63,26 @@ import picocli.CommandLine.Parameters;
  * @since 2.0.0
  */
 @Command(name = "dualsub", mixinStandardHelpOptions = true, sortOptions = false, versionProvider = DualSubCli.Version.class, usageHelpWidth = 100, description = {
-		"Merges two subtitles (SRT, WebVTT, or tracks of MKV videos) into a single SRT file, "
+		"Merges two subtitles (SRT, WebVTT, ASS, or tracks of MKV videos) into a single file (SRT, WebVTT or ASS), "
 				+ "so both are shown at the same time. "
 				+ "Without arguments, DualSub opens its graphical interface.",
 		"" }, footer = { "",
 				"Examples:",
 				"  dualsub movie.en.srt movie.es.srt",
 				"  dualsub --layout vertical --sync max -o out.srt movie.en.vtt movie.es.vtt",
+				"  dualsub --layout screen -o movie.ass movie.en.srt movie.es.srt",
 				"  dualsub --top-track 3 --bottom-track 4 movie.mkv movie.mkv",
 				"  dualsub --translate en:es --provider deepl --key <key> movie.en.srt" })
 public class DualSubCli implements Callable<Integer> {
 
-	@Parameters(index = "0", paramLabel = "TOP", description = "Subtitle shown at the top (or left in vertical layout): .srt, .vtt, or .mkv")
+	@Parameters(index = "0", paramLabel = "TOP", description = "Subtitle shown at the top (or left in vertical layout): .srt, .vtt, .ass, or .mkv")
 	File left;
 
 	@Parameters(index = "1", arity = "0..1", paramLabel = "BOTTOM", description = "Subtitle shown at the bottom (or right). It can be omitted when translating")
 	File right;
 
 	@Option(names = { "-o",
-			"--output" }, paramLabel = "PATH", description = "Output file (.srt) or folder. By default, the folder of the TOP subtitle with a name built from the input names")
+			"--output" }, paramLabel = "PATH", description = "Output file (.srt, .vtt or .ass) or folder. By default, the folder of the TOP subtitle with a name built from the input names")
 	File output;
 
 	@Option(names = "--top-track", paramLabel = "N", description = "Track number of the TOP subtitle when it is a MKV video (see --list-tracks)")
@@ -92,11 +94,23 @@ public class DualSubCli implements Callable<Integer> {
 	@Option(names = "--list-tracks", description = "Lists the subtitle tracks of the given MKV videos and exits")
 	boolean listTracks;
 
-	@Option(names = "--charset", paramLabel = "NAME", defaultValue = "UTF-8", description = "Charset of the output (default: ${DEFAULT-VALUE})")
+	@Option(names = "--format", paramLabel = "FORMAT", description = "Format of the output: srt, vtt, or ass (default: the extension of --output, or srt)")
+	String format;
+
+	@Option(names = "--charset", paramLabel = "NAME", defaultValue = "UTF-8", description = "Charset of the output, only for SRT (default: ${DEFAULT-VALUE})")
 	String charset;
 
-	@Option(names = "--layout", paramLabel = "MODE", defaultValue = "horizontal", description = "horizontal (one subtitle above the other) or vertical (side by side). Default: ${DEFAULT-VALUE}")
+	@Option(names = "--layout", paramLabel = "MODE", defaultValue = "horizontal", description = "horizontal (one subtitle above the other), vertical (side by side), or screen (top and bottom of the screen, ASS only). Default: ${DEFAULT-VALUE}")
 	String layout;
+
+	@Option(names = "--keep-lines", description = "In horizontal layout, keeps the original lines of each subtitle instead of joining them in a single line")
+	boolean keepLines;
+
+	@Option(names = "--keep-position", description = "In horizontal layout, keeps each language in its place when the other one is missing")
+	boolean keepPosition;
+
+	@Option(names = "--no-credit", description = "Do not add a final subtitle with a credit to DualSub")
+	boolean noCredit;
 
 	@Option(names = "--width", paramLabel = "PX", defaultValue = "720", description = "Width of the player screen in pixels, used in vertical layout (default: ${DEFAULT-VALUE})")
 	int width;
@@ -235,13 +249,15 @@ public class DualSubCli implements Callable<Integer> {
 				? output.getAbsolutePath()
 				: merger.getMergedFileName(leftSrt, rightSrt);
 		DualSrt dualSrt = merger.mergeSubs(leftSrt, rightSrt);
-		dualSrt.writeSrt(fileName);
+		dualSrt.write(fileName);
 		out.println(fileName);
 		return 0;
 	}
 
 	MergeOptions mergeOptions(boolean translating) throws IOException {
-		boolean horizontal = parseLayout();
+		String mode = layout.toLowerCase(Locale.ROOT);
+		boolean screen = mode.equals("screen");
+		boolean horizontal = screen || parseLayout();
 		if (measurer == null) {
 			measurer = new HeadlessFontMeasurer(font, size);
 		}
@@ -254,6 +270,9 @@ public class DualSubCli implements Callable<Integer> {
 		if (persistence > 0) {
 			options.extension(persistence * 1000, !noProgressive);
 		}
+		options.format(parseFormat()).joinLines(!keepLines)
+				.keepPosition(keepPosition).signature(!noCredit)
+				.playerFont(font, size).screen(screen);
 		if (embedFont) {
 			options.font(font, size, bottomSize != null ? bottomSize : size);
 		}
@@ -268,8 +287,23 @@ public class DualSubCli implements Callable<Integer> {
 			return false;
 		default:
 			throw new IllegalArgumentException("Unknown layout " + layout
-					+ " (valid values: horizontal, vertical)");
+					+ " (valid values: horizontal, vertical, screen)");
 		}
+	}
+
+	private OutputFormat parseFormat() {
+		if (format != null) {
+			String name = format.toLowerCase(Locale.ROOT);
+			if (!name.matches("srt|vtt|ass")) {
+				throw new IllegalArgumentException("Unknown format " + format
+						+ " (valid values: srt, vtt, ass)");
+			}
+			return OutputFormat.of(name);
+		}
+		if (output != null && !output.isDirectory()) {
+			return OutputFormat.of(output.getName());
+		}
+		return OutputFormat.SRT;
 	}
 
 	private DesyncMode parseSync() {
@@ -312,8 +346,7 @@ public class DualSubCli implements Callable<Integer> {
 		File leftFile = subtitleFile(left, leftTrack, rightTrack, true);
 		File rightFile = right == null ? null
 				: subtitleFile(right, rightTrack, leftTrack, false);
-		return io.github.bonigarcia.dualsub.gui.Worker
-				.readSubtitles(leftFile, rightFile);
+		return MkvSubtitleFile.readPair(leftFile, rightFile);
 	}
 
 	/**

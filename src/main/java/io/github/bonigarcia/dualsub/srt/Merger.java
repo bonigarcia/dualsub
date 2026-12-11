@@ -64,13 +64,24 @@ public class Merger {
 			}
 		} else {
 			List<Synchronizer.Segment> segments = Synchronizer.merge(
-					subtitlesLeft, subtitlesRight, options.getDesync());
+					subtitlesLeft, subtitlesRight, options.getDesync(),
+					options.getSnap(), options.getMinDuration(),
+					Synchronizer.MAX_HOLD);
+			long total = 0;
+			long both = 0;
 			for (Synchronizer.Segment segment : segments) {
+				long duration = segment.getEnd() - segment.getStart();
+				total += duration;
+				if (!segment.getTop().isEmpty()
+						&& !segment.getBottom().isEmpty()) {
+					both += duration;
+				}
 				dualSrt.addEntry(
 						SrtTime.timing(segment.getStart(), segment.getEnd()),
 						new Entry[] { join(segment.getTop()),
 								join(segment.getBottom()) });
 			}
+			dualSrt.setBilingualRatio(total == 0 ? 0 : (double) both / total);
 			log.debug("Merged {} and {} entries in {} entries",
 					subtitlesLeft.size(), subtitlesRight.size(),
 					segments.size());
@@ -101,8 +112,7 @@ public class Merger {
 			String fileName = file.getName();
 			int i = fileName.lastIndexOf('.');
 			i = i == -1 ? fileName.length() : i;
-			// The output is always SRT (also for WebVTT or MKV input)
-			String extension = SrtUtils.SRT_EXT;
+			String extension = options.getFormat().extension();
 			mergedFileName = getOutputFolder() + File.separator
 					+ fileName.substring(0, i);
 			if (options.isMerge()) {
@@ -112,8 +122,11 @@ public class Merger {
 			}
 			mergedFileName += extension;
 		} else {
+			String name = compareNames(subs1.getFileName(),
+					subs2.getFileName());
 			mergedFileName = getOutputFolder() + File.separator
-					+ compareNames(subs1.getFileName(), subs2.getFileName());
+					+ name.substring(0, name.length() - SrtUtils.SRT_EXT.length())
+					+ options.getFormat().extension();
 		}
 		return mergedFileName;
 	}
@@ -167,7 +180,7 @@ public class Merger {
 	private static String baseName(String fileName) {
 		String name = new File(fileName).getName();
 		String lower = name.toLowerCase();
-		if (lower.endsWith(SrtUtils.SRT_EXT) || lower.endsWith(Vtt.VTT_EXT)) {
+		if (lower.matches(".*\\.(srt|vtt|ass|ssa|mkv|mks|webm)$")) {
 			name = name.substring(0, name.lastIndexOf('.'));
 		}
 		return name;

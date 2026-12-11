@@ -59,8 +59,9 @@ public class Charset {
 	}
 
 	public static String detect(InputStream inputStream) throws IOException {
-		UniversalDetector detector = Charset.getSingleton()
-				.getCharsetDetector();
+		// A new detector each time: it keeps state, so it cannot be shared
+		// by several threads (e.g. two subtitles read at the same time)
+		UniversalDetector detector = new UniversalDetector(null);
 		byte[] buf = new byte[4096];
 		int nread;
 		while ((nread = inputStream.read(buf)) > 0 && !detector.isDone()) {
@@ -68,7 +69,6 @@ public class Charset {
 		}
 		detector.dataEnd();
 		String encoding = detector.getDetectedCharset();
-		detector.reset();
 		inputStream.close();
 		if (encoding == null) {
 			// If none encoding is detected, we assume UTF-8

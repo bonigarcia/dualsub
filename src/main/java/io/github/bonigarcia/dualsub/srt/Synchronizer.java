@@ -552,4 +552,80 @@ public final class Synchronizer {
 		return String.join("\n", lines);
 	}
 
+	/**
+	 * Estimates the delay (ms) to add to the bottom subtitle so that it
+	 * matches the top one: the most voted difference between the starts of
+	 * both subtitles (within one minute), as in DualSub online.
+	 *
+	 * @param top
+	 *            entries of the top subtitle, by SRT timing
+	 * @param bottom
+	 *            entries of the bottom subtitle, by SRT timing
+	 * @return delay in ms, rounded to tens (0 if it cannot be estimated)
+	 */
+	public static long estimateOffset(Map<String, Entry> top,
+			Map<String, Entry> bottom) {
+		long[] t = starts(top);
+		long[] b = starts(bottom);
+		if (t.length == 0 || b.length == 0) {
+			return 0;
+		}
+		final long window = 60000;
+		final long bin = 100;
+		Map<Long, Integer> votes = new HashMap<>();
+		List<Long> diffs = new ArrayList<>();
+		int lo = 0;
+		for (long ts : t) {
+			while (lo < b.length && b[lo] < ts - window) {
+				lo++;
+			}
+			for (int k = lo; k < b.length && b[k] <= ts + window; k++) {
+				long d = ts - b[k];
+				diffs.add(d);
+				long key = Math.round(d / (double) bin);
+				for (long n = key - 1; n <= key + 1; n++) {
+					votes.merge(n, n == key ? 2 : 1, Integer::sum);
+				}
+			}
+		}
+		long best = 0;
+		int bestVotes = -1;
+		for (Map.Entry<Long, Integer> e : votes.entrySet()) {
+			long key = e.getKey();
+			int n = e.getValue();
+			if (n > bestVotes || (n == bestVotes
+					&& (Math.abs(key) < Math.abs(best) || (Math.abs(key) == Math
+							.abs(best) && key < best)))) {
+				best = key;
+				bestVotes = n;
+			}
+		}
+		List<Long> near = new ArrayList<>();
+		for (long d : diffs) {
+			if (Math.abs(d - best * bin) <= 1.5 * bin) {
+				near.add(d);
+			}
+		}
+		Collections.sort(near);
+		long offset = near.isEmpty() ? best * bin : near.get(near.size() / 2);
+		return Math.round(offset / 10.0) * 10;
+	}
+
+	private static long[] starts(Map<String, Entry> entries) {
+		List<Long> starts = new ArrayList<>();
+		for (String timing : entries.keySet()) {
+			try {
+				starts.add(SrtTime.start(timing));
+			} catch (IllegalArgumentException e) {
+				// Wrong timing: ignored
+			}
+		}
+		Collections.sort(starts);
+		long[] out = new long[starts.size()];
+		for (int i = 0; i < out.length; i++) {
+			out[i] = starts.get(i);
+		}
+		return out;
+	}
+
 }

@@ -40,6 +40,11 @@ public class MergeOptions {
 	private String fontFace;
 	private Integer leftFontSize;
 	private Integer rightFontSize;
+	private boolean screen = false;
+	private boolean joinLines = true;
+	private boolean keepPosition = false;
+	private String playerFont = "Arial";
+	private int playerFontSize = 25;
 
 	// Timing
 	private DesyncMode desync = DesyncMode.LEFT;
@@ -47,11 +52,15 @@ public class MergeOptions {
 	private int extensionMillis = 1000;
 	private boolean progressive = false;
 	private int gap = 20;
+	private int snap = Synchronizer.SNAP;
+	private int minDuration = Synchronizer.MIN_DURATION;
 
 	// Output
 	private String charset = "UTF-8";
 	private boolean translate = false;
 	private boolean merge = true;
+	private OutputFormat format = OutputFormat.SRT;
+	private boolean signature = true;
 	private int signatureGap = 2000;
 	private int signatureTime = 12000;
 
@@ -109,6 +118,91 @@ public class MergeOptions {
 	}
 
 	/** Colors (e.g. "#ffff00") of the subtitles (null for no color). */
+	/**
+	 * Top subtitle at the top of the screen and bottom subtitle at the bottom
+	 * (only in ASS format, so it also sets the format to ASS and the layout to
+	 * one above the other).
+	 */
+	public MergeOptions screen(boolean screen) {
+		this.screen = screen;
+		if (screen) {
+			this.horizontal = true;
+			this.format = OutputFormat.ASS;
+		}
+		return this;
+	}
+
+	/**
+	 * In the layout one above the other, each subtitle in a single line
+	 * (default) or keeping its original lines.
+	 */
+	public MergeOptions joinLines(boolean joinLines) {
+		this.joinLines = joinLines;
+		return this;
+	}
+
+	/**
+	 * In the layout one above the other, adds a blank line in place of the
+	 * missing subtitle, so that each language stays in its place.
+	 */
+	public MergeOptions keepPosition(boolean keepPosition) {
+		this.keepPosition = keepPosition;
+		return this;
+	}
+
+	/**
+	 * Font of the player, written in the styles of the ASS output.
+	 */
+	public MergeOptions playerFont(String face, int size) {
+		if (face != null && !face.trim().isEmpty()) {
+			this.playerFont = face.trim();
+		}
+		this.playerFontSize = size;
+		return this;
+	}
+
+	/**
+	 * Boundaries of both subtitles closer than this (ms) are joined.
+	 */
+	public MergeOptions snap(int snap) {
+		this.snap = Math.max(0, snap);
+		return this;
+	}
+
+	/**
+	 * Fragments shorter than this (ms) are avoided when possible.
+	 */
+	public MergeOptions minDuration(int minDuration) {
+		this.minDuration = Math.max(0, minDuration);
+		return this;
+	}
+
+	public MergeOptions gap(int gap) {
+		this.gap = Math.max(0, gap);
+		return this;
+	}
+
+	public MergeOptions format(OutputFormat format) {
+		this.format = format == null ? OutputFormat.SRT : format;
+		return this;
+	}
+
+	/**
+	 * Adds (default) or not a final entry with the credit to DualSub.
+	 */
+	public MergeOptions signature(boolean signature) {
+		this.signature = signature;
+		return this;
+	}
+
+	/**
+	 * Disables the extension of the subtitles.
+	 */
+	public MergeOptions noExtension() {
+		this.extend = false;
+		return this;
+	}
+
 	public MergeOptions colors(String leftColor, String rightColor) {
 		this.leftColor = leftColor;
 		this.rightColor = rightColor;
@@ -171,6 +265,42 @@ public class MergeOptions {
 		this.translate = translate;
 		this.merge = merge;
 		return this;
+	}
+
+	public boolean isScreen() {
+		return screen;
+	}
+
+	public boolean isJoinLines() {
+		return joinLines;
+	}
+
+	public boolean isKeepPosition() {
+		return keepPosition;
+	}
+
+	public String getPlayerFont() {
+		return playerFont;
+	}
+
+	public int getPlayerFontSize() {
+		return playerFontSize;
+	}
+
+	public int getSnap() {
+		return snap;
+	}
+
+	public int getMinDuration() {
+		return minDuration;
+	}
+
+	public OutputFormat getFormat() {
+		return format;
+	}
+
+	public boolean isSignature() {
+		return signature;
 	}
 
 	public TextMeasurer getMeasurer() {
