@@ -29,7 +29,7 @@
 		<jgoodies.version>1.2.2</jgoodies.version>
 		<commonmark.version>0.33.0</commonmark.version>
 		<slf4j.version>2.0.20</slf4j.version>
-		<google-cloud-translate.version>0.8.0</google-cloud-translate.version>
+		<google-cloud-translate.version>2.104.0</google-cloud-translate.version>
 
 		<!-- Plugins Versions -->
 		<maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
