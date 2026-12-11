@@ -178,4 +178,16 @@ public class TestSrtParser {
 		assertTrue(Files.exists(Path.of(out)));
 	}
 
+	@Test
+	public void testFromString() throws IOException {
+		String content = "1\r\n00:00:01,000 --> 00:00:02,000\r\nHello\r\n\r\n"
+				+ "2\n00:00:03,000 --> 00:00:04,000\nBye\n";
+		Srt fromString = Srt.fromString("movie.srt", content);
+		assertEquals(parse(content).getSubtitles().keySet(),
+				fromString.getSubtitles().keySet());
+		assertEquals(Arrays.asList("Bye"), fromString.getSubtitles()
+				.get("00:00:03,000 --> 00:00:04,000").getSubtitleLines());
+		assertEquals("movie.srt", fromString.getFileName());
+	}
+
 }

@@ -23,7 +23,9 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -62,6 +64,23 @@ public class Srt {
 		this.fileName = fileName;
 		this.subtitles = new TreeMap<String, Entry>();
 		this.readSrt(fileName);
+	}
+
+	/**
+	 * Parses a subtitle from its content (e.g., a subtitle uploaded or
+	 * received as text, without file).
+	 *
+	 * @param fileName
+	 *            name used to compute the name of the merged file
+	 * @param content
+	 *            content of the SRT file
+	 * @return parsed subtitle
+	 */
+	public static Srt fromString(String fileName, String content) {
+		Srt srt = new Srt(fileName, new TreeMap<String, Entry>(),
+				StandardCharsets.UTF_8.name());
+		srt.parseSrt(Arrays.asList(content.split("\\r?\\n|\\r", -1)));
+		return srt;
 	}
 
 	/**
