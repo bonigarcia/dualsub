@@ -197,4 +197,20 @@ public class TestMergeFixes {
 		assertEquals("00:00:01,000 --> 00:00:05,000", lines.get(1));
 	}
 
+	@Test
+	public void testToSrtMatchesWrittenFile() throws Exception {
+		init(false, false);
+		Merger merger = merger(true, true, 0, false, true);
+		DualSrt dualSrt = merger.mergeSubs(
+				srt("left.srt", "1\n00:00:01,000 --> 00:00:02,000\nLeft\n"),
+				srt("right.srt", "1\n00:00:01,000 --> 00:00:02,000\nRight\n"));
+		String content = dualSrt.toSrt(false, true);
+		// Writing afterwards does not apply padding or extension twice
+		Path output = tempDir.resolve("output.srt");
+		dualSrt.writeSrt(output.toString(), "UTF-8", false, true);
+		assertEquals(content, new String(Files.readAllBytes(output),
+				StandardCharsets.UTF_8));
+		assertTrue(content.contains("00:00:01,000 --> 00:00:03,000"));
+	}
+
 }

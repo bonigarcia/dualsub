@@ -55,6 +55,7 @@ public class DualSrt {
 	private int extension;
 	private boolean extend;
 	private boolean progressive;
+	private boolean prepared;
 
 	private final String SPACE_HTML = "&nbsp;";
 
@@ -319,72 +320,101 @@ public class DualSrt {
 	}
 
 	/**
-	 * It writes a new subtitle file (SRT) from a subtitle map.
+	 * Writes the merged subtitles in a SRT file. The characters of the
+	 * subtitles that cannot be encoded with the given charset are dropped.
 	 * 
-	 * @param subs
 	 * @param fileOuput
+	 *            path of the output file
+	 * @param charsetStr
+	 *            charset of the output file
+	 * @param translate
+	 *            whether or not the subtitles have been translated
+	 * @param merge
+	 *            whether or not the subtitles are merged
 	 * @throws IOException
-	 * @throws ParseException
 	 */
 	public void writeSrt(String fileOuput, String charsetStr, boolean translate,
 			boolean merge) throws IOException {
-
-		boolean horizontal = SrtUtils.isHorizontal();
-		if (!horizontal && (!translate || (translate & merge))) {
-			addPadding();
-		}
-		if (extend) {
-			shiftSubs(extension, progressive);
-		}
-
-		String blankLine = horizontal ? "" : SrtUtils.getBlankLine();
-
-		FileOutputStream fileOutputStream = new FileOutputStream(
-				new File(fileOuput));
-		FileChannel fileChannel = fileOutputStream.getChannel();
+		prepare(translate, merge);
 
 		Charset charset = Charset.forName(charsetStr);
 		CharsetEncoder encoder = charset.newEncoder();
 		encoder.onMalformedInput(CodingErrorAction.IGNORE);
 		encoder.onUnmappableCharacter(CodingErrorAction.IGNORE);
+		ByteBuffer entries = encoder.encode(CharBuffer.wrap(formatEntries()));
+		ByteBuffer signature = ByteBuffer
+				.wrap(formatSignature(translate, merge).getBytes(charset));
 
-		CharBuffer uCharBuffer;
-		ByteBuffer byteBuffer;
+		try (FileOutputStream fileOutputStream = new FileOutputStream(
+				new File(fileOuput));
+				FileChannel fileChannel = fileOutputStream.getChannel()) {
+			fileChannel.write(entries);
+			fileChannel.write(signature);
+		}
+	}
 
+	/**
+	 * Returns the merged subtitles in SRT format.
+	 * 
+	 * @param translate
+	 *            whether or not the subtitles have been translated
+	 * @param merge
+	 *            whether or not the subtitles are merged
+	 * @return content of the SRT file
+	 */
+	public String toSrt(boolean translate, boolean merge) {
+		prepare(translate, merge);
+		return formatEntries() + formatSignature(translate, merge);
+	}
+
+	/**
+	 * Applies the layout (padding or single lines) and the extension of the
+	 * timings. It is done only once, even if the output is written several
+	 * times.
+	 */
+	private void prepare(boolean translate, boolean merge) {
+		if (prepared) {
+			return;
+		}
+		prepared = true;
+		boolean horizontal = SrtUtils.isHorizontal();
+		if (!horizontal && (!translate || merge)) {
+			addPadding();
+		}
+		if (extend) {
+			shiftSubs(extension, progressive);
+		}
 		if (horizontal) {
-			for (String key : subtitles.keySet()) {
-				Entry[] entries = subtitles.get(key);
-				for (int j = 0; j < entries.length; j++) {
-					List<String> subtitleLines = entries[j].getSubtitleLines();
-					String newLine = "";
-					for (String s : subtitleLines) {
-						newLine += s + " ";
-					}
+			// Each subtitle in a single line
+			for (Entry[] entries : subtitles.values()) {
+				for (Entry entry : entries) {
+					List<String> subtitleLines = entry.getSubtitleLines();
+					String newLine = String.join(" ", subtitleLines).trim();
 					subtitleLines.clear();
-					subtitleLines.add(newLine.trim());
+					subtitleLines.add(newLine);
 				}
 			}
 		}
+	}
 
-		String left, right;
+	private String formatEntries() {
+		boolean horizontal = SrtUtils.isHorizontal();
+		String blankLine = horizontal ? "" : SrtUtils.getBlankLine();
 		String separator = SrtUtils.getSeparator().trim().isEmpty() ? SPACE_HTML
 				: SrtUtils.getSeparator();
 		String horizontalSeparator = SrtUtils.EOL
 				+ (SrtUtils.isUsingSeparator() ? separator + SrtUtils.EOL : "");
-		int j = 0;
-		for (String time : subtitles.keySet()) {
-			byteBuffer = ByteBuffer.wrap((String.valueOf(++j) + SrtUtils.EOL)
-					.getBytes(Charset.forName(charsetStr)));
-			fileChannel.write(byteBuffer);
-			byteBuffer = ByteBuffer.wrap((time + SrtUtils.EOL)
-					.getBytes(Charset.forName(charsetStr)));
-			fileChannel.write(byteBuffer);
 
-			int limit = subtitles.get(time).length > 1
-					? Math.max(subtitles.get(time)[0].size(),
-							subtitles.get(time)[1].size())
-					: subtitles.get(time)[0].size();
-			Entry[] entries = subtitles.get(time);
+		StringBuilder out = new StringBuilder();
+		int j = 0;
+		for (Map.Entry<String, Entry[]> subtitle : subtitles.entrySet()) {
+			out.append(++j).append(SrtUtils.EOL);
+			out.append(subtitle.getKey()).append(SrtUtils.EOL);
+
+			Entry[] entries = subtitle.getValue();
+			int limit = entries.length > 1
+					? Math.max(entries[0].size(), entries[1].size())
+					: entries[0].size();
 			for (int i = 0; i < limit; i++) {
 				String line;
 				if (horizontal) {
@@ -402,43 +432,32 @@ public class DualSrt {
 					}
 					line = String.join(horizontalSeparator, parts);
 				} else {
-					left = i < entries[0].size() ? entries[0].get(i)
+					String left = i < entries[0].size() ? entries[0].get(i)
 							: blankLine;
 					line = String.format(SrtUtils.getParsedLeftColor(), left);
 					if (entries.length > 1) {
-						right = i < entries[1].size() ? entries[1].get(i)
+						String right = i < entries[1].size()
+								? entries[1].get(i)
 								: blankLine;
 						line += String.format(SrtUtils.getParsedRightColor(),
 								right);
 					}
 				}
-				if (line.isEmpty()) {
-					continue;
+				if (!line.isEmpty()) {
+					out.append(line).append(SrtUtils.EOL);
 				}
-				uCharBuffer = CharBuffer.wrap(line + SrtUtils.EOL);
-				byteBuffer = encoder.encode(uCharBuffer);
-
-				log.debug(new String(byteBuffer.array(),
-						Charset.forName(charsetStr)));
-
-				fileChannel.write(byteBuffer);
 			}
-			byteBuffer = ByteBuffer
-					.wrap(SrtUtils.EOL.getBytes(Charset.forName(charsetStr)));
-			fileChannel.write(byteBuffer);
+			out.append(SrtUtils.EOL);
 		}
+		return out.toString();
+	}
 
+	private String formatSignature(boolean translate, boolean merge) {
+		StringBuilder out = new StringBuilder();
 		for (String s : signature(translate, merge)) {
-			byteBuffer = ByteBuffer.wrap(
-					(s + SrtUtils.EOL).getBytes(Charset.forName(charsetStr)));
-			fileChannel.write(byteBuffer);
+			out.append(s).append(SrtUtils.EOL);
 		}
-		byteBuffer = ByteBuffer
-				.wrap(SrtUtils.EOL.getBytes(Charset.forName(charsetStr)));
-		fileChannel.write(byteBuffer);
-		fileChannel.close();
-
-		fileOutputStream.close();
+		return out.append(SrtUtils.EOL).toString();
 	}
 
 	/**
