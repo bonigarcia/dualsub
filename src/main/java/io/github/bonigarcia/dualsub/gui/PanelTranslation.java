@@ -16,12 +16,15 @@
  */
 package io.github.bonigarcia.dualsub.gui;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Collections;
 import java.util.Vector;
 import java.util.prefs.Preferences;
+
+import net.miginfocom.swing.MigLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -72,18 +75,20 @@ public class PanelTranslation extends JPanel {
 	}
 
 	private void initialize() {
-		this.setLayout(null);
+		// MigLayout in an inner panel (layout problems with bordered containers)
+		this.setLayout(new BorderLayout());
+		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][grow,fill][][grow,fill][]", "[]2[]2[]0[]"));
+		content.setOpaque(false);
+		this.add(content, BorderLayout.CENTER);
 		this.setBorder(
 				new TitledBorder(UIManager.getBorder("TitledBorder.border"),
 						I18N.getHtmlText("PanelTranslation.border.text"),
 						TitledBorder.LEADING, TitledBorder.TOP, null, null));
-		this.setBounds(360, 335, 305, 111);
 		this.setBackground(parent.getBackground());
 
 		// Enable translation
 		enableTranslation = new JCheckBox(
 				I18N.getHtmlText("PanelTranslation.enable.text"));
-		enableTranslation.setBounds(10, 20, 220, 20);
 		enableTranslation.setCursor(parent.getCursor());
 		enableTranslation.setBackground(parent.getBackground());
 		boolean savedTranslation = Boolean
@@ -103,17 +108,15 @@ public class PanelTranslation extends JPanel {
 				}
 			}
 		});
-		this.add(enableTranslation);
+		content.add(enableTranslation, "cell 0 0 4 1");
 
 		// Languages
 		JLabel fromLabel = new JLabel(
 				I18N.getHtmlText("PanelTranslation.from.text"));
-		fromLabel.setBounds(10, 45, 55, 20);
-		this.add(fromLabel);
+		content.add(fromLabel, "cell 0 1");
 		fromComboBox = new JComboBox<LangItem>();
-		fromComboBox.setBounds(65, 45, 95, 20);
 		fromComboBox.setCursor(parent.getCursor());
-		this.add(fromComboBox);
+		content.add(fromComboBox, "cell 1 1, w 70:110");
 
 		String savedLangFrom = parent.getPreferences().get("langFrom",
 				parent.getProperties().getProperty("langFrom"));
@@ -142,12 +145,10 @@ public class PanelTranslation extends JPanel {
 
 		JLabel toLabel = new JLabel(
 				I18N.getHtmlText("PanelTranslation.to.text"));
-		toLabel.setBounds(160, 45, 40, 20);
-		this.add(toLabel);
+		content.add(toLabel, "cell 2 1");
 		toComboBox = new JComboBox<LangItem>();
-		toComboBox.setBounds(200, 45, 95, 20);
 		toComboBox.setCursor(parent.getCursor());
-		this.add(toComboBox);
+		content.add(toComboBox, "cell 3 1, w 70:110");
 		toComboBox.setModel(new DefaultComboBoxModel<LangItem>(langVector));
 		if (langTo != null) {
 			toComboBox.setSelectedItem(langTo);
@@ -156,15 +157,13 @@ public class PanelTranslation extends JPanel {
 		// Output
 		JLabel separatorLabel = new JLabel(
 				I18N.getHtmlText("PanelTranslation.output.text"));
-		separatorLabel.setBounds(10, 73, 70, 20);
-		this.add(separatorLabel);
+		content.add(separatorLabel, "cell 0 2");
 
 		boolean savedMergeTranslation = Boolean.parseBoolean(
 				parent.getPreferences().get("mergeTranslation", parent
 						.getProperties().getProperty("mergeTranslation")));
 		rdbtnMerged = new JRadioButton(
 				I18N.getHtmlText("PanelTranslation.merged.text"));
-		rdbtnMerged.setBounds(80, 68, 150, 20);
 		rdbtnMerged.setCursor(parent.getCursor());
 		rdbtnMerged.setBackground(parent.getBackground());
 		rdbtnMerged.setSelected(savedMergeTranslation);
@@ -174,11 +173,10 @@ public class PanelTranslation extends JPanel {
 				switchButtonText(getEnableTranslation().isSelected());
 			}
 		});
-		this.add(rdbtnMerged);
+		content.add(rdbtnMerged, "cell 1 2 3 1");
 
 		rdbtnTranslated = new JRadioButton(
 				I18N.getHtmlText("PanelTranslation.just.text"));
-		rdbtnTranslated.setBounds(80, 85, 150, 20);
 		rdbtnTranslated.setCursor(parent.getCursor());
 		rdbtnTranslated.setBackground(parent.getBackground());
 		rdbtnTranslated.setSelected(!savedMergeTranslation);
@@ -188,7 +186,7 @@ public class PanelTranslation extends JPanel {
 				switchButtonText(getEnableTranslation().isSelected());
 			}
 		});
-		this.add(rdbtnTranslated);
+		content.add(rdbtnTranslated, "cell 1 3 3 1");
 
 		ButtonGroup groupExtension = new ButtonGroup();
 		groupExtension.add(rdbtnMerged);
@@ -200,7 +198,6 @@ public class PanelTranslation extends JPanel {
 		// Help
 		JButton buttonHelpSub = new JButton(
 				new ImageIcon(ClassLoader.getSystemResource("img/help.png")));
-		buttonHelpSub.setBounds(273, 80, 22, 22);
 		buttonHelpSub.setCursor(parent.getCursor());
 		buttonHelpSub.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -213,19 +210,18 @@ public class PanelTranslation extends JPanel {
 				helpTranslationDialog.setVisible();
 			}
 		});
-		this.add(buttonHelpSub);
+		content.add(buttonHelpSub, "cell 4 3");
 
 		// Lock
 		JButton buttonLock = new JButton(
 				new ImageIcon(ClassLoader.getSystemResource("img/lock.gif")));
-		buttonLock.setBounds(273, 15, 22, 22);
 		buttonLock.setCursor(parent.getCursor());
 		buttonLock.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				openKeyDialog();
 			}
 		});
-		this.add(buttonLock);
+		content.add(buttonLock, "cell 4 0");
 
 		// Borders (for debug purposes)
 		if (log.isTraceEnabled()) {

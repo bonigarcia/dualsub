@@ -21,8 +21,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 
+import net.miginfocom.swing.MigLayout;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JPanel;
 import javax.swing.JFrame;
 import javax.swing.JList;
 
@@ -38,18 +41,21 @@ public class LateralButtons {
 	private JFrame frame;
 	private JList<File> subtitles;
 	private AddFileListener fileListener;
+	private JPanel panel;
 
 	public LateralButtons(Cursor hand, JFrame frame, JList<File> subtitles,
-			AddFileListener fileListener, int x) {
+			AddFileListener fileListener) {
 		this.frame = frame;
 		this.hand = hand;
 		this.subtitles = subtitles;
 		this.fileListener = fileListener;
 
-		initialize(x);
+		initialize();
 	}
 
-	private void initialize(int x) {
+	private void initialize() {
+		panel = new JPanel(new MigLayout("insets 0, wrap 1, gap 0 4"));
+		panel.setOpaque(false);
 		JButton rightUp = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/up.png")));
 		rightUp.addActionListener(new ActionListener() {
@@ -57,16 +63,14 @@ public class LateralButtons {
 				Validator.goUp(subtitles);
 			}
 		});
-		rightUp.setBounds(x, 55, 22, 22);
 		rightUp.setCursor(hand);
-		frame.getContentPane().add(rightUp);
+		panel.add(rightUp);
 
 		JButton rightAdd = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/add.png")));
 		rightAdd.addActionListener(fileListener);
-		rightAdd.setBounds(x, 79, 22, 22);
 		rightAdd.setCursor(hand);
-		frame.getContentPane().add(rightAdd);
+		panel.add(rightAdd);
 
 		JButton rightDel = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/remove.png")));
@@ -75,9 +79,8 @@ public class LateralButtons {
 				Validator.deleteSelected(subtitles);
 			}
 		});
-		rightDel.setBounds(x, 103, 22, 22);
 		rightDel.setCursor(hand);
-		frame.getContentPane().add(rightDel);
+		panel.add(rightDel);
 
 		JButton rightDown = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/down.png")));
@@ -86,9 +89,12 @@ public class LateralButtons {
 				Validator.goDown(subtitles);
 			}
 		});
-		rightDown.setBounds(x, 127, 22, 22);
 		rightDown.setCursor(hand);
-		frame.getContentPane().add(rightDown);
+		panel.add(rightDown);
+	}
+
+	public JPanel getPanel() {
+		return panel;
 	}
 
 }

@@ -19,9 +19,12 @@ package io.github.bonigarcia.dualsub.gui;
 import io.github.bonigarcia.dualsub.util.Font;
 import io.github.bonigarcia.dualsub.util.I18N;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import net.miginfocom.swing.MigLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -65,37 +68,35 @@ public class PanelPlayer extends JPanel {
 	}
 
 	private void initialize() {
-		this.setLayout(null);
+		// MigLayout in an inner panel (layout problems with bordered containers)
+		this.setLayout(new BorderLayout());
+		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][grow][]", "[]2[]2[]"));
+		content.setOpaque(false);
+		this.add(content, BorderLayout.CENTER);
 		this.setBorder(new TitledBorder(UIManager
 				.getBorder("TitledBorder.border"), I18N
 				.getHtmlText("PanelPlayer.border.text"), TitledBorder.LEADING,
 				TitledBorder.TOP, null, null));
-		this.setBounds(46, 220, 305, 111);
 		this.setBackground(parent.getBackground());
 
 		// Width
 		JLabel lblWitdh = new JLabel(
 				I18N.getHtmlText("PanelPlayer.lblWidth.text"));
-		lblWitdh.setBounds(10, 26, 140, 20);
-		this.add(lblWitdh);
+		content.add(lblWitdh, "cell 0 0");
 		sizePx = new JTextField();
 		sizePx.setColumns(10);
-		sizePx.setBounds(150, 26, 60, 20);
 		String savedWitdth = parent.getPreferences().get("width",
 				parent.getProperties().getProperty("width"));
 		sizePx.setText(savedWitdth);
-		this.add(sizePx);
+		content.add(sizePx, "cell 1 0, w 60!");
 		JLabel lblPx = new JLabel(I18N.getHtmlText("PanelPlayer.lblPx.text"));
-		lblPx.setBounds(215, 26, 40, 20);
-		this.add(lblPx);
+		content.add(lblPx, "cell 2 0");
 
 		// Font
 		JLabel lblFont = new JLabel(
 				I18N.getHtmlText("PanelPlayer.lblFont.text"));
-		lblFont.setBounds(10, 50, 140, 20);
-		this.add(lblFont);
+		content.add(lblFont, "cell 0 1");
 		fontComboBox = new JComboBox<String>();
-		fontComboBox.setBounds(150, 49, 150, 20);
 		fontComboBox.setModel(new DefaultComboBoxModel<String>(Font
 				.getFontList()));
 		fontComboBox.setCursor(parent.getCursor());
@@ -105,35 +106,31 @@ public class PanelPlayer extends JPanel {
 		if (savedFont != null) {
 			fontComboBox.setSelectedItem(savedFont);
 		}
-		this.add(fontComboBox);
+		content.add(fontComboBox, "cell 1 1 3 1, growx, w 120:180");
 
 		// Size
 		JLabel lblSize = new JLabel(
 				I18N.getHtmlText("PanelPlayer.lblSize.text"));
-		lblSize.setBounds(10, 73, 140, 20);
-		this.add(lblSize);
+		content.add(lblSize, "cell 0 2");
 		sizeComboBox = new JComboBox<String>();
 
 		// VLC: Very small: 17pt - Small: 20pt
 		// Normal: 22pt - Big: 29pt - Very big: 58pt
 		sizeComboBox.setModel(new DefaultComboBoxModel<String>(Font
 				.getWidthList()));
-		sizeComboBox.setBounds(150, 72, 60, 20);
 		sizeComboBox.setCursor(parent.getCursor());
 		String savedSize = parent.getPreferences().get("size",
 				parent.getProperties().getProperty("selectedSizeIndex"));
 		if (savedSize != null) {
 			sizeComboBox.setSelectedIndex(Integer.parseInt(savedSize));
 		}
-		this.add(sizeComboBox);
+		content.add(sizeComboBox, "cell 1 2, w 70!");
 		JLabel lblPt = new JLabel(I18N.getHtmlText("PanelPlayer.lblPt.text"));
-		lblPt.setBounds(215, 72, 40, 20);
-		this.add(lblPt);
+		content.add(lblPt, "cell 2 2");
 
 		// Help
 		JButton buttonHelpSub = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/help.png")));
-		buttonHelpSub.setBounds(273, 16, 22, 22);
 		buttonHelpSub.setCursor(parent.getCursor());
 		buttonHelpSub.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -144,7 +141,7 @@ public class PanelPlayer extends JPanel {
 				helpPlayerDialog.setVisible();
 			}
 		});
-		this.add(buttonHelpSub);
+		content.add(buttonHelpSub, "cell 3 0, aligny top");
 
 		// Borders (for debug purposes)
 		if (log.isTraceEnabled()) {

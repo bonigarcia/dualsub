@@ -18,11 +18,14 @@ package io.github.bonigarcia.dualsub.gui;
 
 import io.github.bonigarcia.dualsub.util.I18N;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.MissingResourceException;
 import java.util.Vector;
+
+import net.miginfocom.swing.MigLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -78,24 +81,25 @@ public class PanelOutput extends JPanel {
 	}
 
 	private void initialize() {
-		this.setLayout(null);
+		// MigLayout in an inner panel (layout problems with bordered containers)
+		this.setLayout(new BorderLayout());
+		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][][grow][]", "[]2[]0[]0[]"));
+		content.setOpaque(false);
+		this.add(content, BorderLayout.CENTER);
 		this.setBorder(new TitledBorder(UIManager
 				.getBorder("TitledBorder.border"), I18N
 				.getHtmlText("PanelOutput.border.text"), TitledBorder.LEADING,
 				TitledBorder.TOP, null, null));
-		this.setBounds(46, 335, 305, 111);
 		this.setBackground(parent.getBackground());
 
 		// Charset
 		JLabel charsetLabel = new JLabel(
 				I18N.getHtmlText("PanelOutput.charset.text"));
-		charsetLabel.setBounds(10, 15, 90, 20);
-		this.add(charsetLabel);
+		content.add(charsetLabel, "cell 0 0");
 
 		charsetComboBox = new JComboBox<CharsetItem>();
-		charsetComboBox.setBounds(68, 15, 234, 20);
 		charsetComboBox.setCursor(parent.getCursor());
-		this.add(charsetComboBox);
+		content.add(charsetComboBox, "cell 1 0 4 1, growx, w 120:200");
 
 		String[] charsets = parent.getProperties().getProperty("charsets")
 				.split(",");
@@ -131,19 +135,17 @@ public class PanelOutput extends JPanel {
 		// Layout
 		JLabel layoutLabel = new JLabel(
 				I18N.getHtmlText("PanelOutput.layout.text"));
-		layoutLabel.setBounds(10, 35, 90, 25);
-		this.add(layoutLabel);
+		content.add(layoutLabel, "cell 0 1");
 
 		boolean savedHorizontal = Boolean.parseBoolean(parent.getPreferences()
 				.get("horizontal",
 						parent.getProperties().getProperty("horizontal")));
 		rdbtnVertical = new JRadioButton(
 				I18N.getHtmlText("PanelOutput.layout.vertical"));
-		rdbtnVertical.setBounds(75, 35, 75, 23);
 		rdbtnVertical.setCursor(parent.getCursor());
 		rdbtnVertical.setBackground(parent.getBackground());
 		rdbtnVertical.setSelected(!savedHorizontal);
-		this.add(rdbtnVertical);
+		content.add(rdbtnVertical, "cell 1 1");
 
 		rdbtnVertical.addActionListener(new ActionListener() {
 			@Override
@@ -154,11 +156,10 @@ public class PanelOutput extends JPanel {
 
 		rdbtnHorizontal = new JRadioButton(
 				I18N.getHtmlText("PanelOutput.layout.horizontal"));
-		rdbtnHorizontal.setBounds(150, 35, 100, 23);
 		rdbtnHorizontal.setCursor(parent.getCursor());
 		rdbtnHorizontal.setBackground(parent.getBackground());
 		rdbtnHorizontal.setSelected(savedHorizontal);
-		this.add(rdbtnHorizontal);
+		content.add(rdbtnHorizontal, "cell 2 1 3 1");
 
 		ButtonGroup groupLayout = new ButtonGroup();
 		groupLayout.add(rdbtnVertical);
@@ -174,27 +175,24 @@ public class PanelOutput extends JPanel {
 		// Padding
 		JLabel paddingLabel = new JLabel(
 				I18N.getHtmlText("PanelOutput.padding.text"));
-		paddingLabel.setBounds(10, 60, 90, 25);
-		this.add(paddingLabel);
+		content.add(paddingLabel, "cell 0 2");
 
 		boolean savedPaddingSpace = Boolean.parseBoolean(parent
 				.getPreferences().get("padding",
 						parent.getProperties().getProperty("paddingSpace")));
 		rdbtnSpace = new JRadioButton(
 				I18N.getHtmlText("PanelOutput.space.text"));
-		rdbtnSpace.setBounds(75, 60, 65, 25);
 		rdbtnSpace.setCursor(parent.getCursor());
 		rdbtnSpace.setBackground(parent.getBackground());
 		rdbtnSpace.setSelected(savedPaddingSpace);
-		this.add(rdbtnSpace);
+		content.add(rdbtnSpace, "cell 1 2");
 
 		rdbtnHardSpace = new JRadioButton(
 				I18N.getHtmlText("PanelOutput.hardspace.text"));
-		rdbtnHardSpace.setBounds(150, 60, 150, 25);
 		rdbtnHardSpace.setCursor(parent.getCursor());
 		rdbtnHardSpace.setBackground(parent.getBackground());
 		rdbtnHardSpace.setSelected(!savedPaddingSpace);
-		this.add(rdbtnHardSpace);
+		content.add(rdbtnHardSpace, "cell 2 2 3 1");
 
 		ButtonGroup groupPadding = new ButtonGroup();
 		groupPadding.add(rdbtnSpace);
@@ -203,35 +201,31 @@ public class PanelOutput extends JPanel {
 		// Separator
 		JLabel separatorLabel = new JLabel(
 				I18N.getHtmlText("PanelOutput.separator.text"));
-		separatorLabel.setBounds(10, 85, 90, 20);
-		this.add(separatorLabel);
+		content.add(separatorLabel, "cell 0 3");
 
 		boolean savedSeparator = Boolean.parseBoolean(parent.getPreferences()
 				.get("separator",
 						parent.getProperties().getProperty("separator")));
 		rdbtnYes = new JRadioButton(
 				I18N.getHtmlText("PanelTiming.rdbtnYes.text"));
-		rdbtnYes.setBounds(75, 85, 40, 23);
 		rdbtnYes.setCursor(parent.getCursor());
 		rdbtnYes.setBackground(parent.getBackground());
 		rdbtnYes.setSelected(savedSeparator);
-		this.add(rdbtnYes);
+		content.add(rdbtnYes, "cell 1 3");
 
 		separator = new JTextField();
-		separator.setBounds(115, 85, 50, 23);
 		String savedSeparatorCharacter = parent.getPreferences().get(
 				"separatorCharacter",
 				parent.getProperties().getProperty("separatorCharacter"));
 		separator.setDocument(new JTextFieldLimit(1));
 		separator.setText(savedSeparatorCharacter);
-		this.add(separator);
+		content.add(separator, "cell 2 3, w 40!");
 
 		rdbtnNo = new JRadioButton(I18N.getHtmlText("PanelTiming.rdbtnNo.text"));
-		rdbtnNo.setBounds(170, 85, 60, 23);
 		rdbtnNo.setCursor(parent.getCursor());
 		rdbtnNo.setBackground(parent.getBackground());
 		rdbtnNo.setSelected(!savedSeparator);
-		this.add(rdbtnNo);
+		content.add(rdbtnNo, "cell 3 3");
 
 		ButtonGroup groupExtension = new ButtonGroup();
 		groupExtension.add(rdbtnYes);
@@ -240,7 +234,6 @@ public class PanelOutput extends JPanel {
 		// Help
 		JButton buttonHelpSub = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/help.png")));
-		buttonHelpSub.setBounds(273, 85, 22, 22);
 		buttonHelpSub.setCursor(parent.getCursor());
 		buttonHelpSub.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -251,7 +244,7 @@ public class PanelOutput extends JPanel {
 				helpOutputDialog.setVisible();
 			}
 		});
-		this.add(buttonHelpSub);
+		content.add(buttonHelpSub, "cell 4 3");
 
 		setHorizontal(getRdbtnHorizontal().isSelected());
 

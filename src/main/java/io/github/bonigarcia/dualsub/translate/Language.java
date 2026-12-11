@@ -89,13 +89,8 @@ public class Language {
 	public static final String CHINESE_SIMPLIFIED = "zh-CN";
 	public static final String CHINESE_TRADITIONAL = "zh-TW";
 
-	private static Language singleton;
-
-	public static Language getInstance() {
-		if (singleton == null) {
-			singleton = new Language();
-		}
-		return singleton;
+	private Language() {
+		// Constants only
 	}
 
 }

@@ -17,11 +17,12 @@
 package io.github.bonigarcia.dualsub.gui;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.prefs.Preferences;
+
+import net.miginfocom.swing.MigLayout;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -57,22 +58,20 @@ public class KeyTranslationDialog extends HelpParent {
 
 	public KeyTranslationDialog(DualSub parent, boolean modal) {
 		super(parent, modal);
-		setHeight(330);
+		setHeight(340);
+		setWidth(540);
 		parent.setKeyTranslationDialog(this);
 		load();
 	}
 
 	@Override
 	protected void initComponents() {
-		final int marginLeft = 30;
-		final int labelWidth = 110;
-		final int fieldWidth = 435 - labelWidth;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.setResizable(false);
 		getContentPane().setLayout(new BorderLayout());
 		JPanel panel = new JPanel();
-		panel.setLayout(null);
-		panel.setPreferredSize(new Dimension(getWidth(), 300));
+		panel.setLayout(new MigLayout("insets 20 30 20 30, wrap 3",
+				"[][grow,fill][]", "[]12[]12[]6[]6[]"));
 		panel.setBackground(parent.getBackground());
 		JScrollPane scroll = new JScrollPane(panel,
 				JScrollPane.VERTICAL_SCROLLBAR_NEVER,
@@ -84,27 +83,23 @@ public class KeyTranslationDialog extends HelpParent {
 		JLabel lblTitle = new JLabel(
 				I18N.getHtmlText("KeyTranslation.border.text"));
 		lblTitle.setFont(new Font("Lucida", Font.BOLD, 20));
-		lblTitle.setBounds(marginLeft, 21, 435, 25);
-		panel.add(lblTitle);
+		panel.add(lblTitle, "span 3");
 
 		// Content
 		JLabel lblContent = new JLabel(
 				I18N.getHtmlText("KeyTranslation.help.01"));
 		lblContent.setVerticalAlignment(SwingConstants.TOP);
-		lblContent.setBounds(marginLeft, 55, 435, 90);
-		panel.add(lblContent);
+		panel.add(lblContent, "span 3, w 435!");
 
 		// Provider
 		JLabel providerLabel = new JLabel(
 				I18N.getHtmlText("KeyTranslation.provider.text"));
-		providerLabel.setBounds(marginLeft, 160, labelWidth, 22);
 		panel.add(providerLabel);
 		providerComboBox = new JComboBox<TranslationProvider>(
 				new DefaultComboBoxModel<TranslationProvider>(
 						TranslationProvider.values()));
-		providerComboBox.setBounds(marginLeft + labelWidth, 160, 150, 22);
 		providerComboBox.setCursor(parent.getCursor());
-		panel.add(providerComboBox);
+		panel.add(providerComboBox, "w 150!, growx 0");
 
 		JButton helpLink = new JButton(
 				I18N.getHtmlText("KeyTranslation.help.02", Html.LINK));
@@ -114,7 +109,6 @@ public class KeyTranslationDialog extends HelpParent {
 		helpLink.setOpaque(false);
 		helpLink.setCursor(parent.getCursor());
 		helpLink.setBackground(parent.getBackground());
-		helpLink.setBounds(marginLeft + labelWidth + 155, 160, 185, 22);
 		helpLink.addActionListener(e -> new UrlOpener(
 				getSelectedProvider().getHelpUrl()).actionPerformed(e));
 		panel.add(helpLink);
@@ -122,19 +116,15 @@ public class KeyTranslationDialog extends HelpParent {
 		// Key
 		JLabel keyLabel = new JLabel(
 				I18N.getHtmlText("KeyTranslation.key.text"));
-		keyLabel.setBounds(marginLeft, 192, labelWidth, 22);
 		panel.add(keyLabel);
 		keyValue = new JTextField();
-		keyValue.setBounds(marginLeft + labelWidth, 192, fieldWidth, 22);
-		panel.add(keyValue);
+		panel.add(keyValue, "span 2, growx");
 
 		// URL (LibreTranslate)
 		urlLabel = new JLabel(I18N.getHtmlText("KeyTranslation.url.text"));
-		urlLabel.setBounds(marginLeft, 224, labelWidth, 22);
 		panel.add(urlLabel);
 		urlValue = new JTextField();
-		urlValue.setBounds(marginLeft + labelWidth, 224, fieldWidth, 22);
-		panel.add(urlValue);
+		panel.add(urlValue, "span 2, growx");
 
 		providerComboBox.addActionListener(e -> {
 			if (loading) {

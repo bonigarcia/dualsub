@@ -43,6 +43,8 @@ public class ColorButtons {
 	private JFrame frame;
 	private JList<File> leftSubtitles;
 	private JList<File> rightSubtitles;
+	private JButton colorButtonLeft;
+	private JButton colorButtonRight;
 
 	public ColorButtons(Cursor hand, JFrame frame, JList<File> leftSubtitles,
 			JList<File> rightSubtitles) {
@@ -55,7 +57,7 @@ public class ColorButtons {
 	}
 
 	private void initialize() {
-		JButton colorButtonLeft = new JButton(new ImageIcon(
+		colorButtonLeft = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/color.png")));
 		colorButtonLeft.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -71,11 +73,9 @@ public class ColorButtons {
 				}
 			}
 		});
-		colorButtonLeft.setBounds(308, 132, 22, 22);
 		colorButtonLeft.setCursor(hand);
-		frame.getContentPane().add(colorButtonLeft);
 
-		JButton colorButtonRight = new JButton(new ImageIcon(
+		colorButtonRight = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/color.png")));
 		colorButtonRight.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -91,9 +91,7 @@ public class ColorButtons {
 				}
 			}
 		});
-		colorButtonRight.setBounds(381, 132, 22, 22);
 		colorButtonRight.setCursor(hand);
-		frame.getContentPane().add(colorButtonRight);
 
 	}
 
@@ -116,6 +114,14 @@ public class ColorButtons {
 		sb.append(Integer.toHexString(c.getBlue()));
 
 		return sb.toString();
+	}
+
+	public JButton getColorButtonLeft() {
+		return colorButtonLeft;
+	}
+
+	public JButton getColorButtonRight() {
+		return colorButtonRight;
 	}
 
 }

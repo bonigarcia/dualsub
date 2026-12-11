@@ -26,7 +26,8 @@
 		<!-- Dependencies Versions -->
 		<junit.version>6.1.3</junit.version>
 		<juniversalchardet.version>2.5.2</juniversalchardet.version>
-		<jgoodies.version>1.2.2</jgoodies.version>
+		<flatlaf.version>3.8</flatlaf.version>
+		<miglayout.version>11.5.2</miglayout.version>
 		<commonmark.version>0.33.0</commonmark.version>
 		<slf4j.version>2.0.20</slf4j.version>
 		<gson.version>2.15.0</gson.version>
@@ -46,9 +47,14 @@
 			<version>${juniversalchardet.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>jgoodies</groupId>
-			<artifactId>looks</artifactId>
-			<version>${jgoodies.version}</version>
+			<groupId>com.formdev</groupId>
+			<artifactId>flatlaf</artifactId>
+			<version>${flatlaf.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.miglayout</groupId>
+			<artifactId>miglayout-swing</artifactId>
+			<version>${miglayout.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.commonmark</groupId>

@@ -17,6 +17,10 @@
 package io.github.bonigarcia.dualsub.gui;
 
 import java.awt.Color;
+import net.miginfocom.layout.PlatformDefaults;
+import net.miginfocom.swing.MigLayout;
+import javax.swing.JPanel;
+import java.awt.Container;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -47,7 +51,7 @@ import javax.swing.border.TitledBorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.jgoodies.plaf.plastic.Plastic3DLookAndFeel;
+import com.formdev.flatlaf.FlatLightLaf;
 
 import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.Charset;
@@ -107,16 +111,12 @@ public class DualSub {
 	public DualSub() throws IOException {
 		// Look and feel
 		try {
-			// UIManager.setLookAndFeel(new NimbusLookAndFeel());
-
-			UIManager.setLookAndFeel(new Plastic3DLookAndFeel());
-			JFrame.setDefaultLookAndFeelDecorated(false);
-			JDialog.setDefaultLookAndFeelDecorated(false);
-
-			// UIManager.setLookAndFeel(UIManager
-			// .getCrossPlatformLookAndFeelClassName());
-			// JFrame.setDefaultLookAndFeelDecorated(true);
-			// JDialog.setDefaultLookAndFeelDecorated(true);
+			FlatLightLaf.setup();
+			// HTML labels do not support baseline alignment
+			PlatformDefaults.setDefaultRowAlignmentBaseline(false);
+			UIManager.put("TitlePane.unifiedBackground", true);
+			UIManager.put("Component.arc", 6);
+			UIManager.put("Button.arc", 6);
 		} catch (Exception e) {
 			log.warn(e.getMessage());
 		}
@@ -163,8 +163,12 @@ public class DualSub {
 	 */
 	private void initialize() {
 		frame = new JFrame();
-		background = new Color(240, 240, 240);
-		frame.getContentPane().setBackground(background);
+		background = UIManager.getColor("Panel.background");
+		Container content = frame.getContentPane();
+		content.setBackground(background);
+		content.setLayout(new MigLayout("insets 10 10 12 10, fill, hidemode 0",
+				"[][grow,fill,sg list][][grow,fill,sg list][]",
+				"[grow,fill][][][]"));
 
 		// Alert initialization
 		Alert.setFrame(frame);
@@ -172,15 +176,11 @@ public class DualSub {
 		// Progress bar
 		progressBar = new JProgressBar();
 		progressBar.setIndeterminate(true);
-		progressBar.setBounds(308, 110, 95, 15);
 		progressBar.setBackground(background);
 		progressBar.setVisible(false);
-		frame.getContentPane().add(progressBar);
 
 		// Left subtitles
 		JScrollPane leftSubtitlesScroll = new JScrollPane();
-		leftSubtitlesScroll.setBounds(46, 37, 260, 121);
-		frame.getContentPane().add(leftSubtitlesScroll);
 		leftSubtitles = new JList<File>(new DefaultListModel<File>());
 		leftSubtitles.addKeyListener(new KeyAdapter() {
 			public void keyPressed(KeyEvent key) {
@@ -204,8 +204,6 @@ public class DualSub {
 
 		// Right subtitles
 		JScrollPane rightSubtitlesScroll = new JScrollPane();
-		rightSubtitlesScroll.setBounds(405, 37, 260, 121);
-		frame.getContentPane().add(rightSubtitlesScroll);
 		rightSubtitles = new JList<File>(new DefaultListModel<File>());
 		rightSubtitles.addKeyListener(new KeyAdapter() {
 			public void keyPressed(KeyEvent key) {
@@ -236,60 +234,51 @@ public class DualSub {
 		// Output folder
 		JButton outputFolderButton = new JButton(
 				I18N.getHtmlText("Window.outputFolderButton.text"));
-		outputFolderButton.setBounds(46, 180, 117, 29);
 		outputFolderButton.setCursor(cursor);
-		frame.getContentPane().add(outputFolderButton);
 		outputFolder = new JTextField();
-		outputFolder.setBounds(165, 181, 500, 28);
 		outputFolder.setColumns(10);
 		outputFolder.setText(
 				preferences.get("output", properties.getProperty("output")));
-		frame.getContentPane().add(outputFolder);
 		folderListener = new AddFolderListener(frame, outputFolder);
 		outputFolderButton.addActionListener(folderListener);
 
 		// Left buttons
 		leftFileListener = new AddFileListener(frame, leftSubtitles,
 				rightSubtitles, true);
-		new LateralButtons(cursor, frame, leftSubtitles, leftFileListener, 16);
+		LateralButtons leftButtons = new LateralButtons(cursor, frame,
+				leftSubtitles, leftFileListener);
 
 		// Right buttons
 		rightFileListener = new AddFileListener(frame, leftSubtitles,
 				rightSubtitles, false);
-		new LateralButtons(cursor, frame, rightSubtitles, rightFileListener,
-				673);
+		LateralButtons rightButtons = new LateralButtons(cursor, frame,
+				rightSubtitles, rightFileListener);
 
 		// Color Buttons
-		new ColorButtons(cursor, frame, leftSubtitles, rightSubtitles);
+		ColorButtons colorButtons = new ColorButtons(cursor, frame,
+				leftSubtitles, rightSubtitles);
 
 		// Merge Button
 		mergeButton = new JButton(I18N.getHtmlText("Window.mergeButton.text"));
 		mergeButtonListener = new MergeButtonListener(this);
 		mergeButton.addActionListener(mergeButtonListener);
-		mergeButton.setBounds(308, 80, 95, 29);
 		mergeButton.setCursor(cursor);
-		frame.getContentPane().add(mergeButton);
 
 		// Timing panel
 		panelTiming = new PanelTiming(this);
-		frame.getContentPane().add(panelTiming);
 
 		// Player panel
 		panelPlayer = new PanelPlayer(this);
-		frame.getContentPane().add(panelPlayer);
 
 		// Output panel
 		panelOutput = new PanelOutput(this);
-		frame.getContentPane().add(panelOutput);
 
 		// Translation panel
 		panelTranslation = new PanelTranslation(this);
-		frame.getContentPane().add(panelTranslation);
 
 		// Help
 		JButton buttonHelpSub = new JButton(
 				new ImageIcon(ClassLoader.getSystemResource("img/help.png")));
-		buttonHelpSub.setBounds(345, 50, 22, 22);
 		buttonHelpSub.setCursor(cursor);
 		final DualSub top = this;
 		buttonHelpSub.addActionListener(new ActionListener() {
@@ -301,26 +290,56 @@ public class DualSub {
 				helpSubtitlesDialog.setVisible();
 			}
 		});
-		frame.add(buttonHelpSub);
+
+		// Center column: help, merge button, progress bar, and colors
+		JPanel center = new JPanel(new MigLayout(
+				"insets 0, wrap 2, hidemode 0", "[center][center]",
+				"push[]4[]2[]8[]push"));
+		center.setOpaque(false);
+		center.add(buttonHelpSub, "span 2");
+		center.add(mergeButton, "span 2, growx");
+		center.add(progressBar, "span 2, growx, h 8!");
+		center.add(colorButtons.getColorButtonLeft());
+		center.add(colorButtons.getColorButtonRight());
+
+		// Settings panels
+		JPanel settings = new JPanel(new MigLayout("insets 0, fill",
+				"[grow,fill,sg half]8[grow,fill,sg half]", "[fill]6[fill]"));
+		settings.setOpaque(false);
+		settings.add(panelPlayer);
+		settings.add(panelTiming, "wrap");
+		settings.add(panelOutput);
+		settings.add(panelTranslation);
+
+		content.add(leftButtons.getPanel(), "cell 0 0, aligny center");
+		content.add(leftSubtitlesScroll, "cell 1 0, h 130:160, wmin 200");
+		content.add(center, "cell 2 0, growy");
+		content.add(rightSubtitlesScroll, "cell 3 0, h 130:160, wmin 200");
+		content.add(rightButtons.getPanel(), "cell 4 0, aligny center");
+		content.add(outputFolderButton, "cell 1 1 3 1, split 2, gaptop 8");
+		content.add(outputFolder, "growx, gaptop 8");
+		content.add(settings, "cell 1 2 3 1, gaptop 8");
 
 		// Frame
-		frame.setBounds(100, 100, 720, 520);
-		Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
-		frame.setLocation((dim.width - frame.getWidth()) / 2,
-				(dim.height - frame.getHeight()) / 2);
-		frame.setResizable(false);
+		frame.setResizable(true);
 		frame.setIconImage(
 				new ImageIcon(ClassLoader.getSystemResource("img/dualsub.png"))
 						.getImage());
 		frame.setTitle(I18N.getText("Window.name.text"));
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		frame.addWindowListener(new ExitListener(this));
-		frame.getContentPane().setLayout(null);
 
 	}
 
 	private void showFrame() {
 		if (!frame.isVisible()) {
+			frame.pack();
+			// Second pack: HTML labels compute their height from their width
+			frame.pack();
+			frame.setMinimumSize(frame.getSize());
+			Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+			frame.setLocation((dim.width - frame.getWidth()) / 2,
+					(dim.height - frame.getHeight()) / 2);
 			splash.setVisible(false);
 			frame.setVisible(true);
 			frame.requestFocus();

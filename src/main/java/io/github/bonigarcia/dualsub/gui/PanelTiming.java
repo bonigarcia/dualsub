@@ -18,9 +18,12 @@ package io.github.bonigarcia.dualsub.gui;
 
 import io.github.bonigarcia.dualsub.util.I18N;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import net.miginfocom.swing.MigLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -76,32 +79,32 @@ public class PanelTiming extends JPanel {
 				.getBorder("TitledBorder.border"), I18N
 				.getHtmlText("PanelTiming.border.text"), TitledBorder.LEADING,
 				TitledBorder.TOP, null, null));
-		this.setBounds(360, 220, 305, 111);
-		this.setLayout(null);
+		// MigLayout in an inner panel (layout problems with bordered containers)
+		this.setLayout(new BorderLayout());
+		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][][grow][]", "[]0[]2[]"));
+		content.setOpaque(false);
+		this.add(content, BorderLayout.CENTER);
 		this.setBackground(parent.getBackground());
 
 		// Persistence
 		JLabel lblPersistence = new JLabel(
 				I18N.getHtmlText("PanelTiming.persistence.text"));
-		lblPersistence.setBounds(12, 23, 100, 23);
-		this.add(lblPersistence);
+		content.add(lblPersistence, "cell 0 0");
 
 		// Extension
 		extensionSeconds = new JTextField();
-		extensionSeconds.setBounds(155, 23, 25, 20);
 		extensionSeconds.setColumns(10);
 		String savedSecobds = parent.getPreferences().get("seconds",
 				parent.getProperties().getProperty("extensionSeconds"));
 		if (savedSecobds != null) {
 			extensionSeconds.setText(savedSecobds);
 		}
-		this.add(extensionSeconds);
+		content.add(extensionSeconds, "cell 2 0, w 35!");
 
 		// Seconds
 		JLabel lblSeconds = new JLabel(
 				I18N.getHtmlText("PanelTiming.lblSeconds.text"));
-		lblSeconds.setBounds(185, 23, 90, 20);
-		this.add(lblSeconds);
+		content.add(lblSeconds, "cell 3 0");
 
 		// Progressive
 		boolean savedProgressive = Boolean.parseBoolean(parent.getPreferences()
@@ -110,14 +113,12 @@ public class PanelTiming extends JPanel {
 		progressiveCheckBox = new JCheckBox(
 				I18N.getHtmlText("PanelTiming.progressive.text"));
 		progressiveCheckBox.setSelected(savedProgressive);
-		progressiveCheckBox.setBounds(185, 38, 105, 23);
 		progressiveCheckBox.setCursor(parent.getCursor());
 		progressiveCheckBox.setBackground(parent.getBackground());
-		this.add(progressiveCheckBox);
+		content.add(progressiveCheckBox, "cell 2 1 3 1");
 
 		// No
 		rdbtnNo = new JRadioButton(I18N.getHtmlText("PanelTiming.rdbtnNo.text"));
-		rdbtnNo.setBounds(112, 43, 50, 23);
 		rdbtnNo.setCursor(parent.getCursor());
 		rdbtnNo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -125,12 +126,11 @@ public class PanelTiming extends JPanel {
 			}
 		});
 		rdbtnNo.setBackground(parent.getBackground());
-		this.add(rdbtnNo);
+		content.add(rdbtnNo, "cell 1 1");
 
 		// Yes
 		rdbtnYes = new JRadioButton(
 				I18N.getHtmlText("PanelTiming.rdbtnYes.text"));
-		rdbtnYes.setBounds(112, 23, 50, 23);
 		rdbtnYes.setCursor(parent.getCursor());
 		rdbtnYes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -138,7 +138,7 @@ public class PanelTiming extends JPanel {
 			}
 		});
 		rdbtnYes.setBackground(parent.getBackground());
-		this.add(rdbtnYes);
+		content.add(rdbtnYes, "cell 1 0");
 
 		ButtonGroup groupExtension = new ButtonGroup();
 		groupExtension.add(rdbtnYes);
@@ -159,8 +159,7 @@ public class PanelTiming extends JPanel {
 		// Synchronization
 		JLabel lblDesync = new JLabel(
 				I18N.getHtmlText("PanelTiming.desync.text"));
-		lblDesync.setBounds(12, 52, 160, 23);
-		this.add(lblDesync);
+		content.add(lblDesync, "cell 0 2");
 
 		desyncComboBox = new JComboBox<String>();
 		desyncComboBox.setCursor(parent.getCursor());
@@ -169,7 +168,6 @@ public class PanelTiming extends JPanel {
 				I18N.getHtmlText("PanelTiming.right.text"),
 				I18N.getHtmlText("PanelTiming.max.text"),
 				I18N.getHtmlText("PanelTiming.min.text") }));
-		desyncComboBox.setBounds(80, 75, 220, 20);
 		String savedDesync = parent.getPreferences().get("desync",
 				parent.getProperties().getProperty("selectedDesyncIndex"));
 		if (savedDesync != null) {
@@ -182,12 +180,11 @@ public class PanelTiming extends JPanel {
 				.setHorizontalScrollBar(new JScrollBar(JScrollBar.HORIZONTAL));
 		scrollPane
 				.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-		this.add(desyncComboBox);
+		content.add(desyncComboBox, "cell 1 2 4 1, growx, w 120:200");
 
 		// Help
 		JButton buttonHelpDelay = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/help.png")));
-		buttonHelpDelay.setBounds(273, 16, 22, 22);
 		buttonHelpDelay.setCursor(parent.getCursor());
 		buttonHelpDelay.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -199,7 +196,7 @@ public class PanelTiming extends JPanel {
 			}
 		});
 
-		this.add(buttonHelpDelay);
+		content.add(buttonHelpDelay, "cell 4 0, aligny top");
 
 		// Borders (for debug purposes)
 		if (log.isTraceEnabled()) {
