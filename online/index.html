@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DualSub online · merge two subtitles</title>
+<meta name="description" content="Merge two subtitles (SRT, VTT, ASS or the tracks of an MKV) into a dual subtitle, to watch movies in two languages at the same time. Free, in your browser.">
+<link rel="icon" type="image/png" href="img/dualsub.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="img/dualsub.png" alt="" width="40" height="40">
+    <div>
+      <h1>DualSub <span>online</span></h1>
+      <p data-i18n="tagline">Merge two subtitles into one, to watch movies in two languages at the same time.</p>
+    </div>
+  </div>
+  <nav>
+    <a href="../" data-i18n="desktop">Desktop app</a>
+    <a href="https://github.com/bonigarcia/dualsub">GitHub</a>
+    <select id="ui-lang" data-i18n-title="lang">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+    </select>
+  </nav>
+</header>
+
+<main>
+  <section class="inputs">
+    <div class="slot" id="slot-0" data-slot="0">
+      <div class="slot-head">
+        <h2><span class="badge one">1</span> <span data-i18n="sub1">Subtitle 1</span> <small data-i18n="sub1Hint">shown on top</small></h2>
+        <button type="button" class="icon remove" hidden data-i18n-title="remove">✕</button>
+      </div>
+      <label class="drop">
+        <input type="file" accept=".srt,.vtt,.ass,.ssa,.sub,.txt,.mkv,.mks,.webm">
+        <span class="drop-main"><span data-i18n="drop">Drop a subtitle or a video here</span><br>
+          <span data-i18n="dropOr">or</span> <u data-i18n="choose">choose a file</u></span>
+        <span class="drop-formats" data-i18n="formats">SRT, VTT, ASS/SSA, or MKV/WebM with subtitles</span>
+      </label>
+      <div class="file" hidden>
+        <div class="file-name"></div>
+        <div class="file-meta">
+          <label class="track-field" hidden><span data-i18n="track">Track</span> <select class="track"></select></label>
+          <label class="encoding-field"><span data-i18n="encoding">Encoding</span> <select class="encoding"></select></label>
+          <span class="count"></span>
+        </div>
+        <progress hidden max="1" value="0"></progress>
+        <div class="error" hidden></div>
+      </div>
+    </div>
+
+    <button type="button" id="swap" class="icon swap" data-i18n-title="swap">⇅</button>
+
+    <div class="slot" id="slot-1" data-slot="1">
+      <div class="slot-head">
+        <h2><span class="badge two">2</span> <span data-i18n="sub2">Subtitle 2</span> <small data-i18n="sub2Hint">shown below</small></h2>
+        <button type="button" class="icon remove" hidden data-i18n-title="remove">✕</button>
+      </div>
+      <label class="drop">
+        <input type="file" accept=".srt,.vtt,.ass,.ssa,.sub,.txt,.mkv,.mks,.webm">
+        <span class="drop-main"><span data-i18n="drop">Drop a subtitle or a video here</span><br>
+          <span data-i18n="dropOr">or</span> <u data-i18n="choose">choose a file</u></span>
+        <span class="drop-formats" data-i18n="formats">SRT, VTT, ASS/SSA, or MKV/WebM with subtitles</span>
+      </label>
+      <div class="file" hidden>
+        <div class="file-name"></div>
+        <div class="file-meta">
+          <label class="track-field" hidden><span data-i18n="track">Track</span> <select class="track"></select></label>
+          <label class="encoding-field"><span data-i18n="encoding">Encoding</span> <select class="encoding"></select></label>
+          <span class="count"></span>
+        </div>
+        <progress hidden max="1" value="0"></progress>
+        <div class="error" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="work">
+    <section class="preview-card">
+      <h2 data-i18n="preview">Preview</h2>
+      <div class="screen-wrap">
+        <div class="screen" id="screen">
+          <div class="screen-empty" data-i18n="previewEmpty">Add one or two subtitles to see the result here.</div>
+          <div class="cue cue-top" id="cue-top"></div>
+          <div class="cue cue-bottom" id="cue-bottom"></div>
+        </div>
+      </div>
+      <div class="scrub">
+        <button type="button" class="icon" id="prev" data-i18n-title="prev">◀</button>
+        <input type="range" id="scrub" min="0" max="0" value="0" step="1">
+        <button type="button" class="icon" id="next" data-i18n-title="next">▶</button>
+      </div>
+      <p class="stats"><span id="stats"></span> <span class="screen-time" id="screen-time"></span></p>
+      <div class="download">
+        <label><span data-i18n="fileName">File name</span>
+          <input type="text" id="file-name" spellcheck="false" autocomplete="off"></label>
+        <button type="button" id="download" class="primary" disabled data-i18n="download">Download</button>
+      </div>
+      <details class="help">
+        <summary data-i18n="help">How do I use it?</summary>
+        <p data-i18n="helpText"></p>
+      </details>
+    </section>
+
+    <form class="options" id="options" autocomplete="off">
+      <fieldset>
+        <legend data-i18n="layoutTitle">Layout</legend>
+        <label class="row"><span data-i18n="layout">Position</span>
+          <select name="layout">
+            <option value="stacked" data-i18n="layoutStacked">One above the other</option>
+            <option value="side" data-i18n="layoutSide">Side by side</option>
+            <option value="screen" data-i18n="layoutScreen">Top and bottom of the screen (ASS)</option>
+          </select></label>
+        <div class="row colors">
+          <span data-i18n="colors">Colors</span>
+          <span class="color-pick">
+            <input type="checkbox" name="useTopColor" data-i18n-title="useColor">
+            <input type="color" name="topColor" data-i18n-title="color1">
+            <span class="badge one">1</span>
+          </span>
+          <span class="color-pick">
+            <input type="checkbox" name="useBottomColor" data-i18n-title="useColor">
+            <input type="color" name="bottomColor" data-i18n-title="color2">
+            <span class="badge two">2</span>
+          </span>
+        </div>
+        <label class="check only-stacked"><input type="checkbox" name="joinLines"> <span data-i18n="joinLines">Each language in a single line</span></label>
+        <label class="check only-stacked"><input type="checkbox" name="keepPosition"> <span data-i18n="keepPosition">Keep each language in its place when the other one is missing</span></label>
+        <div class="row only-text">
+          <label class="check"><input type="checkbox" name="separator"> <span data-i18n="separator">Separator</span></label>
+          <input type="text" name="separatorChar" maxlength="3" class="short">
+        </div>
+        <label class="row only-side"><span data-i18n="width">Player width (px)</span>
+          <input type="number" name="width" min="200" max="4000" step="10"></label>
+        <label class="row only-side-ass"><span data-i18n="font">Font</span>
+          <input type="text" name="fontFamily" list="fonts"></label>
+        <datalist id="fonts">
+          <option value="Arial"><option value="Helvetica"><option value="Verdana"><option value="Tahoma">
+          <option value="Trebuchet MS"><option value="Times New Roman"><option value="Georgia"><option value="Courier New">
+        </datalist>
+        <label class="row only-side-ass"><span data-i18n="fontSize">Font size</span>
+          <input type="number" name="fontSize" min="8" max="60"></label>
+        <label class="check only-side"><input type="checkbox" name="hardSpace"> <span data-i18n="hardSpace">Pad with hard spaces (\h)</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="timingTitle">Timing</legend>
+        <label class="col"><span data-i18n="strategy">When both subtitles start or end at slightly different times</span>
+          <select name="strategy">
+            <option value="max" data-i18n="strategyMax">Show them as long as possible</option>
+            <option value="min" data-i18n="strategyMin">Show them only while both are there</option>
+            <option value="top" data-i18n="strategyTop">Use the timing of subtitle 1</option>
+            <option value="bottom" data-i18n="strategyBottom">Use the timing of subtitle 2</option>
+          </select></label>
+        <label class="row"><span data-i18n="persistence">Extend each subtitle (seconds)</span>
+          <input type="number" name="persistence" min="0" max="10" step="0.5"></label>
+        <label class="check"><input type="checkbox" name="progressive"> <span data-i18n="progressive">Extend more the subtitles with more lines</span></label>
+        <label class="row"><span data-i18n="offset1">Delay of subtitle 1 (ms)</span>
+          <input type="number" name="offsetTop" step="100"></label>
+        <label class="row"><span data-i18n="offset2">Delay of subtitle 2 (ms)</span>
+          <input type="number" name="offsetBottom" step="100"></label>
+        <button type="button" id="estimate" class="secondary" data-i18n="estimate">Auto-sync subtitle 2</button>
+        <p class="note" id="estimate-note" hidden></p>
+        <details>
+          <summary data-i18n="advanced">Advanced</summary>
+          <label class="row"><span data-i18n="snap">Join start/end times closer than (ms)</span>
+            <input type="number" name="snap" min="0" max="3000" step="50"></label>
+          <label class="row"><span data-i18n="minDuration">Avoid fragments shorter than (ms)</span>
+            <input type="number" name="minDuration" min="0" max="3000" step="50"></label>
+          <label class="row"><span data-i18n="gap">Gap before the next subtitle (ms)</span>
+            <input type="number" name="gap" min="0" max="1000" step="10"></label>
+        </details>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="outputTitle">Output</legend>
+        <label class="row"><span data-i18n="format">Format</span>
+          <select name="format">
+            <option value="srt">SRT</option>
+            <option value="vtt">WebVTT</option>
+            <option value="ass">ASS</option>
+          </select></label>
+        <label class="row"><span data-i18n="outEncoding">Encoding</span>
+          <select name="outEncoding"></select></label>
+        <label class="check"><input type="checkbox" name="signature"> <span data-i18n="signature">Add a final credit to DualSub</span></label>
+        <button type="button" id="reset" class="link" data-i18n="reset">Restore defaults</button>
+      </fieldset>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p><span data-i18n="privacy">Everything runs in your browser: your files are never uploaded.</span>
+  <span data-i18n="footer">DualSub is free software (GPL-3.0).</span>
+  © <a href="https://bonigarcia.dev/">Boni García</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "dualsub-online",
+  "version": "2.0.0",
+  "description": "DualSub online: merge two subtitles into a dual subtitle, in the browser",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "python3 -m http.server 8080"
+  }
+}

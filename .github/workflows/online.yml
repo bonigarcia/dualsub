@@ -1,0 +1,21 @@
+name: online
+
+on:
+  push:
+    branches: [ master ]
+    paths: [ 'online/**', 'src/test/resources/**', '.github/workflows/online.yml' ]
+  pull_request:
+    branches: [ master ]
+    paths: [ 'online/**', 'src/test/resources/**', '.github/workflows/online.yml' ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Test DualSub online
+        working-directory: online
+        run: npm test
