@@ -16,11 +16,13 @@
  */
 package io.github.bonigarcia.dualsub.gui;
 
+import io.github.bonigarcia.dualsub.mkv.MkvParser;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.util.Arrays;
 
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -35,30 +37,49 @@ import javax.swing.filechooser.FileFilter;
  */
 public class AddFileListener implements ActionListener {
 
-	private JList<File> list;
 	private JFrame frame;
+	private JList<File> leftList;
+	private JList<File> rightList;
+	private boolean left;
 
-	public AddFileListener(JFrame frame, JList<File> list) {
+	/**
+	 * @param frame
+	 *            parent frame
+	 * @param leftList
+	 *            left subtitle list
+	 * @param rightList
+	 *            right subtitle list
+	 * @param left
+	 *            true if this listener adds files to the left list
+	 */
+	public AddFileListener(JFrame frame, JList<File> leftList,
+			JList<File> rightList, boolean left) {
 		this.frame = frame;
-		this.list = list;
+		this.leftList = leftList;
+		this.rightList = rightList;
+		this.left = left;
 	}
 
 	@Override
 	public void actionPerformed(ActionEvent arg0) {
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+		fileChooser.setMultiSelectionEnabled(true);
 
 		fileChooser.setFileFilter(new FileFilter() {
 			public boolean accept(File f) {
 				return f.getName().toLowerCase().endsWith(".srt")
-						|| f.isDirectory();
+						|| MkvParser.isMkv(f) || f.isDirectory();
 			}
 
 			public String getDescription() {
 				return I18N.getHtmlText("AddFileListener.fileChooser.text");
 			}
 		});
-		fileChooser.showOpenDialog(frame);
-		Validator.validateSrt(fileChooser.getSelectedFile(), list);
+		if (fileChooser.showOpenDialog(frame) == JFileChooser.APPROVE_OPTION) {
+			Validator.addFiles(frame,
+					Arrays.asList(fileChooser.getSelectedFiles()), leftList,
+					rightList, left);
+		}
 	}
 }

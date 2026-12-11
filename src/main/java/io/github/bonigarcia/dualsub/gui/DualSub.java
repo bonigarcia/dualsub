@@ -190,8 +190,6 @@ public class DualSub {
 			}
 		});
 		leftSubtitles.setCellRenderer(new FileCellRenderer());
-		leftSubtitles
-				.setTransferHandler(new ListTransferHandler(leftSubtitles));
 		leftSubtitles.setDragEnabled(true);
 		leftSubtitles.setDropMode(javax.swing.DropMode.INSERT);
 		leftSubtitles.setBorder(
@@ -217,8 +215,6 @@ public class DualSub {
 			}
 		});
 		rightSubtitles.setCellRenderer(new FileCellRenderer());
-		rightSubtitles
-				.setTransferHandler(new ListTransferHandler(rightSubtitles));
 		rightSubtitles.setDragEnabled(true);
 		rightSubtitles.setDropMode(javax.swing.DropMode.INSERT);
 		rightSubtitles.setBorder(
@@ -230,6 +226,12 @@ public class DualSub {
 			SrtUtils.setRightColor(rightColor);
 		}
 		rightSubtitlesScroll.setViewportView(rightSubtitles);
+
+		// Drag and drop (SRT and MKV files)
+		leftSubtitles.setTransferHandler(new ListTransferHandler(frame,
+				leftSubtitles, rightSubtitles, true));
+		rightSubtitles.setTransferHandler(new ListTransferHandler(frame,
+				leftSubtitles, rightSubtitles, false));
 
 		// Output folder
 		JButton outputFolderButton = new JButton(
@@ -247,11 +249,13 @@ public class DualSub {
 		outputFolderButton.addActionListener(folderListener);
 
 		// Left buttons
-		leftFileListener = new AddFileListener(frame, leftSubtitles);
+		leftFileListener = new AddFileListener(frame, leftSubtitles,
+				rightSubtitles, true);
 		new LateralButtons(cursor, frame, leftSubtitles, leftFileListener, 16);
 
 		// Right buttons
-		rightFileListener = new AddFileListener(frame, rightSubtitles);
+		rightFileListener = new AddFileListener(frame, leftSubtitles,
+				rightSubtitles, false);
 		new LateralButtons(cursor, frame, rightSubtitles, rightFileListener,
 				673);
 

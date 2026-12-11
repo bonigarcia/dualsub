@@ -61,6 +61,23 @@ public class Srt {
 		this.readSrt(fileName);
 	}
 
+	/**
+	 * Builds a subtitle from entries already in memory (e.g. a subtitle track
+	 * extracted from a MKV file).
+	 *
+	 * @param fileName
+	 *            name used to compute the name of the merged file
+	 * @param subtitles
+	 *            entries, being the key the SRT timing line
+	 * @param charset
+	 *            charset of the original subtitle
+	 */
+	public Srt(String fileName, Map<String, Entry> subtitles, String charset) {
+		this.fileName = fileName;
+		this.subtitles = new TreeMap<String, Entry>(subtitles);
+		this.charset = charset;
+	}
+
 	public Srt(Srt inputSrt, String fromLang, String toLang, String charset,
 			DualSub parent) throws IOException {
 		this.subtitles = new TreeMap<String, Entry>();

@@ -21,7 +21,9 @@ import java.awt.datatransfer.Transferable;
 import java.io.File;
 import java.util.List;
 
+import javax.swing.JFrame;
 import javax.swing.JList;
+import javax.swing.SwingUtilities;
 import javax.swing.TransferHandler;
 
 /**
@@ -34,10 +36,17 @@ public class ListTransferHandler extends TransferHandler {
 
 	private static final long serialVersionUID = 1L;
 
-	private JList<File> list;
+	private JFrame frame;
+	private JList<File> leftList;
+	private JList<File> rightList;
+	private boolean left;
 
-	public ListTransferHandler(JList<File> list) {
-		this.list = list;
+	public ListTransferHandler(JFrame frame, JList<File> leftList,
+			JList<File> rightList, boolean left) {
+		this.frame = frame;
+		this.leftList = leftList;
+		this.rightList = rightList;
+		this.left = left;
 	}
 
 	@Override
@@ -65,9 +74,15 @@ public class ListTransferHandler extends TransferHandler {
 		} catch (Exception e) {
 			return false;
 		}
-		for (File object : data) {
-			Validator.validateSrt(object, list);
-		}
+		final List<File> files = data;
+		// Invoked later so the drag and drop operation ends before showing
+		// the MKV track dialog
+		SwingUtilities.invokeLater(new Runnable() {
+			@Override
+			public void run() {
+				Validator.addFiles(frame, files, leftList, rightList, left);
+			}
+		});
 		return true;
 	}
 }

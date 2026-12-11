@@ -16,6 +16,8 @@
  */
 package io.github.bonigarcia.dualsub.gui;
 
+import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
+
 import java.awt.Component;
 import java.io.File;
 
@@ -42,7 +44,11 @@ public class FileCellRenderer extends DefaultListCellRenderer {
 			JLabel label = (JLabel) component;
 			File f = (File) value;
 			label.setIcon(FileSystemView.getFileSystemView().getSystemIcon(f));
-			label.setText(f.getName());
+			if (f instanceof MkvSubtitleFile) {
+				label.setText(((MkvSubtitleFile) f).getDisplayName());
+			} else {
+				label.setText(f.getName());
+			}
 			label.setToolTipText(f.getAbsolutePath());
 		}
 		return component;

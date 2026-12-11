@@ -24,7 +24,15 @@ import io.github.bonigarcia.dualsub.gui.LangItem;
 import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
 import io.github.bonigarcia.dualsub.util.I18N;
 
+import io.github.bonigarcia.dualsub.mkv.MkvParser;
+import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
+import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
+
 import java.io.File;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.ListModel;
 import javax.swing.SwingWorker;
@@ -107,13 +115,16 @@ public class Worker extends SwingWorker<Integer, String> {
 		for (int i = 0; i < Math.max(leftSrtModel.getSize(),
 				rightSrtModel.getSize()); i++) {
 			try {
-				if (i < leftSrtModel.getSize()) {
-					leftSrt = new Srt(leftSrtModel.getElementAt(i)
-							.getAbsolutePath());
+				File leftFile = i < leftSrtModel.getSize()
+						? leftSrtModel.getElementAt(i) : null;
+				File rightFile = i < rightSrtModel.getSize()
+						? rightSrtModel.getElementAt(i) : null;
+				Srt[] srts = readSubtitles(leftFile, rightFile);
+				if (srts[0] != null) {
+					leftSrt = srts[0];
 				}
-				if (i < rightSrtModel.getSize()) {
-					rightSrt = new Srt(rightSrtModel.getElementAt(i)
-							.getAbsolutePath());
+				if (srts[1] != null) {
+					rightSrt = srts[1];
 				}
 
 				if (translate) {
@@ -168,5 +179,34 @@ public class Worker extends SwingWorker<Integer, String> {
 		}
 
 		return 0;
+	}
+
+	/**
+	 * Reads the left and right subtitles, which can be SRT files or tracks of
+	 * MKV files. When both are tracks of the same MKV, it is read only once.
+	 */
+	static Srt[] readSubtitles(File left, File right) throws IOException {
+		if (left instanceof MkvSubtitleFile && right instanceof MkvSubtitleFile
+				&& left.getAbsoluteFile().equals(right.getAbsoluteFile())) {
+			MkvSubtitleFile leftMkv = (MkvSubtitleFile) left;
+			MkvSubtitleFile rightMkv = (MkvSubtitleFile) right;
+			long leftTrack = leftMkv.getTrack().getNumber();
+			long rightTrack = rightMkv.getTrack().getNumber();
+			Map<Long, List<MkvSubtitle>> subtitles = MkvParser.extract(left,
+					Arrays.asList(leftTrack, rightTrack));
+			return new Srt[] { leftMkv.toSrt(subtitles.get(leftTrack)),
+					rightMkv.toSrt(subtitles.get(rightTrack)) };
+		}
+		return new Srt[] { readSubtitle(left), readSubtitle(right) };
+	}
+
+	private static Srt readSubtitle(File file) throws IOException {
+		if (file == null) {
+			return null;
+		}
+		if (file instanceof MkvSubtitleFile) {
+			return ((MkvSubtitleFile) file).toSrt();
+		}
+		return new Srt(file.getAbsolutePath());
 	}
 }
