@@ -138,11 +138,11 @@ public class DualSub {
 			previous.frame.dispose();
 		}
 		if (splash != null) {
-			splash.setVisible(false);
-			splash.dispose();
+			splash.close(frame);
+		} else {
+			frame.setVisible(true);
+			frame.toFront();
 		}
-		frame.setVisible(true);
-		frame.toFront();
 	}
 
 	static boolean isDarkTheme(Preferences preferences) {
