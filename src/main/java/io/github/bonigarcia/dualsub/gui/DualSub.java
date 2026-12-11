@@ -51,6 +51,7 @@ import javax.swing.border.TitledBorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import io.github.bonigarcia.dualsub.srt.SrtUtils;
@@ -111,7 +112,11 @@ public class DualSub {
 	public DualSub() throws IOException {
 		// Look and feel
 		try {
-			FlatLightLaf.setup();
+			if (isDarkTheme(Preferences.userNodeForPackage(DualSub.class))) {
+				FlatDarkLaf.setup();
+			} else {
+				FlatLightLaf.setup();
+			}
 			// HTML labels do not support baseline alignment
 			PlatformDefaults.setDefaultRowAlignmentBaseline(false);
 			UIManager.put("TitlePane.unifiedBackground", true);
@@ -139,6 +144,14 @@ public class DualSub {
 		menu.addMenu(leftFileListener, rightFileListener, folderListener,
 				mergeButtonListener);
 		showFrame();
+	}
+
+	public static final String THEME_PREFERENCE = "theme";
+	public static final String THEME_LIGHT = "light";
+	public static final String THEME_DARK = "dark";
+
+	public static boolean isDarkTheme(Preferences preferences) {
+		return THEME_DARK.equals(preferences.get(THEME_PREFERENCE, THEME_LIGHT));
 	}
 
 	public void close() {

@@ -33,6 +33,7 @@ import java.util.zip.ZipInputStream;
 import javax.swing.ButtonGroup;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -105,6 +106,22 @@ public class Menu {
 				.getSystemResource("img/join.png")));
 		mergeSubsItem.addActionListener(listeners[3]);
 		subtitleMenu.add(mergeSubsItem);
+
+		subtitleMenu.addSeparator();
+
+		// Theme (light or dark), applied when the application restarts
+		final JCheckBoxMenuItem darkThemeItem = new JCheckBoxMenuItem(
+				I18N.getHtmlText("Menu.darkTheme.text"));
+		darkThemeItem.setSelected(DualSub.isDarkTheme(parent.getPreferences()));
+		darkThemeItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				parent.getPreferences().put(DualSub.THEME_PREFERENCE,
+						darkThemeItem.isSelected() ? DualSub.THEME_DARK
+								: DualSub.THEME_LIGHT);
+				Alert.info(I18N.getHtmlText("LangListener.changes.alert"));
+			}
+		});
+		subtitleMenu.add(darkThemeItem);
 
 		subtitleMenu.addSeparator();
 
