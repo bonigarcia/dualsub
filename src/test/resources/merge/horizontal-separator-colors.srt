@@ -19,13 +19,9 @@
 4
 00:00:20,000 --> 00:00:21,000
 <font color="#ffff00">Only on the left</font>
-|
-<font color="#ffffff"></font>
 
 5
 00:00:30,000 --> 00:00:31,000
-<font color="#ffff00"></font>
-|
 <font color="#ffffff">Solo a la derecha</font>
 
 6

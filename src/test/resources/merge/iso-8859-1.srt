@@ -17,10 +17,8 @@ Primera
 00:00:20,000 --> 00:00:21,000
 Only on the left
 
-
 5
 00:00:30,000 --> 00:00:31,000
-
 Solo a la derecha
 
 6

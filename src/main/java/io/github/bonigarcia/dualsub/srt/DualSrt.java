@@ -415,7 +415,7 @@ public class DualSrt {
 			}
 		}
 
-		String left = "", right = "", time = "";
+		String left, right, time;
 		String separator = SrtUtils.getSeparator().trim().isEmpty() ? SPACE_HTML
 				: SrtUtils.getSeparator();
 		String horizontalSeparator = SrtUtils.EOL
@@ -433,29 +433,38 @@ public class DualSrt {
 					? Math.max(subtitles.get(time)[0].size(),
 							subtitles.get(time)[1].size())
 					: subtitles.get(time)[0].size();
+			Entry[] entries = subtitles.get(time);
 			for (int i = 0; i < limit; i++) {
-				left = i < subtitles.get(time)[0].size()
-						? subtitles.get(time)[0].get(i) : blankLine;
-				if (subtitles.get(time).length > 1) {
-					right = i < subtitles.get(time)[1].size()
-							? subtitles.get(time)[1].get(i) : blankLine;
-				}
-
-				String leftColor = SrtUtils.getParsedLeftColor();
-				if (leftColor != null) {
-					left = String.format(leftColor, left);
-				}
-				String rightColor = SrtUtils.getParsedRightColor();
-				if (rightColor != null) {
-					right = String.format(rightColor, right);
-				}
-
+				String line;
 				if (horizontal) {
-					uCharBuffer = CharBuffer.wrap(
-							left + horizontalSeparator + right + SrtUtils.EOL);
+					// Each subtitle in its own line, skipping the empty ones
+					List<String> parts = new LinkedList<String>();
+					if (i < entries[0].size()
+							&& !entries[0].get(i).isEmpty()) {
+						parts.add(String.format(SrtUtils.getParsedLeftColor(),
+								entries[0].get(i)));
+					}
+					if (entries.length > 1 && i < entries[1].size()
+							&& !entries[1].get(i).isEmpty()) {
+						parts.add(String.format(SrtUtils.getParsedRightColor(),
+								entries[1].get(i)));
+					}
+					line = String.join(horizontalSeparator, parts);
 				} else {
-					uCharBuffer = CharBuffer.wrap(left + right + SrtUtils.EOL);
+					left = i < entries[0].size() ? entries[0].get(i)
+							: blankLine;
+					line = String.format(SrtUtils.getParsedLeftColor(), left);
+					if (entries.length > 1) {
+						right = i < entries[1].size() ? entries[1].get(i)
+								: blankLine;
+						line += String.format(SrtUtils.getParsedRightColor(),
+								right);
+					}
 				}
+				if (line.isEmpty()) {
+					continue;
+				}
+				uCharBuffer = CharBuffer.wrap(line + SrtUtils.EOL);
 				byteBuffer = encoder.encode(uCharBuffer);
 
 				log.debug(new String(byteBuffer.array(),

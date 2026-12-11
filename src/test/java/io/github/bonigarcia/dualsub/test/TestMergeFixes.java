@@ -161,4 +161,16 @@ public class TestMergeFixes {
 				fileName);
 	}
 
+	@Test
+	public void testHorizontalWithSubtitleOnlyInOneSide() throws Exception {
+		// An empty line would end the SRT entry before its text
+		init(true, true);
+		List<String> lines = merge(merger(false, false, 0, false, true),
+				srt("left.srt", "1\n00:00:01,000 --> 00:00:02,000\nLeft\n"),
+				srt("right.srt", "1\n00:00:05,000 --> 00:00:06,000\nRight\n"));
+		assertEquals(Arrays.asList("1", "00:00:01,000 --> 00:00:02,000",
+				"Left", "", "2", "00:00:05,000 --> 00:00:06,000", "Right", ""),
+				lines.subList(0, 8));
+	}
+
 }
