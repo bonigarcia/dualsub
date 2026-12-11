@@ -22,6 +22,28 @@ A picture is worth a thousand words:
 ![][screenshot]
 
 
+Usage
+-----
+
+DualSub has a graphical interface. Add the subtitles for the top and the bottom of the screen (SRT or WebVTT files, or MKV videos), choose the options (player, timing, output, and translation), and press *Merge*. The result is always an SRT file. Some highlights of version 2.0.0:
+
+* Input subtitles in **SRT** or **WebVTT** format, or the subtitle tracks of an **MKV** video.
+* Delay (or advance) each subtitle separately, when they are not synchronized with the video.
+* Optionally, write the font and the size of each subtitle in the output (for instance, a smaller size for the subtitle of the bottom).
+* Light and dark themes, and a resizable window that looks sharp on HiDPI screens.
+
+DualSub also has a **command line interface**, used when it is started with arguments:
+
+```
+java -jar dualsub.jar movie.en.srt movie.es.srt
+java -jar dualsub.jar --layout vertical --sync max -o out.srt movie.en.vtt movie.es.vtt
+java -jar dualsub.jar --list-tracks movie.mkv
+java -jar dualsub.jar --top-track 3 --bottom-track 4 movie.mkv movie.mkv
+java -jar dualsub.jar --translate en:es --provider deepl --key <key> movie.en.srt
+```
+
+Run `java -jar dualsub.jar --help` to see all the options (output charset, colors, fonts, delays, persistence, and translation, among others).
+
 Source
 ------
 

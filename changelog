@@ -1,3 +1,21 @@
+dualsub (2.0.0) stable; urgency=low
+
+  * DualSub 2.0.0 release:
+  + Java 21, updated dependencies, JUnit 6 tests, and builds with GitHub Actions
+  + Native installers (DEB, MSI, DMG) and a portable ZIP for Windows built with jpackage
+  + New look with FlatLaf (light and dark themes), resizable window, and HiDPI support (GitHub issue #15)
+  + Input subtitles from MKV videos, choosing the subtitle tracks
+  + Input subtitles in WebVTT format (GitHub issue #24)
+  + Delay or advance each subtitle before merging (GitHub issue #20)
+  + Optional font face and size of each subtitle in the output (GitHub issues #8 and #28)
+  + Command line interface (GitHub issue #23)
+  + Translation with DeepL or LibreTranslate, replacing Google Translate
+  + More robust SRT parser: BOM, empty entries, numeric texts, and other timing formats (GitHub issues #12, #16, and #18)
+  + Better name for merged files (GitHub issue #29)
+  + Merged and translated files always use the SRT extension
+
+ -- Boni Garcia <boni.gg@gmail.com>
+
 dualsub (1.2.0) precise; urgency=low
 
   * DualSub 1.2.0 release:
