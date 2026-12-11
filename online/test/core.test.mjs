@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSrt, parseVtt, parseAss, parseSubtitles } from '../js/core/parse.js';
-import { merge, estimateOffset, mergeStats, applyPersistence } from '../js/core/merge.js';
+import { merge, estimateOffset, mergeStats, extendSegments } from '../js/core/merge.js';
 import { detectEncoding, decode, encode } from '../js/core/encoding.js';
 import {
   layout, write, writeVtt, writeAss, mergedFileName, formatTime, DEFAULT_FORMAT_OPTIONS,
@@ -79,25 +79,74 @@ test('identical timings give one bilingual segment per cue', () => {
 test('snap strategies choose the start of the segment', () => {
   const start = (strategy) => merge(TOP, BOTTOM, { ...NO_PERSISTENCE, strategy })
     .find((s) => s.top.includes('Two')).start;
+  assert.equal(start('auto'), 3800);
   assert.equal(start('max'), 3800);
   assert.equal(start('min'), 4000);
   assert.equal(start('top'), 4000);
   assert.equal(start('bottom'), 3800);
 });
 
-test('short segments are absorbed by a neighbor sharing a cue', () => {
+test('one cue in a language and two in the other are never piled up', () => {
   const segs = merge(TOP, BOTTOM, NO_PERSISTENCE);
   assert.deepEqual(segs.map((s) => [s.start, s.end, s.top.join('|'), s.bottom.join('|')]), [
     [1000, 2000, 'One', 'Uno'],
-    [3800, 7000, 'Two|Three', 'Dos y tres'],
-    [7000, 8000, 'Three', ''],
+    [3800, 6500, 'Two', 'Dos y tres'],
+    [6500, 8000, 'Three', 'Dos y tres'],
     [9000, 10000, '', 'Entre medias'],
     [12000, 13000, 'Four', 'Cuatro'],
   ]);
 });
 
-test('without snap nor absorption it is a plain event sweep', () => {
-  const segs = merge(TOP, BOTTOM, { ...NO_PERSISTENCE, snap: 0, minDuration: 0 });
+test('sentences timed differently in each language are not piled up', () => {
+  const top = parseSrt(srt(
+    [34666, 36200, 'Cariño, ¿qué haces?'], [36300, 38400, 'Busco el aloe yodado.'],
+    [38500, 40100, 'No está aquí.'], [40200, 43000, 'Ya, porque ese no es su sitio.'],
+    [43916, 46500, '¿Esperas 12 segundos y te lo busco?'], [46700, 48900, 'Doce segundos es muy específico.'],
+  ));
+  const bottom = parseSrt(srt(
+    [34900, 38000, 'Babe, what are you doing?\nI\'m looking for the aloe iodine.'],
+    [38900, 42800, 'It\'s not here.\nYeah, because that\'s not where it is.'],
+    [44300, 47300, 'Babe, c-can you give me 12 seconds,\nand I will come and get it for you?'],
+    [47400, 49438, 'Twelve seconds is specific.'],
+  ));
+  const segs = merge(top, bottom);
+  assert.ok(segs.every((s) => s.top.length <= 1 && s.bottom.length <= 1));
+  assert.ok(segs.every((s, i) => i === 0 || segs[i - 1].end <= s.start));
+  // Every sentence is shown, next to its translation
+  for (const c of top) {
+    assert.ok(segs.some((s) => s.top[0] === c.text && s.bottom.length === 1), c.text);
+  }
+  for (const c of bottom) {
+    assert.ok(segs.some((s) => s.bottom[0] === c.text && s.top.length === 1), c.text);
+  }
+});
+
+test('contiguous cues split differently in each language pair one to one', () => {
+  // Same structure as a real pair: one track is contiguous (end = next start - 1)
+  const top = parseSrt(srt(
+    [16124, 18625, 'PLANET 9'], [34666, 35875, 'A1'], [35958, 37666, 'A2'], [38625, 39625, 'A3'],
+    [39708, 41583, 'A4'], [43916, 46833, 'A5'], [46916, 48583, 'A6'], [49458, 51125, 'A7'],
+  ));
+  const bottom = parseSrt(srt(
+    [34583, 35874, 'B1'], [35875, 37624, 'B2'], [37625, 39374, 'B3'], [39375, 41540, 'B4'],
+    [43750, 45499, 'B5a'], [45500, 46832, 'B5b'], [46833, 48750, 'B6'], [49500, 51125, 'B7'],
+  ));
+  assert.deepEqual(merge(top, bottom).map((s) => `${s.top.join('|')}/${s.bottom.join('|')}`),
+    ['PLANET 9/', 'A1/B1', 'A2/B2', 'A3/B3', 'A4/B4', 'A5/B5a', 'A5/B5b', 'A6/B6', 'A7/B7']);
+});
+
+test('a missing translation is held while its sentence is still there', () => {
+  const top = parseSrt(srt([0, 4000, 'A long sentence']));
+  const bottom = parseSrt(srt([0, 2500, 'Una frase larga'], [6000, 7000, 'Otra']));
+  assert.deepEqual(merge(top, bottom, NO_PERSISTENCE).map((s) => [s.start, s.end, s.bottom.join('|')]),
+    [[0, 4000, 'Una frase larga'], [6000, 7000, 'Otra']]);
+  const far = parseSrt(srt([0, 1000, 'Una frase larga'], [6000, 7000, 'Otra']));
+  assert.deepEqual(merge(top, far, { ...NO_PERSISTENCE, maxHold: 2000 }).map((s) => [s.start, s.end, s.bottom.join('|')]),
+    [[0, 1000, 'Una frase larga'], [1000, 4000, ''], [6000, 7000, 'Otra']]);
+});
+
+test('without snap, absorption nor fill it is a plain event sweep', () => {
+  const segs = merge(TOP, BOTTOM, { ...NO_PERSISTENCE, snap: 0, minDuration: 0, maxHold: 0 });
   assert.deepEqual(segs.slice(1, 5).map((s) => [s.start, s.end]),
     [[3800, 4000], [4000, 6000], [6000, 6500], [6500, 7000]]);
 });
@@ -114,11 +163,11 @@ test('an empty track gives the other one as it is', () => {
   assert.ok(segs.every((s) => s.top.length === 0 && s.bottom.length === 1));
 });
 
-test('persistence extends cues but never shortens them', () => {
-  const cues = parseSrt(srt([0, 1000, 'a'], [1500, 5000, 'b\nc'], [2000, 3000, 'overlap'], [9000, 9500, 'd']))
-    .map((c, i) => ({ ...c, index: i }));
-  const out = applyPersistence(cues, 1000, true, 20);
-  assert.deepEqual(out.map((c) => c.end), [1480, 5000, 4000, 10500]);
+test('persistence extends segments but never shortens them', () => {
+  const seg = (start, end, text) => ({ start, end, top: [{ text }], bottom: [] });
+  const out = extendSegments([seg(0, 1000, 'a'), seg(1500, 2000, 'b\nc'), seg(2000, 3000, 'd'),
+    seg(9000, 9500, 'e')], 1000, true, 20);
+  assert.deepEqual(out.map((s) => s.end), [1480, 2000, 4000, 10500]);
 });
 
 test('offsets move the tracks and can be estimated', async () => {
@@ -137,12 +186,24 @@ test('offsets move the tracks and can be estimated', async () => {
 test('real subtitles timed independently have no micro segments', async () => {
   const top = await load('Django Unchained (English).srt');
   const bottom = await load('Django Unchained (Spanish).srt');
-  const pure = mergeStats(merge(top, bottom, { snap: 0, minDuration: 0, persistence: 0 }));
+  const pure = mergeStats(merge(top, bottom, { snap: 0, minDuration: 0, maxHold: 0, persistence: 0 }));
   const smart = mergeStats(merge(top, bottom));
   assert.ok(pure.short > 3000, `pure sweep: ${pure.short}`);
   assert.equal(smart.short, 0);
   assert.ok(smart.bilingual > 0.9);
   assert.ok(smart.segments < pure.segments / 2);
+});
+
+test('real subtitles timed independently are never piled up', async () => {
+  for (const name of ['Django Unchained', 'Game of Thrones 1x01 - Winter Is Coming', 'Exceptions']) {
+    const top = await load(`${name} (English).srt`);
+    const bottom = await load(`${name} (Spanish).srt`);
+    for (const strategy of ['auto', 'top', 'bottom', 'min']) {
+      const segs = merge(top, bottom, { strategy });
+      const piled = segs.filter((s) => s.top.length > 1 || s.bottom.length > 1);
+      assert.equal(piled.length, 0, `${name} ${strategy}: ${JSON.stringify(piled[0])}`);
+    }
+  }
 });
 
 // ---------------------------------------------------------------- encoding

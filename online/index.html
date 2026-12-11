@@ -149,13 +149,6 @@
 
       <fieldset>
         <legend data-i18n="timingTitle">Timing</legend>
-        <label class="col"><span data-i18n="strategy">When both subtitles start or end at slightly different times</span>
-          <select name="strategy">
-            <option value="max" data-i18n="strategyMax">Show them as long as possible</option>
-            <option value="min" data-i18n="strategyMin">Show them only while both are there</option>
-            <option value="top" data-i18n="strategyTop">Use the timing of subtitle 1</option>
-            <option value="bottom" data-i18n="strategyBottom">Use the timing of subtitle 2</option>
-          </select></label>
         <label class="row"><span data-i18n="persistence">Extend each subtitle (seconds)</span>
           <input type="number" name="persistence" min="0" max="10" step="0.5"></label>
         <label class="check"><input type="checkbox" name="progressive"> <span data-i18n="progressive">Extend more the subtitles with more lines</span></label>
@@ -167,6 +160,14 @@
         <p class="note" id="estimate-note" hidden></p>
         <details>
           <summary data-i18n="advanced">Advanced</summary>
+          <label class="col"><span data-i18n="strategy">When both subtitles start or end at slightly different times</span>
+            <select name="strategy">
+              <option value="auto" data-i18n="strategyAuto">Automatic (recommended)</option>
+              <option value="max" data-i18n="strategyMax">Show them as long as possible</option>
+              <option value="min" data-i18n="strategyMin">Show them only while both are there</option>
+              <option value="top" data-i18n="strategyTop">Use the timing of subtitle 1</option>
+              <option value="bottom" data-i18n="strategyBottom">Use the timing of subtitle 2</option>
+            </select></label>
           <label class="row"><span data-i18n="snap">Join start/end times closer than (ms)</span>
             <input type="number" name="snap" min="0" max="3000" step="50"></label>
           <label class="row"><span data-i18n="minDuration">Avoid fragments shorter than (ms)</span>

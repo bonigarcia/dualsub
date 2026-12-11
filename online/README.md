@@ -15,16 +15,17 @@ Features
 Merge algorithm
 ---------------
 
-`js/core/merge.js` implements the "sweep with boundary snapping" algorithm:
+`js/core/merge.js` implements the merge algorithm, which is the same as the one of the desktop application (`Synchronizer.java`). Every segment of the output shows only the cues that are on screen at that moment, so sentences are never piled up, even when each subtitle splits the sentences in a different way:
 
 1. Normalize each track (offset, integer ms, sort, ids for every cue: cues are never compared by text).
-2. Persistence: extend each cue up to `min(end + P, next start - gap)` of the same track, never shortening it.
-3. Snap: starts (and ends) of both tracks closer than `snap` ms (500 by default) are set to a single value, chosen by the strategy: timing of subtitle 1, of subtitle 2, maximum (earliest start, latest end) or minimum.
-4. Event sweep: the timeline is split at every boundary, keeping the cues active in each language.
-5. Absorption: a segment shorter than `minDuration` (700 ms by default) is joined to a contiguous neighbor that shares a cue with it.
-6. Contiguous segments with the same text are joined.
+2. Snap: starts (and ends) of both tracks closer than `snap` ms (500 by default) are set to a single value. The automatic strategy uses the earliest start and the latest end; the advanced options also allow the timing of subtitle 1, of subtitle 2, or the minimum.
+3. Event sweep: the timeline is split at every boundary, keeping the cues active in each language.
+4. Absorption: a segment shorter than `minDuration` (700 ms by default) whose cues are also shown in other segments is removed, and its time goes to a contiguous neighbor that shares a cue with it (the next one if a cue starts in it, so that it is not delayed). The content of the neighbor does not change.
+5. Fill: when a segment lacks one language, the cue of a contiguous neighbor is kept (or shown earlier) if it overlaps at least a quarter of the cue of the other language (it is its translation), for up to `maxHold` ms (2 s by default).
+6. Contiguous segments with the same text are joined, and short segments are absorbed again.
+7. Persistence: each segment is extended up to `persistence` ms (per line if progressive), never reaching the next one.
 
-With subtitles that share the same timing, the result is the same as the desktop application (`test/parity.test.mjs` checks the output against the expected files of the Java tests). With subtitles timed independently, it avoids the flood of tiny segments of a plain sweep (for the Django Unchained pair of the tests: 2,344 segments and none shorter than 300 ms, instead of 6,380 and 3,317).
+With subtitles that share the same timing, the result is the same as the desktop application (`test/parity.test.mjs` checks the output against the expected files of the Java tests). With subtitles timed independently (the Django Unchained pair of the tests), the output has 2,199 segments, none of them with more than one cue per language, instead of the 6,380 segments of a plain sweep (3,317 shorter than 300 ms).
 
 Development
 -----------

@@ -10,29 +10,37 @@
 /**
  * Merge of two subtitle tracks ("top" and "bottom") into a list of segments.
  *
- * Algorithm (sweep with boundary snapping):
+ * Every segment shows at most the cues that are really on screen at that
+ * moment in each language, so sentences are never piled up. Algorithm:
  *   1. Normalize each track: offset, integer ms, sort, drop empty cues and
  *      give each cue an id (cues are never compared by text).
- *   2. Persistence: extend each cue up to min(end + P, next start - gap) of
- *      the same track (never shortening it).
- *   3. Snap: starts (and ends) of both tracks closer than `snap` ms are set
- *      to a single value, chosen by the strategy (top, bottom, max, min).
- *   4. Sweep: split the timeline at every boundary, keeping the cues active
+ *   2. Snap: starts (and ends) of both tracks closer than `snap` ms are set
+ *      to a single value (by default the earliest start and the latest end).
+ *   3. Sweep: split the timeline at every boundary, keeping the cues active
  *      in each language.
- *   5. Absorb: a segment shorter than `minDuration` is joined to a contiguous
- *      neighbor sharing a cue with it.
- *   6. Coalesce contiguous segments showing the same text.
+ *   4. Absorb: a segment shorter than `minDuration` whose cues are shown in
+ *      other segments too is removed, and its time goes to a contiguous
+ *      neighbor sharing a cue (the next one if a cue starts in it, so that
+ *      no cue is delayed). The content of the neighbor does not change.
+ *   5. Fill: when a segment lacks one language, the cue of a contiguous
+ *      neighbor in that language is kept (or shown earlier) if it overlaps
+ *      at least a quarter of the cue of the segment in the other language,
+ *      i.e., if it is its translation, for up to `maxHold` ms (0 = disabled).
+ *   6. Coalesce contiguous segments showing the same cues, and absorb again.
+ *   7. Persistence: extend each segment up to `persistence` ms, never
+ *      reaching the next one.
  */
 
-export const STRATEGIES = ['top', 'bottom', 'max', 'min'];
+export const STRATEGIES = ['auto', 'top', 'bottom', 'max', 'min'];
 
 export const DEFAULT_MERGE_OPTIONS = Object.freeze({
-  strategy: 'max', // which boundary wins when snapping (desync mode)
+  strategy: 'auto', // which boundary wins when snapping ('auto' = 'max')
   snap: 500, // ms: boundaries of both tracks closer than this are snapped
-  minDuration: 700, // ms: shorter segments are absorbed by a neighbor
-  persistence: 1000, // ms: extension of each cue (0 = disabled)
+  minDuration: 700, // ms: shorter segments are removed when possible
+  persistence: 1000, // ms: extension of each segment (0 = disabled)
   progressive: true, // persistence multiplied by the number of lines
-  gap: 20, // ms: minimum gap kept before the next cue of the same track
+  maxHold: 2000, // ms: a cue can be held (or shown early) next to its translation
+  gap: 20, // ms: minimum gap kept before the next segment when extending
   offsetTop: 0, // ms added to the top track
   offsetBottom: 0, // ms added to the bottom track
 });
@@ -48,24 +56,6 @@ function normalize(cues, offset, track) {
     .map((c) => ({ ...c, start: Math.max(0, c.start) }))
     .sort((a, b) => a.start - b.start || a.end - b.end)
     .map((c, i) => ({ ...c, id: `${track}${i}`, track, index: i }));
-}
-
-/** Extends every cue (never shortening it), keeping `gap` to the next one. */
-export function applyPersistence(cues, persistence, progressive, gap) {
-  if (!persistence || persistence <= 0) {
-    return cues;
-  }
-  return cues.map((c, i) => {
-    const lines = progressive ? c.text.split('\n').length : 1;
-    let end = c.end + persistence * lines;
-    for (let j = i + 1; j < cues.length; j++) {
-      if (cues[j].start > c.start) {
-        end = Math.min(end, cues[j].start - gap);
-        break;
-      }
-    }
-    return { ...c, end: Math.max(c.end, end) };
-  });
 }
 
 /**
@@ -175,53 +165,140 @@ function sortCues(cues) {
   return cues.sort((a, b) => a.index - b.index);
 }
 
-function union(a, b) {
-  const map = new Map();
-  for (const c of [...a, ...b]) {
-    map.set(c.id, c);
-  }
-  return sortCues([...map.values()]);
+function cuesOf(segment) {
+  return [...segment.top, ...segment.bottom];
 }
 
-function shares(a, b) {
-  const ids = new Set([...a.top, ...a.bottom].map((c) => c.id));
-  return [...b.top, ...b.bottom].some((c) => ids.has(c.id));
+function sharedCount(a, b) {
+  const ids = new Set(cuesOf(a).map((c) => c.id));
+  return cuesOf(b).filter((c) => ids.has(c.id)).length;
 }
 
-/** Joins every segment shorter than `minDuration` to a neighbor sharing a cue. */
+/**
+ * Removes the segments shorter than `minDuration` whose cues are shown in
+ * other segments too. The time of a removed segment goes to a contiguous
+ * neighbor sharing a cue with it: the next one when a cue starts in the
+ * removed segment (so that it is not delayed), otherwise the previous one.
+ * The content of the neighbor never changes, so cues are never piled up.
+ */
 export function absorb(segments, minDuration) {
   if (!minDuration || minDuration <= 0) {
     return segments;
   }
   const segs = segments.map((s) => ({ ...s }));
-  let i = 0;
-  while (i < segs.length) {
+  const count = new Map();
+  for (const c of segs.flatMap(cuesOf)) {
+    count.set(c.id, (count.get(c.id) || 0) + 1);
+  }
+  const duration = (i) => segs[i].end - segs[i].start;
+  const order = segs.map((s, i) => i).sort((a, b) => duration(a) - duration(b) || a - b);
+  const removed = new Set();
+  for (const i of order) {
     const s = segs[i];
-    if (s.end - s.start >= minDuration) {
-      i++;
+    if (duration(i) >= minDuration) {
+      break;
+    }
+    const cues = cuesOf(s);
+    if (cues.some((c) => count.get(c.id) < 2)) {
+      continue; // it is the only segment of a cue
+    }
+    let prev = i - 1;
+    while (removed.has(prev)) prev--;
+    let next = i + 1;
+    while (removed.has(next)) next++;
+    const contiguous = (j) => segs[j]
+      && (segs[j].end === s.start || segs[j].start === s.end) && sharedCount(segs[j], s) > 0;
+    const prevOk = contiguous(prev);
+    const nextOk = contiguous(next);
+    if (!prevOk && !nextOk) {
       continue;
     }
-    const candidates = [i - 1, i + 1].filter((j) => {
-      const n = segs[j];
-      return n && (n.end === s.start || n.start === s.end) && shares(n, s);
-    });
-    if (candidates.length === 0) {
-      i++;
-      continue;
+    const nextIds = nextOk ? new Set(cuesOf(segs[next]).map((c) => c.id)) : new Set();
+    const starts = cues.some((c) => c.start >= s.start && nextIds.has(c.id));
+    let j;
+    if (!prevOk || starts) {
+      j = next;
+    } else if (!nextOk) {
+      j = prev;
+    } else {
+      j = sharedCount(segs[next], s) > sharedCount(segs[prev], s) ? next : prev;
     }
-    const j = candidates.reduce((best, k) =>
-      (segs[k].end - segs[k].start > segs[best].end - segs[best].start ? k : best));
-    const n = segs[j];
-    segs[j] = {
-      start: Math.min(n.start, s.start),
-      end: Math.max(n.end, s.end),
-      top: union(n.top, s.top),
-      bottom: union(n.bottom, s.bottom),
-    };
-    segs.splice(i, 1);
-    i = Math.max(0, Math.min(i, j) - 1);
+    if (j < i) {
+      segs[j].end = s.end;
+    } else {
+      segs[j].start = s.start;
+    }
+    for (const c of cues) {
+      count.set(c.id, count.get(c.id) - 1);
+    }
+    removed.add(i);
+  }
+  return segs.filter((s, i) => !removed.has(i));
+}
+
+// Minimum overlap (relative to the shorter cue) of two cues in different
+// languages to consider that one is the translation of the other
+const MIN_OVERLAP = 0.25;
+
+function overlapRatio(a, b) {
+  const overlap = Math.min(a.end, b.end) - Math.max(a.start, b.start);
+  return overlap / Math.min(a.end - a.start, b.end - b.start);
+}
+
+/**
+ * When a segment lacks one language, keeps the cue of a contiguous neighbor
+ * in that language if it overlaps the cue of the segment in the other
+ * language for at least a quarter of the shorter one (so they are
+ * translations of each other). A cue is held
+ * after its end, or shown before its start, for up to `maxHold` ms.
+ */
+export function fill(segments, maxHold) {
+  if (!maxHold || maxHold <= 0) {
+    return segments;
+  }
+  const segs = segments.map((s) => ({ ...s }));
+  for (const lang of ['top', 'bottom']) {
+    const other = lang === 'top' ? 'bottom' : 'top';
+    const translates = (n, s) => s[other].length > 0
+      && n[lang].some((c) => s[other].some((d) => overlapRatio(c, d) >= MIN_OVERLAP));
+    // Forward pass (hold the previous cue), then backward (show the next one)
+    for (const forward of [true, false]) {
+      for (let k = 0; k < segs.length; k++) {
+        const i = forward ? k : segs.length - 1 - k;
+        const s = segs[i];
+        const n = segs[forward ? i - 1 : i + 1];
+        if (s[lang].length > 0 || !n || n[lang].length === 0
+            || !(n.end === s.start || n.start === s.end) || !translates(n, s)) {
+          continue;
+        }
+        const held = forward
+          ? s.end - Math.max(...n[lang].map((c) => c.end))
+          : Math.min(...n[lang].map((c) => c.start)) - s.start;
+        if (held <= maxHold) {
+          s[lang] = n[lang];
+        }
+      }
+    }
   }
   return segs;
+}
+
+/**
+ * Extends every segment up to `persistence` ms (multiplied by its number of
+ * lines if `progressive`), keeping `gap` before the next one and never
+ * shortening it.
+ */
+export function extendSegments(segments, persistence, progressive, gap) {
+  if (!persistence || persistence <= 0) {
+    return segments;
+  }
+  return segments.map((s, i) => {
+    const lines = (cues) => cues.reduce((n, c) => n + c.text.split('\n').length, 0);
+    const factor = progressive ? Math.max(1, lines(s.top), lines(s.bottom)) : 1;
+    const next = segments[i + 1];
+    const limit = next ? next.start - gap : Infinity;
+    return { ...s, end: Math.max(s.end, Math.min(s.end + persistence * factor, limit)) };
+  });
 }
 
 function textOf(cues) {
@@ -249,13 +326,12 @@ export function coalesce(segments) {
  */
 export function merge(topCues, bottomCues, options = {}) {
   const o = { ...DEFAULT_MERGE_OPTIONS, ...options };
-  let top = normalize(topCues, o.offsetTop, 't');
-  let bottom = normalize(bottomCues, o.offsetBottom, 'b');
-  top = applyPersistence(top, o.persistence, o.progressive, o.gap);
-  bottom = applyPersistence(bottom, o.persistence, o.progressive, o.gap);
+  const top = normalize(topCues, o.offsetTop, 't');
+  const bottom = normalize(bottomCues, o.offsetBottom, 'b');
   snapBoundaries(top, bottom, 'start', o.snap, o.strategy);
   snapBoundaries(top, bottom, 'end', o.snap, o.strategy);
-  const segments = coalesce(absorb(sweep(top, bottom), o.minDuration));
+  const first = coalesce(fill(absorb(sweep(top, bottom), o.minDuration), o.maxHold));
+  const segments = extendSegments(coalesce(absorb(first, o.minDuration)), o.persistence, o.progressive, o.gap);
   return segments.map((s) => ({
     start: s.start,
     end: s.end,
