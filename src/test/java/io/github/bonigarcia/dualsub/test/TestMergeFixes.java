@@ -1,0 +1,121 @@
+/*
+ * (C) Copyright 2026 Boni Garcia (https://bonigarcia.dev/)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package io.github.bonigarcia.dualsub.test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Properties;
+import java.util.stream.Collectors;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.srt.Merger;
+import io.github.bonigarcia.dualsub.srt.Srt;
+import io.github.bonigarcia.dualsub.srt.SrtUtils;
+import io.github.bonigarcia.dualsub.util.I18N;
+
+/**
+ * Regression tests of bugs in the merge of subtitles.
+ *
+ * @author Boni Garcia
+ * @since 2.0.0
+ */
+public class TestMergeFixes {
+
+	@TempDir
+	Path tempDir;
+
+	private Properties properties;
+	private Locale defaultLocale;
+
+	@BeforeEach
+	public void setup() throws IOException {
+		properties = new Properties();
+		try (InputStream inputStream = Thread.currentThread()
+				.getContextClassLoader()
+				.getResourceAsStream("dualsub.properties")) {
+			properties.load(inputStream);
+		}
+		defaultLocale = I18N.getLocale();
+		I18N.setLocale(Locale.ENGLISH);
+		SrtUtils.setLeftColor(null);
+		SrtUtils.setRightColor(null);
+	}
+
+	@AfterEach
+	public void teardown() {
+		I18N.setLocale(defaultLocale);
+	}
+
+	private void init(boolean separator, boolean horizontal) {
+		// 10 px per character, 260 px of half width
+		SrtUtils.init("600", text -> text.length() * 10, true, separator, "|",
+				40, horizontal, null, null);
+	}
+
+	private Srt srt(String name, String content) throws IOException {
+		Path file = tempDir.resolve(name);
+		Files.write(file, content.getBytes(StandardCharsets.UTF_8));
+		return new Srt(file.toString());
+	}
+
+	private Merger merger(boolean extend, boolean progressive, int desync,
+			boolean translate, boolean merge) {
+		return new Merger(tempDir.toString(), extend, 1, progressive,
+				properties, "UTF-8", desync, translate, merge);
+	}
+
+	private List<String> merge(Merger merger, Srt left, Srt right)
+			throws Exception {
+		DualSrt dualSrt = merger.mergeSubs(left, right);
+		Path output = tempDir.resolve("output.srt");
+		dualSrt.writeSrt(output.toString(), "UTF-8", merger.isTranslate(),
+				merger.isMerge());
+		return Arrays.asList(new String(Files.readAllBytes(output),
+				StandardCharsets.UTF_8).split("\r\n", -1));
+	}
+
+	@Test
+	public void testLongWordIsNotTruncated() throws Exception {
+		init(false, false);
+		String word = "Supercalifragilisticexpialidocious";
+		List<String> lines = merge(merger(false, false, 0, false, true),
+				srt("left.srt", "1\n00:00:01,000 --> 00:00:02,000\n" + word
+						+ "\n"),
+				srt("right.srt", "1\n00:00:01,000 --> 00:00:02,000\nHola\n"));
+		String left = lines.subList(2, lines.indexOf("")).stream()
+				.map(line -> line.substring(0, 30).trim())
+				.collect(Collectors.joining());
+		assertEquals(word, left);
+		assertTrue(lines.get(2).contains("Hola"),
+				"The first line should not be empty: " + lines);
+	}
+
+}

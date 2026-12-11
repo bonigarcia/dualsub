@@ -162,8 +162,8 @@ public class DualSrt {
 
 		String newLine = "";
 		for (int i = 0; i < ensuredArray.size(); i++) {
-			if (SrtUtils.getWidth(newLine + ensuredArray.get(i)) < SrtUtils
-					.getHalfWidth()) {
+			if (newLine.isEmpty() || SrtUtils.getWidth(
+					newLine + ensuredArray.get(i)) < SrtUtils.getHalfWidth()) {
 				newLine += ensuredArray.get(i) + SrtUtils.getSpace();
 			} else {
 				newEntry.add(convertLine(newLine.trim()));
@@ -192,7 +192,8 @@ public class DualSrt {
 	}
 
 	/**
-	 * Ensures that each word in the arrays in no longer than MAXWIDTH
+	 * Ensures that no word is wider than half of the screen, splitting the
+	 * words that are too wide in several pieces.
 	 * 
 	 * @param words
 	 * @return
@@ -200,13 +201,17 @@ public class DualSrt {
 	private List<String> ensureArray(String[] words) {
 		List<String> ensured = new LinkedList<String>();
 		for (String s : words) {
-			if (SrtUtils.getWidth(s) <= SrtUtils.getHalfWidth()) {
-				ensured.add(s);
-			} else {
-				int sLength = s.length();
-				ensured.add(s.substring(0, sLength / 2));
-				ensured.add(s.substring(sLength / 2, sLength / 2));
+			while (s.length() > 1
+					&& SrtUtils.getWidth(s) > SrtUtils.getHalfWidth()) {
+				int end = s.length() - 1;
+				while (end > 1 && SrtUtils.getWidth(s.substring(0, end)) > SrtUtils
+						.getHalfWidth()) {
+					end--;
+				}
+				ensured.add(s.substring(0, end));
+				s = s.substring(end);
 			}
+			ensured.add(s);
 		}
 		return ensured;
 	}
