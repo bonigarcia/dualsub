@@ -14,19 +14,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package io.github.bonigarcia.dualsub.srt;
-
-import io.github.bonigarcia.dualsub.gui.Alert;
-import io.github.bonigarcia.dualsub.gui.CharsetItem;
-import io.github.bonigarcia.dualsub.gui.DualSub;
-import io.github.bonigarcia.dualsub.gui.ExceptionDialog;
-import io.github.bonigarcia.dualsub.gui.LangItem;
-import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
-import io.github.bonigarcia.dualsub.util.I18N;
+package io.github.bonigarcia.dualsub.gui;
 
 import io.github.bonigarcia.dualsub.mkv.MkvParser;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
+import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.srt.Merger;
+import io.github.bonigarcia.dualsub.srt.Srt;
+import io.github.bonigarcia.dualsub.srt.SrtUtils;
+import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
+import io.github.bonigarcia.dualsub.translate.TranslationService;
+import io.github.bonigarcia.dualsub.translate.Translator;
+import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
 import java.io.IOException;
@@ -132,15 +132,20 @@ public class Worker extends SwingWorker<Integer, String> {
 							.getFromComboBox().getSelectedItem()).getId();
 					String toLang = ((LangItem) parent.getPanelTranslation()
 							.getToComboBox().getSelectedItem()).getId();
+					Translator translator = Translator.getInstance();
+					translator.setPreferences(parent.getPreferences());
+					TranslationService service = translator.getService();
+					int maxBatch = Integer.parseInt(parent.getProperties()
+							.getProperty("maxTranslationBatch"));
 					if (rightSrt != null && leftSrt == null) {
-						leftSrt = new Srt(rightSrt, fromLang, toLang,
-								rightSrt.getCharset(), parent);
+						leftSrt = Srt.translate(rightSrt, fromLang, toLang,
+								service, maxBatch);
 						if (!merge) {
 							rightSrt.resetSubtitles();
 						}
 					} else if (leftSrt != null && rightSrt == null) {
-						rightSrt = new Srt(leftSrt, fromLang, toLang,
-								leftSrt.getCharset(), parent);
+						rightSrt = Srt.translate(leftSrt, fromLang, toLang,
+								service, maxBatch);
 						if (!merge) {
 							leftSrt.resetSubtitles();
 						}

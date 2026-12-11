@@ -23,22 +23,19 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 import java.util.TreeMap;
-import java.util.prefs.Preferences;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import io.github.bonigarcia.dualsub.gui.DualSub;
-import io.github.bonigarcia.dualsub.translate.Translator;
+import io.github.bonigarcia.dualsub.translate.TranslationException;
+import io.github.bonigarcia.dualsub.translate.TranslationService;
 import io.github.bonigarcia.dualsub.util.Charset;
 
 /**
@@ -84,48 +81,32 @@ public class Srt {
 		this.charset = charset;
 	}
 
-	public Srt(Srt inputSrt, String fromLang, String toLang, String charset,
-			DualSub parent) throws IOException {
-		this.subtitles = new TreeMap<String, Entry>();
+	/**
+	 * Translates a subtitle. The text of each entry is joined in a single
+	 * line and sent to the translation service in batches.
+	 *
+	 * @param inputSrt
+	 *            subtitle to be translated
+	 * @param fromLang
+	 *            source language
+	 * @param toLang
+	 *            target language
+	 * @param service
+	 *            translation service
+	 * @param maxBatch
+	 *            maximum number of entries per request (it is also limited by
+	 *            the maximum batch of the service)
+	 * @return translated subtitle (without file name)
+	 */
+	public static Srt translate(Srt inputSrt, String fromLang, String toLang,
+			TranslationService service, int maxBatch) {
 		Map<String, Entry> subtitlesToTranslate = inputSrt.getSubtitles();
-		String lineToTranslate;
-		Entry translatedEntry;
-
-		Preferences preferences;
-		Properties properties;
-
-		if (parent != null) {
-			preferences = parent.getPreferences();
-			properties = parent.getProperties();
-		} else {
-			preferences = Preferences.userNodeForPackage(DualSub.class);
-
-			properties = new Properties();
-			InputStream inputStream = Thread.currentThread()
-					.getContextClassLoader()
-					.getResourceAsStream("dualsub.properties");
-			Reader reader = new InputStreamReader(inputStream,
-					Charset.ISO88591);
-			properties.load(reader);
-		}
-
-		Translator.getInstance().setPreferences(preferences);
-
 		List<String> inputLines = new ArrayList<String>();
-
-		for (String time : subtitlesToTranslate.keySet()) {
-			lineToTranslate = "";
-			for (String line : subtitlesToTranslate.get(time)
-					.getSubtitleLines()) {
-				lineToTranslate += line + " ";
-			}
-			inputLines.add(lineToTranslate.trim());
+		for (Entry entry : subtitlesToTranslate.values()) {
+			inputLines.add(String.join(" ", entry.getSubtitleLines()).trim());
 		}
 
-		int max = Math.min(
-				Integer.parseInt(
-						properties.getProperty("maxTranslationBatch")),
-				Translator.getInstance().getMaxBatch());
+		int max = Math.min(maxBatch, service.getMaxBatch());
 		int size = inputLines.size();
 		int rounds = (size + max - 1) / max;
 		log.trace("Number of rounds {} (total lines {})", rounds, size);
@@ -133,31 +114,27 @@ public class Srt {
 		List<String> translations = new ArrayList<String>();
 		for (int i = 0; i < rounds; i++) {
 			int fromIndex = i * max;
-			int toIndex = fromIndex + max;
-			if (toIndex > size) {
-				toIndex = size;
-			}
-
+			int toIndex = Math.min(fromIndex + max, size);
 			log.trace("Round {}/{} ... from {} to {}", i + 1, rounds, fromIndex,
 					toIndex);
-
-			List<String> roundTranslation = Translator.getInstance().translate(
+			List<String> roundTranslation = service.translate(
 					inputLines.subList(fromIndex, toIndex), fromLang, toLang);
-
-			log.trace("Adding {} translation to result",
-					roundTranslation.size());
-			log.trace("Translation list {} ", roundTranslation);
+			if (roundTranslation.size() != toIndex - fromIndex) {
+				throw new TranslationException("Expected "
+						+ (toIndex - fromIndex) + " translations, received "
+						+ roundTranslation.size());
+			}
 			translations.addAll(roundTranslation);
 		}
 
+		Map<String, Entry> translated = new TreeMap<String, Entry>();
 		Iterator<String> iterator = translations.iterator();
-
 		for (String time : subtitlesToTranslate.keySet()) {
-			translatedEntry = new Entry();
+			Entry translatedEntry = new Entry();
 			translatedEntry.add(iterator.next());
-			subtitles.put(time, translatedEntry);
+			translated.put(time, translatedEntry);
 		}
-
+		return new Srt(null, translated, null);
 	}
 
 	/**

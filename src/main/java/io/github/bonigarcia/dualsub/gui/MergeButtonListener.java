@@ -16,7 +16,6 @@
  */
 package io.github.bonigarcia.dualsub.gui;
 
-import io.github.bonigarcia.dualsub.srt.Worker;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
