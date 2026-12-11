@@ -101,7 +101,6 @@ public class TestSrt {
 		Assertions.assertTrue(init1.getTime() > init2.getTime());
 	}
 
-	@Disabled
 	@Test
 	public void testMergedFileName() {
 		String mergedFileName = merger.getMergedFileName(srtEs, srtEn);

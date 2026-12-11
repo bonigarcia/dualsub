@@ -20,9 +20,6 @@ import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
 import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
@@ -129,34 +126,57 @@ public class Merger {
 	}
 
 	/**
-	 * It compares the input names of the SRTs (files) and get the part of those
-	 * name which is the same.
+	 * It compares the input names of the SRTs (files) and gets the common
+	 * beginning of both names, keeping the original characters (e.g. dots).
+	 * For instance, "Movie.2019.720p.en.srt" and "Movie.2019.720p.es.srt"
+	 * produce "Movie.2019.720p.srt".
 	 * 
 	 * @param str1
 	 * @param str2
 	 * @return
 	 */
-	private String compareNames(String str1, String str2) {
-		str1 = str1.substring(str1.lastIndexOf(File.separator) + 1).replaceAll(
-				SrtUtils.SRT_EXT, "");
-		str2 = str2.substring(str2.lastIndexOf(File.separator) + 1).replaceAll(
-				SrtUtils.SRT_EXT, "");
+	public static String compareNames(String str1, String str2) {
+		str1 = baseName(str1);
+		str2 = baseName(str2);
 
-		List<String> set1 = new ArrayList<String>(Arrays.asList(str1
-				.split(" |_|\\.")));
-		List<String> set2 = new ArrayList<String>(Arrays.asList(str2
-				.split(" |_|\\.")));
-		set1.retainAll(set2);
-
-		StringBuilder sb = new StringBuilder();
-		for (String s : set1) {
-			sb.append(s).append(SrtUtils.getSpace());
+		int i = 0;
+		int max = Math.min(str1.length(), str2.length());
+		while (i < max && str1.charAt(i) == str2.charAt(i)) {
+			i++;
 		}
-		String finalName = sb.toString().trim();
+		String finalName = str1.substring(0, i);
+		if (i < str1.length() || i < str2.length()) {
+			// Do not cut a word: "Movie.en" and "Movie.es" share "Movie.e",
+			// but the common part is "Movie"
+			if (cutsWord(str1, i) || cutsWord(str2, i)) {
+				while (!finalName.isEmpty() && Character.isLetterOrDigit(
+						finalName.charAt(finalName.length() - 1))) {
+					finalName = finalName.substring(0,
+							finalName.length() - 1);
+				}
+			}
+			// Remove separators (and opening brackets) at the end of the
+			// common part, e.g. "Movie (" or "Movie.720p."
+			finalName = finalName.replaceAll("[\\s._\\-(\\[{]+$", "");
+		}
 		if (finalName.isEmpty()) {
 			finalName = I18N.getText("Merger.finalName.text").trim();
 		}
 		return finalName + SrtUtils.SRT_EXT;
+	}
+
+	private static boolean cutsWord(String name, int i) {
+		return i > 0 && i < name.length()
+				&& Character.isLetterOrDigit(name.charAt(i - 1))
+				&& Character.isLetterOrDigit(name.charAt(i));
+	}
+
+	private static String baseName(String fileName) {
+		String name = new File(fileName).getName();
+		if (name.toLowerCase().endsWith(SrtUtils.SRT_EXT)) {
+			name = name.substring(0, name.length() - SrtUtils.SRT_EXT.length());
+		}
+		return name;
 	}
 
 	public String getOutputFolder() {

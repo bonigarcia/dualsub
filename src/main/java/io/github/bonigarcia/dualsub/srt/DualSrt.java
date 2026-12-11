@@ -484,13 +484,19 @@ public class DualSrt {
 	 */
 	private List<String> signature(boolean translate, boolean merge)
 			throws ParseException {
+		List<String> signature = new LinkedList<String>();
+		if (subtitles.isEmpty()) {
+			return signature;
+		}
 		String lastEntryTime = (String) subtitles.keySet()
 				.toArray()[subtitles.keySet().size() - 1];
 		Date end = SrtUtils.getEndTime(lastEntryTime);
+		if (end == null) {
+			return signature;
+		}
 		final Date newDateInit = new Date(end.getTime() + signatureGap);
 		final Date newDateEnd = new Date(end.getTime() + signatureTime);
 		String newTime = SrtUtils.createSrtTime(newDateInit, newDateEnd);
-		List<String> signature = new LinkedList<String>();
 		signature.add(String.valueOf(subtitles.size() + 1));
 		signature.add(newTime);
 		String signatureText = "";
