@@ -61,6 +61,8 @@ public class Worker extends SwingWorker<Void, Void> {
 	private String toLang;
 	private TranslationService service;
 	private int maxBatch;
+	private long leftDelay;
+	private long rightDelay;
 
 	private Worker(DualSub parent) {
 		this.parent = parent;
@@ -144,6 +146,15 @@ public class Worker extends SwingWorker<Void, Void> {
 				.charset(((CharsetItem) output.getCharsetComboBox()
 						.getSelectedItem()).getId())
 				.translation(translate, merge);
+		if (player.getEmbedFontCheckBox().isSelected()) {
+			options.font(player.getFontComboBox().getSelectedItem().toString(),
+					Integer.valueOf((String) player.getSizeComboBox()
+							.getSelectedItem()),
+					Integer.valueOf((String) player.getRightSizeComboBox()
+							.getSelectedItem()));
+		}
+		leftDelay = timing.getLeftDelayMillis();
+		rightDelay = timing.getRightDelayMillis();
 		if (timing.getRdbtnYes().isSelected()) {
 			// The GUI asks for the extension in seconds
 			options.extension(1000 * Integer.parseInt(
@@ -177,6 +188,12 @@ public class Worker extends SwingWorker<Void, Void> {
 			Srt[] srts = readSubtitles(leftFile, rightFile);
 			Srt leftSrt = srts[0];
 			Srt rightSrt = srts[1];
+			if (leftSrt != null && leftDelay != 0) {
+				leftSrt = leftSrt.shift(leftDelay);
+			}
+			if (rightSrt != null && rightDelay != 0) {
+				rightSrt = rightSrt.shift(rightDelay);
+			}
 
 			if (translate) {
 				if (rightSrt != null && leftSrt == null) {

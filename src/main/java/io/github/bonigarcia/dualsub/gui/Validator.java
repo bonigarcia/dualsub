@@ -21,6 +21,7 @@ import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
 import io.github.bonigarcia.dualsub.mkv.MkvTrack;
 import io.github.bonigarcia.dualsub.mkv.MkvTrackSelector;
 import io.github.bonigarcia.dualsub.srt.SrtUtils;
+import io.github.bonigarcia.dualsub.srt.Vtt;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
@@ -67,7 +68,8 @@ public class Validator {
 			if (file == null) {
 				continue;
 			}
-			if (file.getName().toLowerCase().endsWith(SrtUtils.SRT_EXT)) {
+			if (file.getName().toLowerCase().endsWith(SrtUtils.SRT_EXT)
+					|| Vtt.isVtt(file.getName())) {
 				((DefaultListModel<File>) target.getModel()).addElement(file);
 			} else if (MkvParser.isMkv(file)) {
 				mkvs.add(file);

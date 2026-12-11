@@ -68,7 +68,16 @@ public class ExitListener extends WindowAdapter {
 				String.valueOf(parent.getPanelPlayer().getSizeComboBox()
 						.getSelectedIndex()));
 
+		parent.getPreferences().put("embedFont", String.valueOf(parent
+				.getPanelPlayer().getEmbedFontCheckBox().isSelected()));
+		parent.getPreferences().put("rightSize", String.valueOf(parent
+				.getPanelPlayer().getRightSizeComboBox().getSelectedIndex()));
+
 		// Timing panel
+		parent.getPreferences().put("leftDelay", String
+				.valueOf(parent.getPanelTiming().getLeftDelay().getValue()));
+		parent.getPreferences().put("rightDelay", String
+				.valueOf(parent.getPanelTiming().getRightDelay().getValue()));
 		parent.getPreferences().put(
 				"persistence",
 				String.valueOf(parent.getPanelTiming().getRdbtnYes()

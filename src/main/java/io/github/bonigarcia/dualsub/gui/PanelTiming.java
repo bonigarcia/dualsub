@@ -38,6 +38,8 @@ import javax.swing.JPopupMenu;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
@@ -68,6 +70,11 @@ public class PanelTiming extends JPanel {
 	private JRadioButton rdbtnYes;
 	private JRadioButton rdbtnNo;
 	private JComboBox<String> desyncComboBox;
+	private JSpinner leftDelay;
+	private JSpinner rightDelay;
+
+	// Maximum delay (in seconds)
+	private static final double MAX_DELAY = 36000;
 
 	public PanelTiming(DualSub parent) {
 		this.parent = parent;
@@ -81,7 +88,7 @@ public class PanelTiming extends JPanel {
 				TitledBorder.TOP, null, null));
 		// MigLayout in an inner panel (layout problems with bordered containers)
 		this.setLayout(new BorderLayout());
-		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][][grow][]", "[]0[]2[]"));
+		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][][grow][]", "[]0[]2[]2[]"));
 		content.setOpaque(false);
 		this.add(content, BorderLayout.CENTER);
 		this.setBackground(parent.getBackground());
@@ -182,6 +189,22 @@ public class PanelTiming extends JPanel {
 				.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 		content.add(desyncComboBox, "cell 1 2 4 1, growx, w 120:200");
 
+		// Delay of each subtitle (in seconds, positive or negative)
+		JLabel lblDelay = new JLabel(
+				I18N.getHtmlText("PanelTiming.delay.text"));
+		lblDelay.setToolTipText(I18N.getText("PanelTiming.delay.tooltip"));
+		content.add(lblDelay, "cell 0 3");
+		leftDelay = createDelaySpinner("leftDelay");
+		rightDelay = createDelaySpinner("rightDelay");
+		JPanel delays = new JPanel(new MigLayout("insets 0", "[][]8[][]"));
+		delays.setOpaque(false);
+		delays.add(leftDelay, "w 70!");
+		delays.add(new JLabel(I18N.getHtmlText("PanelTiming.delayLeft.text")));
+		delays.add(rightDelay, "w 70!");
+		delays.add(
+				new JLabel(I18N.getHtmlText("PanelTiming.delayRight.text")));
+		content.add(delays, "cell 1 3 4 1");
+
 		// Help
 		JButton buttonHelpDelay = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/help.png")));
@@ -210,6 +233,47 @@ public class PanelTiming extends JPanel {
 			lblDesync.setBorder(border);
 		}
 
+	}
+
+	private JSpinner createDelaySpinner(String preference) {
+		double saved = 0;
+		try {
+			saved = Double.parseDouble(
+					parent.getPreferences().get(preference, "0"));
+		} catch (NumberFormatException e) {
+			log.warn("Wrong value of {} in preferences", preference);
+		}
+		JSpinner spinner = new JSpinner(
+				new SpinnerNumberModel(saved, -MAX_DELAY, MAX_DELAY, 0.1));
+		spinner.setEditor(new JSpinner.NumberEditor(spinner, "0.0##"));
+		spinner.setToolTipText(I18N.getText("PanelTiming.delay.tooltip"));
+		return spinner;
+	}
+
+	/**
+	 * @return delay of the left subtitle in milliseconds
+	 */
+	public long getLeftDelayMillis() {
+		return toMillis(leftDelay);
+	}
+
+	/**
+	 * @return delay of the right subtitle in milliseconds
+	 */
+	public long getRightDelayMillis() {
+		return toMillis(rightDelay);
+	}
+
+	private static long toMillis(JSpinner spinner) {
+		return Math.round(((Number) spinner.getValue()).doubleValue() * 1000);
+	}
+
+	public JSpinner getLeftDelay() {
+		return leftDelay;
+	}
+
+	public JSpinner getRightDelay() {
+		return rightDelay;
 	}
 
 	private void switchRadioButton(boolean input) {

@@ -30,6 +30,7 @@ import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -59,6 +60,9 @@ public class PanelPlayer extends JPanel {
 
 	// UI Elements
 	private JTextField sizePx;
+	private JCheckBox embedFontCheckBox;
+	private boolean horizontal;
+	private JComboBox<String> rightSizeComboBox;
 	private JComboBox<String> fontComboBox;
 	private JComboBox<String> sizeComboBox;
 
@@ -70,7 +74,7 @@ public class PanelPlayer extends JPanel {
 	private void initialize() {
 		// MigLayout in an inner panel (layout problems with bordered containers)
 		this.setLayout(new BorderLayout());
-		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][grow][]", "[]2[]2[]"));
+		JPanel content = new JPanel(new MigLayout("hidemode 3", "[][][grow][]", "[]2[]2[]2[]2[]"));
 		content.setOpaque(false);
 		this.add(content, BorderLayout.CENTER);
 		this.setBorder(new TitledBorder(UIManager
@@ -128,6 +132,42 @@ public class PanelPlayer extends JPanel {
 		JLabel lblPt = new JLabel(I18N.getHtmlText("PanelPlayer.lblPt.text"));
 		content.add(lblPt, "cell 2 2");
 
+		// Font tags in the output (face and sizes)
+		embedFontCheckBox = new JCheckBox(
+				I18N.getHtmlText("PanelPlayer.embedFont.text"));
+		embedFontCheckBox
+				.setToolTipText(I18N.getText("PanelPlayer.embedFont.tooltip"));
+		embedFontCheckBox.setCursor(parent.getCursor());
+		embedFontCheckBox.setOpaque(false);
+		embedFontCheckBox.setSelected(Boolean.parseBoolean(
+				parent.getPreferences().get("embedFont", "false")));
+		content.add(embedFontCheckBox, "cell 0 3 4 1");
+
+		JLabel lblRightSize = new JLabel(
+				I18N.getHtmlText("PanelPlayer.rightSize.text"));
+		content.add(lblRightSize, "cell 0 4");
+		rightSizeComboBox = new JComboBox<String>();
+		rightSizeComboBox.setModel(
+				new DefaultComboBoxModel<String>(Font.getWidthList()));
+		rightSizeComboBox.setCursor(parent.getCursor());
+		String savedRightSize = parent.getPreferences().get("rightSize",
+				String.valueOf(sizeComboBox.getSelectedIndex()));
+		try {
+			rightSizeComboBox.setSelectedIndex(Integer.parseInt(savedRightSize));
+		} catch (RuntimeException e) {
+			rightSizeComboBox.setSelectedIndex(sizeComboBox.getSelectedIndex());
+		}
+		content.add(rightSizeComboBox, "cell 1 4, w 70!");
+		JLabel lblPtRight = new JLabel(
+				I18N.getHtmlText("PanelPlayer.lblPt.text"));
+		content.add(lblPtRight, "cell 2 4");
+		embedFontCheckBox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				updateEnabled();
+			}
+		});
+		updateEnabled();
+
 		// Help
 		JButton buttonHelpSub = new JButton(new ImageIcon(
 				ClassLoader.getSystemResource("img/help.png")));
@@ -161,6 +201,35 @@ public class PanelPlayer extends JPanel {
 
 	public JComboBox<String> getFontComboBox() {
 		return fontComboBox;
+	}
+
+	/**
+	 * The width of the screen, font and size are needed to compute the
+	 * padding of the vertical layout. In the horizontal layout, the font and
+	 * sizes are only used to write font tags in the output.
+	 */
+	public void setHorizontal(boolean horizontal) {
+		this.horizontal = horizontal;
+		updateEnabled();
+	}
+
+	private void updateEnabled() {
+		boolean embed = embedFontCheckBox != null
+				&& embedFontCheckBox.isSelected();
+		sizePx.setEnabled(!horizontal);
+		fontComboBox.setEnabled(!horizontal || embed);
+		sizeComboBox.setEnabled(!horizontal || embed);
+		if (rightSizeComboBox != null) {
+			rightSizeComboBox.setEnabled(horizontal && embed);
+		}
+	}
+
+	public JCheckBox getEmbedFontCheckBox() {
+		return embedFontCheckBox;
+	}
+
+	public JComboBox<String> getRightSizeComboBox() {
+		return rightSizeComboBox;
 	}
 
 	public JComboBox<String> getSizeComboBox() {

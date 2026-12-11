@@ -95,7 +95,8 @@ public class Merger {
 			String fileName = file.getName();
 			int i = fileName.lastIndexOf('.');
 			i = i == -1 ? fileName.length() : i;
-			String extension = fileName.substring(i);
+			// The output is always SRT (also for WebVTT or MKV input)
+			String extension = SrtUtils.SRT_EXT;
 			mergedFileName = getOutputFolder() + File.separator
 					+ fileName.substring(0, i);
 			if (options.isMerge()) {
@@ -159,8 +160,9 @@ public class Merger {
 
 	private static String baseName(String fileName) {
 		String name = new File(fileName).getName();
-		if (name.toLowerCase().endsWith(SrtUtils.SRT_EXT)) {
-			name = name.substring(0, name.length() - SrtUtils.SRT_EXT.length());
+		String lower = name.toLowerCase();
+		if (lower.endsWith(SrtUtils.SRT_EXT) || lower.endsWith(Vtt.VTT_EXT)) {
+			name = name.substring(0, name.lastIndexOf('.'));
 		}
 		return name;
 	}

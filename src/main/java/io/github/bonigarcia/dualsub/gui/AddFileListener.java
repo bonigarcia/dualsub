@@ -17,6 +17,7 @@
 package io.github.bonigarcia.dualsub.gui;
 
 import io.github.bonigarcia.dualsub.mkv.MkvParser;
+import io.github.bonigarcia.dualsub.srt.Vtt;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.awt.event.ActionEvent;
@@ -69,6 +70,7 @@ public class AddFileListener implements ActionListener {
 		fileChooser.setFileFilter(new FileFilter() {
 			public boolean accept(File f) {
 				return f.getName().toLowerCase().endsWith(".srt")
+						|| Vtt.isVtt(f.getName())
 						|| MkvParser.isMkv(f) || f.isDirectory();
 			}
 

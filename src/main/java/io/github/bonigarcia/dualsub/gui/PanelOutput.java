@@ -302,9 +302,7 @@ public class PanelOutput extends JPanel {
 		getRdbtnNo().setSelected(enable);
 		getRdbtnYes().setSelected(!enable);
 
-		parent.getPanelPlayer().getSizePx().setEnabled(!enable);
-		parent.getPanelPlayer().getFontComboBox().setEnabled(!enable);
-		parent.getPanelPlayer().getSizeComboBox().setEnabled(!enable);
+		parent.getPanelPlayer().setHorizontal(enable);
 
 		int separatorMaxSize = enable ? MAX_SEPARATOR : 1;
 		String text = separator.getText();
