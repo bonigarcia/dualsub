@@ -18,9 +18,10 @@ package io.github.bonigarcia.dualsub.test;
 
 import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.gui.FontMeasurer;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.Charset;
 
 import java.io.IOException;
@@ -53,17 +54,16 @@ public class TestSynchronization {
 
 	@Test
 	public void testDesynchronization() throws ParseException, IOException {
-		// Initial configuration
-		SrtUtils.init("624", "Tahoma", 17, true, true, ".", 50, false, null,
-				null);
-
 		// Input subtitles
 		Srt srtLeft = new Srt("Exceptions (English).srt");
 		Srt srtRight = new Srt("Exceptions (Spanish).srt");
 
 		// Merge
-		Merger merger = new Merger(".", false, 1000, false, properties,
-				Charset.ISO88591, DesyncMode.MAX, false, true);
+		Merger merger = new Merger(".",
+				new MergeOptions(new FontMeasurer("Tahoma", 17))
+						.properties(properties).width(624).separator(".")
+						.horizontal(false).desync(DesyncMode.MAX)
+						.charset(Charset.ISO88591));
 
 		DualSrt dualSrt1 = merger.mergeSubs(srtLeft, srtRight);
 		String mergedFileName1 = merger.getMergedFileName(srtLeft, srtRight);

@@ -38,13 +38,13 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import io.github.bonigarcia.dualsub.gui.FontMeasurer;
 import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Entry;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
-import io.github.bonigarcia.dualsub.util.Charset;
 
 /**
  * Robustness of the SRT parser with malformed input (empty entries, blank
@@ -62,14 +62,18 @@ public class TestSrtParser {
 
 	@BeforeEach
 	public void setup() throws IOException {
-		SrtUtils.init("720", "Tahoma", 17, true, true, ".", 50, false, null,
-				null);
 		properties = new Properties();
 		try (InputStream inputStream = Thread.currentThread()
 				.getContextClassLoader()
 				.getResourceAsStream("dualsub.properties")) {
 			properties.load(inputStream);
 		}
+	}
+
+	private MergeOptions options(DesyncMode desync) {
+		return new MergeOptions(new FontMeasurer("Tahoma", 17))
+				.properties(properties).separator(".").horizontal(false)
+				.desync(desync).extension(1000 * 1000, true);
 	}
 
 	private Srt parse(String content) throws IOException {
@@ -141,11 +145,10 @@ public class TestSrtParser {
 						.getBytes(StandardCharsets.UTF_8));
 		Srt right = new Srt(rightFile.toString());
 
-		Merger merger = new Merger(tempDir.toString(), true, 1000, true,
-				properties, Charset.UTF8, desync, false, true);
+		Merger merger = new Merger(tempDir.toString(), options(desync));
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		String out = merger.getMergedFileName(left, right);
-		dualSrt.writeSrt(out, Charset.UTF8, false, true);
+		dualSrt.writeSrt(out);
 		String merged = new String(Files.readAllBytes(Path.of(out)),
 				StandardCharsets.UTF_8);
 		assertTrue(merged.contains("Hello") && merged.contains("Hola")
@@ -170,11 +173,11 @@ public class TestSrtParser {
 	public void testWriteEmptySubtitles() throws Exception {
 		Srt left = parse("1\n00:00:01,000 --> 00:00:02,000\n\n");
 		Srt right = parse("");
-		Merger merger = new Merger(tempDir.toString(), true, 1000, true,
-				properties, Charset.UTF8, DesyncMode.LEFT, false, true);
+		Merger merger = new Merger(tempDir.toString(),
+				options(DesyncMode.LEFT));
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		String out = tempDir.resolve("empty.srt").toString();
-		dualSrt.writeSrt(out, Charset.UTF8, false, true);
+		dualSrt.writeSrt(out);
 		assertTrue(Files.exists(Path.of(out)));
 	}
 

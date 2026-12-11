@@ -34,17 +34,17 @@ import java.nio.file.Files;
 
 import org.junit.jupiter.api.Test;
 
+import io.github.bonigarcia.dualsub.gui.FontMeasurer;
 import io.github.bonigarcia.dualsub.mkv.MkvParser;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
 import io.github.bonigarcia.dualsub.mkv.MkvTrack;
 import io.github.bonigarcia.dualsub.mkv.MkvTrackSelector;
-import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Entry;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 
 /**
  * Tests for the subtitle extraction from MKV files. The sample files were
@@ -163,16 +163,16 @@ public class TestMkv {
 		Properties properties = new Properties();
 		properties.load(Thread.currentThread().getContextClassLoader()
 				.getResourceAsStream("dualsub.properties"));
-		SrtUtils.init("624", "Tahoma", 17, true, true, ".", 50, false, null,
-				null);
 		File outputFolder = Files.createTempDirectory("dualsub").toFile();
-		Merger merger = new Merger(outputFolder.getAbsolutePath(), false,
-				1000, false, properties, "UTF-8", DesyncMode.LEFT, false, true);
+		Merger merger = new Merger(outputFolder.getAbsolutePath(),
+				new MergeOptions(new FontMeasurer("Tahoma", 17))
+						.properties(properties).width(624).separator(".")
+						.horizontal(false));
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		String mergedFileName = merger.getMergedFileName(left, right);
 		assertEquals(new File(outputFolder, "sample.srt").getAbsolutePath(),
 				mergedFileName);
-		dualSrt.writeSrt(mergedFileName, "UTF-8", false, true);
+		dualSrt.writeSrt(mergedFileName);
 
 		String merged = new String(Files.readAllBytes(new File(mergedFileName)
 				.toPath()), StandardCharsets.UTF_8);

@@ -16,7 +16,6 @@
  */
 package io.github.bonigarcia.dualsub.gui;
 
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -108,10 +107,12 @@ public class ExitListener extends WindowAdapter {
 				parent.getOutputFolder().getText());
 
 		// Color
-		String leftColor = SrtUtils.getLeftColor() != null ? SrtUtils
-				.getLeftColor() : "";
-		String rightColor = SrtUtils.getRightColor() != null ? SrtUtils
-				.getRightColor() : "";
+		String leftColor = parent.getLeftColor() != null
+				? parent.getLeftColor()
+				: "";
+		String rightColor = parent.getRightColor() != null
+				? parent.getRightColor()
+				: "";
 		parent.getPreferences().put("leftColor", leftColor);
 		parent.getPreferences().put("rightColor", rightColor);
 

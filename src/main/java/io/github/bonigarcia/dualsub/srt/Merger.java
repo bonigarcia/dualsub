@@ -20,7 +20,6 @@ import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
 import java.util.Map;
-import java.util.Properties;
 import java.util.TreeMap;
 
 import org.slf4j.Logger;
@@ -36,34 +35,22 @@ public class Merger {
 
 	private static final Logger log = LoggerFactory.getLogger(Merger.class);
 
-	private String outputFolder;
-	private int extension;
-	private boolean extend;
-	private boolean progressive;
-	private Properties properties;
-	private String charset;
-	private DesyncMode desync;
-	private boolean translate;
-	private boolean merge;
+	private final String outputFolder;
+	private final MergeOptions options;
 
-	public Merger(String outputFolder, boolean extend, int extension,
-			boolean progressive, Properties properties, String charset,
-			DesyncMode desync, boolean translate, boolean merge) {
+	/**
+	 * @param outputFolder
+	 *            folder of the merged files
+	 * @param options
+	 *            merge options
+	 */
+	public Merger(String outputFolder, MergeOptions options) {
 		this.outputFolder = outputFolder;
-		this.extend = extend;
-		// Extension should be in ms, and GUI asks for it in seconds
-		this.extension = 1000 * extension;
-		this.progressive = progressive;
-		this.properties = properties;
-		this.charset = charset;
-		this.desync = desync;
-		this.translate = translate;
-		this.merge = merge;
+		this.options = options;
 	}
 
 	public DualSrt mergeSubs(Srt srtLeft, Srt srtRigth) {
-		DualSrt dualSrt = new DualSrt(properties, getDesync(), extend,
-				extension, progressive);
+		DualSrt dualSrt = new DualSrt(options);
 
 		Map<String, Entry> subtitlesLeft = new TreeMap<String, Entry>(
 				srtLeft.getSubtitles());
@@ -102,7 +89,7 @@ public class Merger {
 
 	public String getMergedFileName(Srt subs1, Srt subs2) {
 		String mergedFileName = "";
-		if (translate) {
+		if (options.isTranslate()) {
 			Srt srt = subs1.getFileName() == null ? subs2 : subs1;
 			File file = new File(srt.getFileName());
 			String fileName = file.getName();
@@ -111,7 +98,7 @@ public class Merger {
 			String extension = fileName.substring(i);
 			mergedFileName = getOutputFolder() + File.separator
 					+ fileName.substring(0, i);
-			if (merge) {
+			if (options.isMerge()) {
 				mergedFileName += " " + I18N.getText("Merger.merged.text");
 			} else {
 				mergedFileName += " " + I18N.getText("Merger.translated.text");
@@ -182,20 +169,8 @@ public class Merger {
 		return outputFolder;
 	}
 
-	public String getCharset() {
-		return charset;
-	}
-
-	public boolean isTranslate() {
-		return translate;
-	}
-
-	public boolean isMerge() {
-		return merge;
-	}
-
-	public DesyncMode getDesync() {
-		return desync;
+	public MergeOptions getOptions() {
+		return options;
 	}
 
 }

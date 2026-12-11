@@ -21,7 +21,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
+import io.github.bonigarcia.dualsub.gui.FontMeasurer;
+import io.github.bonigarcia.dualsub.srt.Layout;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 
 /**
  * TestWidth.
@@ -33,25 +35,25 @@ public class TestWidth {
 
 	@Test
 	public void testFontWidth() {
-		SrtUtils.init("624", "Tahoma", 17, true, true, ".", 50, false, null,
-				null);
-		int shortWidth = SrtUtils.getWidth("12345678901234");
-		int longWidth = SrtUtils.getWidth("1234567890123456789012345678");
+		FontMeasurer measurer = new FontMeasurer("Tahoma", 17);
+		int shortWidth = measurer.width("12345678901234");
+		int longWidth = measurer.width("1234567890123456789012345678");
 		assertTrue(shortWidth > 0);
 		assertTrue(longWidth > shortWidth);
-		assertEquals(0, SrtUtils.getWidth(""));
+		assertEquals(0, measurer.width(""));
 	}
 
 	@Test
-	public void testCustomMeasurer() {
+	public void testLayout() {
 		// 624 px minus a guard of 24 px, 10 px per character
-		SrtUtils.init("624", text -> text.length() * 10, true, false, ".", 24,
-				false, null, null);
-		assertEquals(50, SrtUtils.getWidth("Hello"));
-		assertEquals(600, SrtUtils.getMaxWidth());
-		assertEquals(10, SrtUtils.getSpaceWidth());
+		Layout layout = new Layout(
+				new MergeOptions(text -> text.length() * 10).width(624)
+						.guard(24).horizontal(false));
+		assertEquals(50, layout.getWidth("Hello"));
+		assertEquals(600, layout.getMaxWidth());
+		assertEquals(10, layout.getSpaceWidth());
 		// Half of the screen minus a gap of two spaces
-		assertEquals(280, SrtUtils.getHalfWidth());
+		assertEquals(280, layout.getHalfWidth());
 	}
 
 }

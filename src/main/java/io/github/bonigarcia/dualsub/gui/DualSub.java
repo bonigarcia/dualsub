@@ -54,7 +54,6 @@ import org.slf4j.LoggerFactory;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.Charset;
 import io.github.bonigarcia.dualsub.util.Font;
 import io.github.bonigarcia.dualsub.util.I18N;
@@ -87,6 +86,10 @@ public class DualSub {
 	private Menu menu;
 	private JProgressBar progressBar;
 	private Color background;
+
+	// Colors of the subtitles (e.g. "#ffff00"), null for no color
+	private String leftColor;
+	private String rightColor;
 	private JButton mergeButton;
 
 	// Panels (options)
@@ -211,7 +214,7 @@ public class DualSub {
 		String leftColor = preferences.get("leftColor", "");
 		if (leftColor != null && !leftColor.isEmpty()) {
 			leftSubtitles.setBackground(Color.decode(leftColor));
-			SrtUtils.setLeftColor(leftColor);
+			this.leftColor = leftColor;
 		}
 		leftSubtitlesScroll.setViewportView(leftSubtitles);
 
@@ -234,7 +237,7 @@ public class DualSub {
 		String rightColor = preferences.get("rightColor", "");
 		if (rightColor != null && !rightColor.isEmpty()) {
 			rightSubtitles.setBackground(Color.decode(rightColor));
-			SrtUtils.setRightColor(rightColor);
+			this.rightColor = rightColor;
 		}
 		rightSubtitlesScroll.setViewportView(rightSubtitles);
 
@@ -268,7 +271,7 @@ public class DualSub {
 				rightSubtitles, rightFileListener);
 
 		// Color Buttons
-		ColorButtons colorButtons = new ColorButtons(cursor, frame,
+		ColorButtons colorButtons = new ColorButtons(this, cursor,
 				leftSubtitles, rightSubtitles);
 
 		// Merge Button
@@ -474,6 +477,22 @@ public class DualSub {
 
 	public JButton getMergeButton() {
 		return mergeButton;
+	}
+
+	public String getLeftColor() {
+		return leftColor;
+	}
+
+	public void setLeftColor(String leftColor) {
+		this.leftColor = leftColor;
+	}
+
+	public String getRightColor() {
+		return rightColor;
+	}
+
+	public void setRightColor(String rightColor) {
+		this.rightColor = rightColor;
 	}
 
 	/**

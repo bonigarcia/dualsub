@@ -37,9 +37,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 /**
@@ -54,6 +54,7 @@ public class TestMergeFixes {
 	Path tempDir;
 
 	private Properties properties;
+	private MergeOptions options;
 	private Locale defaultLocale;
 
 	@BeforeEach
@@ -66,8 +67,7 @@ public class TestMergeFixes {
 		}
 		defaultLocale = I18N.getLocale();
 		I18N.setLocale(Locale.ENGLISH);
-		SrtUtils.setLeftColor(null);
-		SrtUtils.setRightColor(null);
+		init(false, true);
 	}
 
 	@AfterEach
@@ -77,8 +77,9 @@ public class TestMergeFixes {
 
 	private void init(boolean separator, boolean horizontal) {
 		// 10 px per character, 260 px of half width
-		SrtUtils.init("600", text -> text.length() * 10, true, separator, "|",
-				40, horizontal, null, null);
+		options = new MergeOptions(text -> text.length() * 10)
+				.properties(properties).width(600).guard(40)
+				.separator(separator ? "|" : null).horizontal(horizontal);
 	}
 
 	private Srt srt(String name, String content) throws IOException {
@@ -89,17 +90,19 @@ public class TestMergeFixes {
 
 	private Merger merger(boolean extend, boolean progressive, int desync,
 			boolean translate, boolean merge) {
-		return new Merger(tempDir.toString(), extend, 1, progressive,
-				properties, "UTF-8", DesyncMode.fromIndex(desync), translate,
-				merge);
+		options.desync(DesyncMode.fromIndex(desync))
+				.translation(translate, merge);
+		if (extend) {
+			options.extension(1000, progressive);
+		}
+		return new Merger(tempDir.toString(), options);
 	}
 
 	private List<String> merge(Merger merger, Srt left, Srt right)
 			throws Exception {
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		Path output = tempDir.resolve("output.srt");
-		dualSrt.writeSrt(output.toString(), "UTF-8", merger.isTranslate(),
-				merger.isMerge());
+		dualSrt.writeSrt(output.toString());
 		return Arrays.asList(new String(Files.readAllBytes(output),
 				StandardCharsets.UTF_8).split("\r\n", -1));
 	}
@@ -176,9 +179,9 @@ public class TestMergeFixes {
 	}
 
 	@Test
-	public void testColorsInInit() throws Exception {
-		SrtUtils.init("600", text -> text.length() * 10, true, false, "|", 40,
-				true, "red", "blue");
+	public void testColors() throws Exception {
+		init(false, true);
+		options.colors("red", "blue");
 		List<String> lines = merge(merger(false, false, 0, false, true),
 				srt("left.srt", "1\n00:00:01,000 --> 00:00:02,000\nLeft\n"),
 				srt("right.srt", "1\n00:00:01,000 --> 00:00:02,000\nRight\n"));
@@ -204,10 +207,10 @@ public class TestMergeFixes {
 		DualSrt dualSrt = merger.mergeSubs(
 				srt("left.srt", "1\n00:00:01,000 --> 00:00:02,000\nLeft\n"),
 				srt("right.srt", "1\n00:00:01,000 --> 00:00:02,000\nRight\n"));
-		String content = dualSrt.toSrt(false, true);
+		String content = dualSrt.toSrt();
 		// Writing afterwards does not apply padding or extension twice
 		Path output = tempDir.resolve("output.srt");
-		dualSrt.writeSrt(output.toString(), "UTF-8", false, true);
+		dualSrt.writeSrt(output.toString());
 		assertEquals(content, new String(Files.readAllBytes(output),
 				StandardCharsets.UTF_8));
 		assertTrue(content.contains("00:00:01,000 --> 00:00:03,000"));

@@ -16,7 +16,6 @@
  */
 package io.github.bonigarcia.dualsub.gui;
 
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -28,7 +27,6 @@ import java.io.File;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JColorChooser;
-import javax.swing.JFrame;
 import javax.swing.JList;
 
 /**
@@ -39,16 +37,16 @@ import javax.swing.JList;
  */
 public class ColorButtons {
 
+	private DualSub parent;
 	private Cursor hand;
-	private JFrame frame;
 	private JList<File> leftSubtitles;
 	private JList<File> rightSubtitles;
 	private JButton colorButtonLeft;
 	private JButton colorButtonRight;
 
-	public ColorButtons(Cursor hand, JFrame frame, JList<File> leftSubtitles,
+	public ColorButtons(DualSub parent, Cursor hand, JList<File> leftSubtitles,
 			JList<File> rightSubtitles) {
-		this.frame = frame;
+		this.parent = parent;
 		this.hand = hand;
 		this.leftSubtitles = leftSubtitles;
 		this.rightSubtitles = rightSubtitles;
@@ -65,10 +63,10 @@ public class ColorButtons {
 						((Component) e.getSource()).getParent(), "",
 						Color.black);
 				if (color != null) {
-					SrtUtils.setLeftColor(toHexString(color));
+					parent.setLeftColor(toHexString(color));
 					leftSubtitles.setBackground(color);
 				} else {
-					SrtUtils.setLeftColor(null);
+					parent.setLeftColor(null);
 					leftSubtitles.setBackground(Color.white);
 				}
 			}
@@ -83,10 +81,10 @@ public class ColorButtons {
 						((Component) e.getSource()).getParent(), "",
 						Color.black);
 				if (color != null) {
-					SrtUtils.setRightColor(toHexString(color));
+					parent.setRightColor(toHexString(color));
 					rightSubtitles.setBackground(color);
 				} else {
-					SrtUtils.setRightColor(null);
+					parent.setRightColor(null);
 					rightSubtitles.setBackground(Color.white);
 				}
 			}

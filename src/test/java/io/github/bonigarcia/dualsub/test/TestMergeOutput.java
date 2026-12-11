@@ -35,9 +35,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 /**
@@ -90,6 +90,7 @@ public class TestMergeOutput {
 	Path tempDir;
 
 	private Properties properties;
+	private MergeOptions options;
 	private Locale defaultLocale;
 
 	@BeforeEach
@@ -102,20 +103,18 @@ public class TestMergeOutput {
 		}
 		defaultLocale = I18N.getLocale();
 		I18N.setLocale(Locale.ENGLISH);
-		SrtUtils.setLeftColor(null);
-		SrtUtils.setRightColor(null);
 	}
 
 	@AfterEach
 	public void teardown() {
 		I18N.setLocale(defaultLocale);
-		SrtUtils.setLeftColor(null);
-		SrtUtils.setRightColor(null);
 	}
 
 	private void init(boolean space, boolean separator, boolean horizontal) {
-		SrtUtils.init("600", text -> text.length() * CHAR_WIDTH, space,
-				separator, "|", 40, horizontal, null, null);
+		options = new MergeOptions(text -> text.length() * CHAR_WIDTH)
+				.properties(properties).width(600).guard(40)
+				.paddingSpace(space).separator(separator ? "|" : null)
+				.horizontal(horizontal);
 	}
 
 	private Srt srt(String name, String content) throws IOException {
@@ -126,9 +125,12 @@ public class TestMergeOutput {
 
 	private Merger merger(boolean extend, int extension, boolean progressive,
 			int desync, boolean translate, boolean merge) {
-		return new Merger(tempDir.toString(), extend, extension, progressive,
-				properties, "UTF-8", DesyncMode.fromIndex(desync), translate,
-				merge);
+		options.desync(DesyncMode.fromIndex(desync))
+				.translation(translate, merge);
+		if (extend) {
+			options.extension(1000 * extension, progressive);
+		}
+		return new Merger(tempDir.toString(), options);
 	}
 
 	private void assertMerge(String expected, Merger merger, Srt left,
@@ -138,10 +140,10 @@ public class TestMergeOutput {
 
 	private void assertMerge(String expected, Merger merger, Srt left,
 			Srt right, Charset charset) throws Exception {
+		merger.getOptions().charset(charset.name());
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		Path output = tempDir.resolve("output.srt");
-		dualSrt.writeSrt(output.toString(), charset.name(),
-				merger.isTranslate(), merger.isMerge());
+		dualSrt.writeSrt(output.toString());
 		String actual = new String(Files.readAllBytes(output), charset);
 
 		Path expectedFile = EXPECTED_FOLDER.resolve(expected);
@@ -180,8 +182,7 @@ public class TestMergeOutput {
 	@Test
 	public void testHorizontalWithSeparatorAndColors() throws Exception {
 		init(true, true, true);
-		SrtUtils.setLeftColor("#ffff00");
-		SrtUtils.setRightColor("#ffffff");
+		options.colors("#ffff00", "#ffffff");
 		assertMerge("horizontal-separator-colors.srt",
 				merger(false, 0, false, 0, false, true),
 				srt("left.srt", LEFT), srt("right.srt", RIGHT));

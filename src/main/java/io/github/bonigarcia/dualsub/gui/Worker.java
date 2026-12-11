@@ -21,9 +21,9 @@ import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
 import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
 import io.github.bonigarcia.dualsub.translate.TranslationService;
 import io.github.bonigarcia.dualsub.translate.Translator;
@@ -85,29 +85,35 @@ public class Worker extends SwingWorker<Integer, String> {
 
 		parent.getProgressBar().setVisible(true);
 
-		Merger merger = new Merger(outputFolderFile.getAbsolutePath(), parent
-				.getPanelTiming().getRdbtnYes().isSelected(),
-				Integer.parseInt(parent.getPanelTiming().getExtensionSeconds()
-						.getText()), parent.getPanelTiming()
-						.getProgressiveCheckBox().isSelected(),
-				parent.getProperties(), ((CharsetItem) parent.getPanelOutput()
-						.getCharsetComboBox().getSelectedItem()).getId(),
-				DesyncMode.fromIndex(parent.getPanelTiming().getDesyncComboBox()
-						.getSelectedIndex()),
-				translate, merge);
-
-		SrtUtils.init(
-				parent.getPanelPlayer().getSizePx().getText(),
-				parent.getPanelPlayer().getFontComboBox().getSelectedItem()
-						.toString(),
-				Integer.parseInt((String) parent.getPanelPlayer()
-						.getSizeComboBox().getSelectedItem()), parent
-						.getPanelOutput().getRdbtnSpace().isSelected(), parent
-						.getPanelOutput().getRdbtnYes().isSelected(), parent
-						.getPanelOutput().getSeparator().getText(),
-				Integer.parseInt(parent.getProperties().getProperty("guard")),
-				parent.getPanelOutput().getRdbtnHorizontal().isSelected(),
-				SrtUtils.getLeftColor(), SrtUtils.getRightColor());
+		PanelPlayer player = parent.getPanelPlayer();
+		PanelOutput output = parent.getPanelOutput();
+		PanelTiming timing = parent.getPanelTiming();
+		FontMeasurer measurer = new FontMeasurer(
+				player.getFontComboBox().getSelectedItem().toString(),
+				Integer.parseInt(
+						(String) player.getSizeComboBox().getSelectedItem()));
+		MergeOptions options = new MergeOptions(measurer)
+				.properties(parent.getProperties())
+				.width(Integer.parseInt(player.getSizePx().getText()))
+				.paddingSpace(output.getRdbtnSpace().isSelected())
+				.separator(output.getRdbtnYes().isSelected()
+						? output.getSeparator().getText()
+						: null)
+				.horizontal(output.getRdbtnHorizontal().isSelected())
+				.colors(parent.getLeftColor(), parent.getRightColor())
+				.desync(DesyncMode.fromIndex(
+						timing.getDesyncComboBox().getSelectedIndex()))
+				.charset(((CharsetItem) output.getCharsetComboBox()
+						.getSelectedItem()).getId())
+				.translation(translate, merge);
+		if (timing.getRdbtnYes().isSelected()) {
+			// The GUI asks for the extension in seconds
+			options.extension(1000 * Integer.parseInt(
+					timing.getExtensionSeconds().getText()),
+					timing.getProgressiveCheckBox().isSelected());
+		}
+		Merger merger = new Merger(outputFolderFile.getAbsolutePath(),
+				options);
 
 		Srt leftSrt = null, rightSrt = null;
 		String mergedFileName = null;
@@ -157,8 +163,7 @@ public class Worker extends SwingWorker<Integer, String> {
 				mergedFileName = merger.getMergedFileName(leftSrt, rightSrt);
 				dualSrt = merger.mergeSubs(leftSrt, rightSrt);
 
-				dualSrt.writeSrt(mergedFileName, merger.getCharset(),
-						translate, merge);
+				dualSrt.writeSrt(mergedFileName);
 
 				leftSrt = null;
 				rightSrt = null;

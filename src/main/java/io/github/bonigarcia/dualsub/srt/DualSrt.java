@@ -28,7 +28,6 @@ import java.nio.charset.CodingErrorAction;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
 import java.util.TreeMap;
 
 import org.slf4j.Logger;
@@ -48,31 +47,16 @@ public class DualSrt {
 
 	private TreeMap<String, Entry[]> subtitles;
 
-	private int signatureGap;
-	private int signatureTime;
-	private int gap;
-	private DesyncMode desync;
-	private int extension;
-	private boolean extend;
-	private boolean progressive;
+	private final MergeOptions options;
+	private final Layout layout;
 	private boolean prepared;
 
 	private final String SPACE_HTML = "&nbsp;";
 
-	public DualSrt(Properties properties, DesyncMode desync, boolean extend,
-			int extension, boolean progressive) {
-		this.extend = extend;
-		this.extension = extension;
-		this.progressive = progressive;
-
+	public DualSrt(MergeOptions options) {
+		this.options = options;
+		this.layout = new Layout(options);
 		this.subtitles = new TreeMap<String, Entry[]>();
-
-		this.signatureGap = Integer
-				.parseInt(properties.getProperty("signatureGap")); // seconds
-		this.signatureTime = Integer
-				.parseInt(properties.getProperty("signatureTime")); // seconds
-		this.gap = Integer.parseInt(properties.getProperty("gap")); // milliseconds
-		this.desync = desync;
 	}
 
 	public void addEntry(String time, Entry[] entries) {
@@ -114,8 +98,8 @@ public class DualSrt {
 		boolean split = false;
 		float width;
 		for (int i = 0; i < entry.size(); i++) {
-			width = SrtUtils.getWidth(entry.get(i));
-			if (width > SrtUtils.getHalfWidth()) {
+			width = layout.getWidth(entry.get(i));
+			if (width > layout.getHalfWidth()) {
 				split = true;
 				break;
 			}
@@ -134,21 +118,21 @@ public class DualSrt {
 
 		String append = "";
 		for (int i = 0; i < entry.size(); i++) {
-			append += entry.get(i) + SrtUtils.getSpace();
+			append += entry.get(i) + layout.getSpace();
 		}
 		append = append.trim();
-		String[] words = append.split(SrtUtils.getSpace());
+		String[] words = append.split(layout.getSpace());
 
 		List<String> ensuredArray = ensureArray(words);
 
 		String newLine = "";
 		for (int i = 0; i < ensuredArray.size(); i++) {
-			if (newLine.isEmpty() || SrtUtils.getWidth(
-					newLine + ensuredArray.get(i)) < SrtUtils.getHalfWidth()) {
-				newLine += ensuredArray.get(i) + SrtUtils.getSpace();
+			if (newLine.isEmpty() || layout.getWidth(
+					newLine + ensuredArray.get(i)) < layout.getHalfWidth()) {
+				newLine += ensuredArray.get(i) + layout.getSpace();
 			} else {
 				newEntry.add(convertLine(newLine.trim()));
-				newLine = ensuredArray.get(i) + SrtUtils.getSpace();
+				newLine = ensuredArray.get(i) + layout.getSpace();
 			}
 		}
 		if (!newLine.isEmpty()) {
@@ -183,9 +167,9 @@ public class DualSrt {
 		List<String> ensured = new LinkedList<String>();
 		for (String s : words) {
 			while (s.length() > 1
-					&& SrtUtils.getWidth(s) > SrtUtils.getHalfWidth()) {
+					&& layout.getWidth(s) > layout.getHalfWidth()) {
 				int end = s.length() - 1;
-				while (end > 1 && SrtUtils.getWidth(s.substring(0, end)) > SrtUtils
+				while (end > 1 && layout.getWidth(s.substring(0, end)) > layout
 						.getHalfWidth()) {
 					end--;
 				}
@@ -204,21 +188,21 @@ public class DualSrt {
 	 * @return
 	 */
 	private String convertLine(String line) {
-		float width = SrtUtils.getWidth(line);
-		double diff = ((SrtUtils.getHalfWidth() - width)
-				/ SrtUtils.getSpaceWidth()) / 2;
+		float width = layout.getWidth(line);
+		double diff = ((layout.getHalfWidth() - width)
+				/ layout.getSpaceWidth()) / 2;
 		double rest = diff % 1;
 		int numSpaces = (int) Math.floor(diff);
-		String additional = (rest >= 0.5) ? SrtUtils.getPadding() : "";
+		String additional = (rest >= 0.5) ? layout.getPadding() : "";
 
 		if (numSpaces < 0) {
 			numSpaces = 0;
 		}
-		String newLine = SrtUtils.getSeparator()
-				+ SrtUtils.repeat(SrtUtils.getPadding(), numSpaces + 1)
+		String newLine = layout.getSeparator()
+				+ layout.getPadding().repeat(numSpaces + 1)
 				+ additional + line
-				+ SrtUtils.repeat(SrtUtils.getPadding(), numSpaces + 1)
-				+ SrtUtils.getSeparator();
+				+ layout.getPadding().repeat(numSpaces + 1)
+				+ layout.getSeparator();
 
 		return newLine;
 	}
@@ -296,7 +280,7 @@ public class DualSrt {
 				endToTime = SrtTime.end(keys[to]);
 			}
 
-			switch (getDesync()) {
+			switch (options.getDesync()) {
 			case LEFT:
 				initCandidate = initFromTime;
 				endCandidate = endToTime;
@@ -325,25 +309,18 @@ public class DualSrt {
 	 * 
 	 * @param fileOuput
 	 *            path of the output file
-	 * @param charsetStr
-	 *            charset of the output file
-	 * @param translate
-	 *            whether or not the subtitles have been translated
-	 * @param merge
-	 *            whether or not the subtitles are merged
 	 * @throws IOException
 	 */
-	public void writeSrt(String fileOuput, String charsetStr, boolean translate,
-			boolean merge) throws IOException {
-		prepare(translate, merge);
+	public void writeSrt(String fileOuput) throws IOException {
+		prepare();
 
-		Charset charset = Charset.forName(charsetStr);
+		Charset charset = Charset.forName(options.getCharset());
 		CharsetEncoder encoder = charset.newEncoder();
 		encoder.onMalformedInput(CodingErrorAction.IGNORE);
 		encoder.onUnmappableCharacter(CodingErrorAction.IGNORE);
 		ByteBuffer entries = encoder.encode(CharBuffer.wrap(formatEntries()));
 		ByteBuffer signature = ByteBuffer
-				.wrap(formatSignature(translate, merge).getBytes(charset));
+				.wrap(formatSignature().getBytes(charset));
 
 		try (FileOutputStream fileOutputStream = new FileOutputStream(
 				new File(fileOuput));
@@ -356,15 +333,11 @@ public class DualSrt {
 	/**
 	 * Returns the merged subtitles in SRT format.
 	 * 
-	 * @param translate
-	 *            whether or not the subtitles have been translated
-	 * @param merge
-	 *            whether or not the subtitles are merged
 	 * @return content of the SRT file
 	 */
-	public String toSrt(boolean translate, boolean merge) {
-		prepare(translate, merge);
-		return formatEntries() + formatSignature(translate, merge);
+	public String toSrt() {
+		prepare();
+		return formatEntries() + formatSignature();
 	}
 
 	/**
@@ -372,17 +345,17 @@ public class DualSrt {
 	 * timings. It is done only once, even if the output is written several
 	 * times.
 	 */
-	private void prepare(boolean translate, boolean merge) {
+	private void prepare() {
 		if (prepared) {
 			return;
 		}
 		prepared = true;
-		boolean horizontal = SrtUtils.isHorizontal();
-		if (!horizontal && (!translate || merge)) {
+		boolean horizontal = layout.isHorizontal();
+		if (!horizontal && (!options.isTranslate() || options.isMerge())) {
 			addPadding();
 		}
-		if (extend) {
-			shiftSubs(extension, progressive);
+		if (options.isExtend()) {
+			shiftSubs(options.getExtensionMillis(), options.isProgressive());
 		}
 		if (horizontal) {
 			// Each subtitle in a single line
@@ -398,12 +371,12 @@ public class DualSrt {
 	}
 
 	private String formatEntries() {
-		boolean horizontal = SrtUtils.isHorizontal();
-		String blankLine = horizontal ? "" : SrtUtils.getBlankLine();
-		String separator = SrtUtils.getSeparator().trim().isEmpty() ? SPACE_HTML
-				: SrtUtils.getSeparator();
+		boolean horizontal = layout.isHorizontal();
+		String blankLine = horizontal ? "" : layout.getBlankLine();
+		String separator = layout.getSeparator().trim().isEmpty() ? SPACE_HTML
+				: layout.getSeparator();
 		String horizontalSeparator = SrtUtils.EOL
-				+ (SrtUtils.isUsingSeparator() ? separator + SrtUtils.EOL : "");
+				+ (layout.isUsingSeparator() ? separator + SrtUtils.EOL : "");
 
 		StringBuilder out = new StringBuilder();
 		int j = 0;
@@ -422,24 +395,24 @@ public class DualSrt {
 					List<String> parts = new LinkedList<String>();
 					if (i < entries[0].size()
 							&& !entries[0].get(i).isEmpty()) {
-						parts.add(String.format(SrtUtils.getParsedLeftColor(),
+						parts.add(String.format(layout.getLeftFormat(),
 								entries[0].get(i)));
 					}
 					if (entries.length > 1 && i < entries[1].size()
 							&& !entries[1].get(i).isEmpty()) {
-						parts.add(String.format(SrtUtils.getParsedRightColor(),
+						parts.add(String.format(layout.getRightFormat(),
 								entries[1].get(i)));
 					}
 					line = String.join(horizontalSeparator, parts);
 				} else {
 					String left = i < entries[0].size() ? entries[0].get(i)
 							: blankLine;
-					line = String.format(SrtUtils.getParsedLeftColor(), left);
+					line = String.format(layout.getLeftFormat(), left);
 					if (entries.length > 1) {
 						String right = i < entries[1].size()
 								? entries[1].get(i)
 								: blankLine;
-						line += String.format(SrtUtils.getParsedRightColor(),
+						line += String.format(layout.getRightFormat(),
 								right);
 					}
 				}
@@ -452,9 +425,9 @@ public class DualSrt {
 		return out.toString();
 	}
 
-	private String formatSignature(boolean translate, boolean merge) {
+	private String formatSignature() {
 		StringBuilder out = new StringBuilder();
-		for (String s : signature(translate, merge)) {
+		for (String s : signature()) {
 			out.append(s).append(SrtUtils.EOL);
 		}
 		return out.append(SrtUtils.EOL).toString();
@@ -466,20 +439,22 @@ public class DualSrt {
 	 * @param subs
 	 * @throws ParseException
 	 */
-	private List<String> signature(boolean translate, boolean merge) {
+	private List<String> signature() {
+		boolean translate = options.isTranslate();
+		boolean merge = options.isMerge();
 		List<String> signature = new LinkedList<String>();
 		if (subtitles.isEmpty()) {
 			return signature;
 		}
 		long end = SrtTime.end(subtitles.lastKey());
-		String newTime = SrtTime.timing(end + signatureGap,
-				end + signatureTime);
+		String newTime = SrtTime.timing(end + options.getSignatureGap(),
+				end + options.getSignatureTime());
 		signature.add(String.valueOf(subtitles.size() + 1));
 		signature.add(newTime);
 		String signatureText = "";
-		if (translate & merge) {
+		if (translate && merge) {
 			signatureText = I18N.getText("Merger.signatureboth.text");
-		} else if (translate & !merge) {
+		} else if (translate && !merge) {
 			signatureText = I18N.getText("Merger.signaturetranslated.text");
 		} else {
 			signatureText = I18N.getText("Merger.signature.text");
@@ -524,7 +499,7 @@ public class DualSrt {
 				} else {
 					// Extend until the next entry, but never shorten
 					newTime = SrtTime.timing(tsBeforeInit,
-							Math.max(tsBeforeEnd, init - gap));
+							Math.max(tsBeforeEnd, init - options.getGap()));
 					log.debug("Shift {} to {}", timeBefore, newTime);
 				}
 				newSubtitles.put(newTime, entries);
@@ -553,8 +528,5 @@ public class DualSrt {
 		return subtitles.size();
 	}
 
-	public DesyncMode getDesync() {
-		return desync;
-	}
 
 }

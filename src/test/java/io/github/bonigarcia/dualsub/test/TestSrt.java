@@ -16,10 +16,10 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
-import io.github.bonigarcia.dualsub.srt.DesyncMode;
+import io.github.bonigarcia.dualsub.gui.FontMeasurer;
+import io.github.bonigarcia.dualsub.srt.MergeOptions;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.Charset;
 
 import java.io.File;
@@ -48,8 +48,6 @@ public class TestSrt {
 		String srtEnFile = "Game of Thrones 1x01 - Winter Is Coming (English).srt";
 		String srtEsFile = "Game of Thrones 1x01 - Winter Is Coming (Spanish).srt";
 
-		SrtUtils.init("624", "Tahoma", 17, false, false, ".", 50, false, null,
-				null);
 		srtEn = new Srt(srtEnFile);
 		srtEs = new Srt(srtEsFile);
 		Properties properties = new Properties();
@@ -57,8 +55,9 @@ public class TestSrt {
 				.getContextClassLoader()
 				.getResourceAsStream("dualsub.properties");
 		properties.load(inputStream);
-		merger = new Merger(".", true, 1000, true, properties,
-				Charset.ISO88591, DesyncMode.LEFT, false, true);
+		merger = new Merger(".",
+				new MergeOptions(new FontMeasurer("Tahoma", 17))
+						.properties(properties).charset(Charset.ISO88591));
 	}
 
 	@Test
