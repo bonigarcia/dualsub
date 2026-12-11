@@ -16,17 +16,15 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
-import io.github.bonigarcia.dualsub.util.Charset;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.io.InputStream;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.xml.sax.SAXException;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import io.github.bonigarcia.dualsub.util.Charset;
 
 /**
  * TestCharset.
@@ -36,50 +34,19 @@ import org.xml.sax.SAXException;
  */
 public class TestCharset {
 
-	private static final Logger log = LoggerFactory
-			.getLogger(TestCharset.class);
-
-	@Disabled
-	@Test
-	public void testCharsetGoT() throws IOException, SAXException {
-		String gotEnFile = "Game of Thrones 1x01 - Winter Is Coming (English).srt";
-		String gotEsFile = "Game of Thrones 1x01 - Winter Is Coming (Spanish).srt";
-
-		InputStream isEsFile = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream(gotEsFile);
-		InputStream isEnFile = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream(gotEnFile);
-
-		log.info(Charset.detect(isEnFile));
-		Assertions.assertEquals(Charset.UTF8, Charset.detect(isEnFile));
-		log.info(Charset.detect(isEsFile));
-		Assertions.assertEquals(Charset.ISO88591, Charset.detect(isEsFile));
+	@ParameterizedTest
+	@CsvSource(delimiter = ';', value = {
+			"Game of Thrones 1x01 - Winter Is Coming (English).srt;UTF-8",
+			"Game of Thrones 1x01 - Winter Is Coming (Spanish).srt;WINDOWS-1252",
+			"Breaking Bad 5x09 - Blood Money (English).srt;UTF-8",
+			"Breaking Bad 5x09 - Blood Money (Spanish).srt;WINDOWS-1252",
+			"Exceptions (English).srt;US-ASCII" })
+	public void testDetectCharset(String file, String expectedCharset)
+			throws IOException {
+		try (InputStream inputStream = Thread.currentThread()
+				.getContextClassLoader().getResourceAsStream(file)) {
+			assertEquals(expectedCharset, Charset.detect(inputStream));
+		}
 	}
 
-	@Disabled
-	@Test
-	public void testCharsetBB() throws IOException, SAXException {
-		String bbEn = "Breaking Bad 5x09 - Blood Money (English).srt";
-		String bbEs = "Breaking Bad 5x09 - Blood Money (Spanish).srt";
-
-		InputStream isEsFile = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream(bbEs);
-		InputStream isEnFile = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream(bbEn);
-
-		log.info(Charset.detect(isEnFile));
-		Assertions.assertEquals(Charset.UTF8, Charset.detect(isEnFile));
-		log.info(Charset.detect(isEsFile));
-		Assertions.assertEquals(Charset.ISO88591, Charset.detect(isEsFile));
-	}
-
-	@Disabled
-	@Test
-	public void testCharsetSH() throws IOException {
-		String fileStr1 = "Sherlock 3x01 - The Empty Hearse (English).srt";
-		String fileStr2 = "Sherlock 3x01 - The Empty Hearse (Español (España)).srt";
-
-		log.info(Charset.detect(fileStr1));
-		log.info(Charset.detect(fileStr2));
-	}
 }

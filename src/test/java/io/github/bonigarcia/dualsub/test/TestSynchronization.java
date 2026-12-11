@@ -22,7 +22,6 @@ import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.SrtUtils;
 import io.github.bonigarcia.dualsub.util.Charset;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.ParseException;
@@ -31,8 +30,6 @@ import java.util.Properties;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * TestSynchronization.
@@ -41,9 +38,6 @@ import org.slf4j.LoggerFactory;
  * @since 1.0.0
  */
 public class TestSynchronization {
-
-	private static final Logger log = LoggerFactory
-			.getLogger(TestSynchronization.class);
 
 	private Properties properties;
 
@@ -72,37 +66,12 @@ public class TestSynchronization {
 
 		DualSrt dualSrt1 = merger.mergeSubs(srtLeft, srtRight);
 		String mergedFileName1 = merger.getMergedFileName(srtLeft, srtRight);
-		// dualSrt1.writeSrt(mergedFileName1, Charset.ISO88591,
-		// merger.isTranslate(), merger.isMerge());
 
 		DualSrt dualSrt2 = merger.mergeSubs(srtRight, srtLeft);
 		String mergedFileName2 = merger.getMergedFileName(srtRight, srtLeft);
-		// dualSrt2.writeSrt(mergedFileName2, Charset.ISO88591,
-		// merger.isTranslate(), merger.isMerge());
 
 		Assertions.assertEquals(dualSrt1.size(), dualSrt2.size());
 		Assertions.assertEquals(mergedFileName1, mergedFileName2);
-	}
-
-	@Test
-	public void testDjango() throws ParseException, IOException {
-		// Initial configuration
-		SrtUtils.init("720", "Tahoma", 17, true, true, ".", 50, false, null,
-				null);
-
-		// Input subtitles
-		Srt srtLeft = new Srt("Django Unchained (English).srt");
-		Srt srtRight = new Srt("Django Unchained (Spanish).srt");
-
-		// Merge
-		Merger merger = new Merger(".", false, 1000, false, properties,
-				Charset.ISO88591, 2, false, true);
-		DualSrt dualSrt = merger.mergeSubs(srtLeft, srtRight);
-		String mergedFileName = merger.getMergedFileName(srtLeft, srtRight);
-		dualSrt.writeSrt(mergedFileName, merger.getCharset(),
-				merger.isTranslate(), merger.isMerge());
-		log.info(mergedFileName + " " + Charset.detect(mergedFileName));
-		new File(mergedFileName).delete();
 	}
 
 }

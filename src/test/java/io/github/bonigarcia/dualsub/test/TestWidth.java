@@ -16,14 +16,12 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
-import io.github.bonigarcia.dualsub.srt.SrtUtils;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.IOException;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import io.github.bonigarcia.dualsub.srt.SrtUtils;
 
 /**
  * TestWidth.
@@ -33,63 +31,27 @@ import org.slf4j.LoggerFactory;
  */
 public class TestWidth {
 
-	private static final Logger log = LoggerFactory.getLogger(TestWidth.class);
-
-	@BeforeEach
-	public void setup() throws IOException {
+	@Test
+	public void testFontWidth() {
 		SrtUtils.init("624", "Tahoma", 17, true, true, ".", 50, false, null,
 				null);
+		int shortWidth = SrtUtils.getWidth("12345678901234");
+		int longWidth = SrtUtils.getWidth("1234567890123456789012345678");
+		assertTrue(shortWidth > 0);
+		assertTrue(longWidth > shortWidth);
+		assertEquals(0, SrtUtils.getWidth(""));
 	}
 
 	@Test
-	public void calculateWidhtArial() {
-		log.info("Arial very small "
-				+ SrtUtils
-						.getWidth("123456789012345678901234567890123456789012345678901"));
-		log.info("Arial small "
-				+ SrtUtils
-						.getWidth("123456789012345678901234567890123456789041"));
-		log.info("Arial normal "
-				+ SrtUtils.getWidth("12345678901234567890123456789012345678"));
-		log.info("Arial big "
-				+ SrtUtils.getWidth("1234567890123456789012345678"));
-		log.info("Arial very big " + SrtUtils.getWidth("12345678901234"));
-		log.info("-----------");
-
-	}
-
-	@Test
-	public void calculateWidhtTahoma() {
-		log.info("Tahoma very small "
-				+ SrtUtils
-						.getWidth("123456789012345678901234567890123456789012345678901"));
-		log.info("Tahoma small "
-				+ SrtUtils
-						.getWidth("123456789012345678901234567890123456789041345"));
-		log.info("Tahoma normal "
-				+ SrtUtils.getWidth("12345678901234567890123456789012345678"));
-		log.info("Tahoma big "
-				+ SrtUtils.getWidth("1234567890123456789012345678"));
-		log.info("Tahoma very big " + SrtUtils.getWidth("12345678901234"));
-		log.info("-----------");
-
-	}
-
-	@Test
-	public void calculateWidhtVerdana() {
-		log.info("Verdana very small "
-				+ SrtUtils
-						.getWidth("12345678901234567890123456789012345678901"));
-		log.info("Verdana small "
-				+ SrtUtils.getWidth("12345678901234567890123456789012345678"));
-		log.info("Verdana normal "
-				+ SrtUtils.getWidth("123456789012345678901234567890123"));
-		log.info("Verdana big "
-				+ SrtUtils.getWidth("1234567890123456789012345"));
-		log.info("Verdana very big " + SrtUtils.getWidth("123456789012"));
-		log.info("-----------");
-
-		// TV Samsung : Custom 370 px
+	public void testCustomMeasurer() {
+		// 624 px minus a guard of 24 px, 10 px per character
+		SrtUtils.init("624", text -> text.length() * 10, true, false, ".", 24,
+				false, null, null);
+		assertEquals(50, SrtUtils.getWidth("Hello"));
+		assertEquals(600, SrtUtils.getMaxWidth());
+		assertEquals(10, SrtUtils.getSpaceWidth());
+		// Half of the screen minus a gap of two spaces
+		assertEquals(280, SrtUtils.getHalfWidth());
 	}
 
 }
