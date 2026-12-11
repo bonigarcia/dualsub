@@ -16,6 +16,7 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
+import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
@@ -62,7 +63,7 @@ public class TestSynchronization {
 
 		// Merge
 		Merger merger = new Merger(".", false, 1000, false, properties,
-				Charset.ISO88591, 2, false, true);
+				Charset.ISO88591, DesyncMode.MAX, false, true);
 
 		DualSrt dualSrt1 = merger.mergeSubs(srtLeft, srtRight);
 		String mergedFileName1 = merger.getMergedFileName(srtLeft, srtRight);

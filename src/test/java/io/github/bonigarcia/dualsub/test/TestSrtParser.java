@@ -36,8 +36,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
+import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Entry;
 import io.github.bonigarcia.dualsub.srt.Merger;
@@ -128,8 +129,8 @@ public class TestSrtParser {
 	}
 
 	@ParameterizedTest
-	@ValueSource(ints = { 0, 1, 2, 3 })
-	public void testMergeWithEmptyEntries(int desync) throws Exception {
+	@EnumSource(DesyncMode.class)
+	public void testMergeWithEmptyEntries(DesyncMode desync) throws Exception {
 		Srt left = parse("1\n00:00:01,000 --> 00:00:02,000\nHello\n\n"
 				+ "2\n00:00:05,000 --> 00:00:06,000\n\n\n\n"
 				+ "3\n00:00:07,000 --> 00:00:08,000\nBye\n");
@@ -170,7 +171,7 @@ public class TestSrtParser {
 		Srt left = parse("1\n00:00:01,000 --> 00:00:02,000\n\n");
 		Srt right = parse("");
 		Merger merger = new Merger(tempDir.toString(), true, 1000, true,
-				properties, Charset.UTF8, 0, false, true);
+				properties, Charset.UTF8, DesyncMode.LEFT, false, true);
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		String out = tempDir.resolve("empty.srt").toString();
 		dualSrt.writeSrt(out, Charset.UTF8, false, true);

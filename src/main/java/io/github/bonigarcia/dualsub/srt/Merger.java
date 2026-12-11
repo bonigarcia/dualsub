@@ -42,13 +42,13 @@ public class Merger {
 	private boolean progressive;
 	private Properties properties;
 	private String charset;
-	private int desynch;
+	private DesyncMode desync;
 	private boolean translate;
 	private boolean merge;
 
 	public Merger(String outputFolder, boolean extend, int extension,
 			boolean progressive, Properties properties, String charset,
-			int desynch, boolean translate, boolean merge) {
+			DesyncMode desync, boolean translate, boolean merge) {
 		this.outputFolder = outputFolder;
 		this.extend = extend;
 		// Extension should be in ms, and GUI asks for it in seconds
@@ -56,13 +56,13 @@ public class Merger {
 		this.progressive = progressive;
 		this.properties = properties;
 		this.charset = charset;
-		this.desynch = desynch;
+		this.desync = desync;
 		this.translate = translate;
 		this.merge = merge;
 	}
 
 	public DualSrt mergeSubs(Srt srtLeft, Srt srtRigth) {
-		DualSrt dualSrt = new DualSrt(properties, getDesynch(), extend,
+		DualSrt dualSrt = new DualSrt(properties, getDesync(), extend,
 				extension, progressive);
 
 		Map<String, Entry> subtitlesLeft = new TreeMap<String, Entry>(
@@ -194,13 +194,8 @@ public class Merger {
 		return merge;
 	}
 
-	/**
-	 * 0 = left; 1 = right; 2 = max; 3 = min
-	 * 
-	 * @return
-	 */
-	public int getDesynch() {
-		return desynch;
+	public DesyncMode getDesync() {
+		return desync;
 	}
 
 }

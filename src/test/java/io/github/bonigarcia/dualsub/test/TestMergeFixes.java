@@ -35,6 +35,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
@@ -89,7 +90,8 @@ public class TestMergeFixes {
 	private Merger merger(boolean extend, boolean progressive, int desync,
 			boolean translate, boolean merge) {
 		return new Merger(tempDir.toString(), extend, 1, progressive,
-				properties, "UTF-8", desync, translate, merge);
+				properties, "UTF-8", DesyncMode.fromIndex(desync), translate,
+				merge);
 	}
 
 	private List<String> merge(Merger merger, Srt left, Srt right)

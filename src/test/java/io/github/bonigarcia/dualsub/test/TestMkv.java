@@ -39,6 +39,7 @@ import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
 import io.github.bonigarcia.dualsub.mkv.MkvTrack;
 import io.github.bonigarcia.dualsub.mkv.MkvTrackSelector;
+import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Entry;
 import io.github.bonigarcia.dualsub.srt.Merger;
@@ -166,7 +167,7 @@ public class TestMkv {
 				null);
 		File outputFolder = Files.createTempDirectory("dualsub").toFile();
 		Merger merger = new Merger(outputFolder.getAbsolutePath(), false,
-				1000, false, properties, "UTF-8", 0, false, true);
+				1000, false, properties, "UTF-8", DesyncMode.LEFT, false, true);
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		String mergedFileName = merger.getMergedFileName(left, right);
 		assertEquals(new File(outputFolder, "sample.srt").getAbsolutePath(),

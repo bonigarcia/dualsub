@@ -16,6 +16,7 @@
  */
 package io.github.bonigarcia.dualsub.test;
 
+import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.SrtUtils;
@@ -57,7 +58,7 @@ public class TestSrt {
 				.getResourceAsStream("dualsub.properties");
 		properties.load(inputStream);
 		merger = new Merger(".", true, 1000, true, properties,
-				Charset.ISO88591, 0, false, true);
+				Charset.ISO88591, DesyncMode.LEFT, false, true);
 	}
 
 	@Test

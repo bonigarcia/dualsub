@@ -19,6 +19,7 @@ package io.github.bonigarcia.dualsub.gui;
 import io.github.bonigarcia.dualsub.mkv.MkvParser;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitle;
 import io.github.bonigarcia.dualsub.mkv.MkvSubtitleFile;
+import io.github.bonigarcia.dualsub.srt.DesyncMode;
 import io.github.bonigarcia.dualsub.srt.DualSrt;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
@@ -91,7 +92,8 @@ public class Worker extends SwingWorker<Integer, String> {
 						.getProgressiveCheckBox().isSelected(),
 				parent.getProperties(), ((CharsetItem) parent.getPanelOutput()
 						.getCharsetComboBox().getSelectedItem()).getId(),
-				parent.getPanelTiming().getDesyncComboBox().getSelectedIndex(),
+				DesyncMode.fromIndex(parent.getPanelTiming().getDesyncComboBox()
+						.getSelectedIndex()),
 				translate, merge);
 
 		SrtUtils.init(

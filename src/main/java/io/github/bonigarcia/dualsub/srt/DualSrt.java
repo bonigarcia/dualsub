@@ -51,14 +51,14 @@ public class DualSrt {
 	private int signatureGap;
 	private int signatureTime;
 	private int gap;
-	private int desync;
+	private DesyncMode desync;
 	private int extension;
 	private boolean extend;
 	private boolean progressive;
 
 	private final String SPACE_HTML = "&nbsp;";
 
-	public DualSrt(Properties properties, int desync, boolean extend,
+	public DualSrt(Properties properties, DesyncMode desync, boolean extend,
 			int extension, boolean progressive) {
 		this.extend = extend;
 		this.extension = extension;
@@ -296,23 +296,19 @@ public class DualSrt {
 			}
 
 			switch (getDesync()) {
-			case 0:
-				// Left
+			case LEFT:
 				initCandidate = initFromTime;
 				endCandidate = endToTime;
 				break;
-			case 1:
-				// Right
+			case RIGHT:
 				initCandidate = initTime;
 				endCandidate = endTime;
 				break;
-			case 2:
-				// Max
+			case MAX:
 				initCandidate = Math.min(initTime, initFromTime);
 				endCandidate = Math.max(endTime, endToTime);
 				break;
-			case 3:
-				// Min
+			case MIN:
 				initCandidate = Math.max(initTime, initFromTime);
 				endCandidate = Math.min(endTime, endToTime);
 				break;
@@ -536,7 +532,7 @@ public class DualSrt {
 		return subtitles.size();
 	}
 
-	public int getDesync() {
+	public DesyncMode getDesync() {
 		return desync;
 	}
 
