@@ -118,4 +118,17 @@ public class TestMergeFixes {
 				"The first line should not be empty: " + lines);
 	}
 
+	@Test
+	public void testProgressiveExtensionWithSingleSubtitle()
+			throws Exception {
+		// Translation without merging: one column, extended 1 s per line
+		init(false, false);
+		List<String> lines = merge(merger(true, true, 0, true, false),
+				srt("left.srt",
+						"1\n00:00:01,000 --> 00:00:02,000\nOne\nTwo\n\n"
+								+ "2\n00:00:10,000 --> 00:00:11,000\nThree\n"),
+				srt("right.srt", ""));
+		assertEquals("00:00:01,000 --> 00:00:04,000", lines.get(1));
+	}
+
 }

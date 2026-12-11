@@ -543,9 +543,9 @@ public class DualSrt {
 				if (init != null) {
 					entries = subtitles.get(timeBefore);
 					if (progressive) {
-						shiftTime = entries.length > 1 ? extension
-								* Math.max(entries[0].size(), entries[1].size())
-								: entries[0].size();
+						shiftTime = extension * (entries.length > 1
+								? Math.max(entries[0].size(), entries[1].size())
+								: entries[0].size());
 					}
 					if (tsBeforeEnd.getTime() + shiftTime < init.getTime()) {
 						newTime = SrtUtils.createSrtTime(tsBeforeInit,
