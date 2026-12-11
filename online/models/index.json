@@ -21,6 +21,86 @@
         "vocab": "es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/vocab.esen.spm.gz"
       },
       "size": 26241052
+    },
+    "en-fr": {
+      "from": "en",
+      "to": "fr",
+      "files": {
+        "model": "en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/model.enfr.intgemm.alphas.bin.gz",
+        "lex": "en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/lex.50.50.enfr.s2t.bin.gz",
+        "vocab": "en-fr/retrain_hr_NLIxDbE1TBGyOTI-zwZagw/vocab.enfr.spm.gz"
+      },
+      "size": 25752472
+    },
+    "fr-en": {
+      "from": "fr",
+      "to": "en",
+      "files": {
+        "model": "fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/model.fren.intgemm.alphas.bin.gz",
+        "lex": "fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/lex.50.50.fren.s2t.bin.gz",
+        "vocab": "fr-en/retrain_hr_EFgIftH_RrCyzl5gjemVNg/vocab.fren.spm.gz"
+      },
+      "size": 26234715
+    },
+    "en-de": {
+      "from": "en",
+      "to": "de",
+      "files": {
+        "model": "en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/model.ende.intgemm.alphas.bin.gz",
+        "lex": "en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/lex.50.50.ende.s2t.bin.gz",
+        "vocab": "en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/vocab.ende.spm.gz"
+      },
+      "size": 25720702
+    },
+    "de-en": {
+      "from": "de",
+      "to": "en",
+      "files": {
+        "model": "de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/model.deen.intgemm.alphas.bin.gz",
+        "lex": "de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/lex.50.50.deen.s2t.bin.gz",
+        "vocab": "de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/vocab.deen.spm.gz"
+      },
+      "size": 25444292
+    },
+    "en-it": {
+      "from": "en",
+      "to": "it",
+      "files": {
+        "model": "en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/model.enit.intgemm.alphas.bin.gz",
+        "lex": "en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/lex.50.50.enit.s2t.bin.gz",
+        "vocab": "en-it/retrain_hr_fix_names_GPSr_u8PSmC9fOx1ZDCHoA/vocab.enit.spm.gz"
+      },
+      "size": 26509835
+    },
+    "it-en": {
+      "from": "it",
+      "to": "en",
+      "files": {
+        "model": "it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/model.iten.intgemm.alphas.bin.gz",
+        "lex": "it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/lex.50.50.iten.s2t.bin.gz",
+        "vocab": "it-en/retrain_hr_d1nPDwVeSD6t-HdtWA4xNg/vocab.iten.spm.gz"
+      },
+      "size": 26242301
+    },
+    "en-pt": {
+      "from": "en",
+      "to": "pt",
+      "files": {
+        "model": "en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/model.enpt.intgemm.alphas.bin.gz",
+        "lex": "en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/lex.50.50.enpt.s2t.bin.gz",
+        "vocab": "en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/vocab.enpt.spm.gz"
+      },
+      "size": 25866313
+    },
+    "pt-en": {
+      "from": "pt",
+      "to": "en",
+      "files": {
+        "model": "pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/model.pten.intgemm.alphas.bin.gz",
+        "lex": "pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/lex.50.50.pten.s2t.bin.gz",
+        "vocab": "pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/vocab.pten.spm.gz"
+      },
+      "size": 25596942
     }
   }
 }
