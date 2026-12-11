@@ -173,4 +173,15 @@ public class TestMergeFixes {
 				lines.subList(0, 8));
 	}
 
+	@Test
+	public void testColorsInInit() throws Exception {
+		SrtUtils.init("600", text -> text.length() * 10, true, false, "|", 40,
+				true, "red", "blue");
+		List<String> lines = merge(merger(false, false, 0, false, true),
+				srt("left.srt", "1\n00:00:01,000 --> 00:00:02,000\nLeft\n"),
+				srt("right.srt", "1\n00:00:01,000 --> 00:00:02,000\nRight\n"));
+		assertEquals("<font color=\"red\">Left</font>", lines.get(2));
+		assertEquals("<font color=\"blue\">Right</font>", lines.get(3));
+	}
+
 }

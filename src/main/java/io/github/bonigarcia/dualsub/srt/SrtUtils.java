@@ -113,6 +113,8 @@ public class SrtUtils {
 		srtUtils.usingSpace = space;
 		srtUtils.usingSeparator = separator;
 		srtUtils.horizontal = horizontal;
+		srtUtils.leftColor = leftColor;
+		srtUtils.rightColor = rightColor;
 		srtUtils.separatorWidth = separator & !horizontal ? getWidth(srtUtils.separator)
 				: 0;
 
