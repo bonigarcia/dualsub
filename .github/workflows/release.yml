@@ -72,9 +72,19 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y fakeroot
 
-      - name: Install WiX (Windows)
+      - name: WiX on PATH (Windows)
         if: runner.os == 'Windows'
-        run: choco install wixtoolset --version 3.14.1 -y --no-progress
+        shell: bash
+        run: |
+          # WiX 3 is preinstalled in the Windows runners; install it otherwise
+          if ! command -v candle >/dev/null; then
+            WIX_BIN=$(ls -d "/c/Program Files (x86)/WiX Toolset v3"*/bin 2>/dev/null | tail -1)
+            if [ -z "$WIX_BIN" ]; then
+              choco install wixtoolset -y --no-progress
+              WIX_BIN=$(ls -d "/c/Program Files (x86)/WiX Toolset v3"*/bin | tail -1)
+            fi
+            cygpath -w "$WIX_BIN" >> "$GITHUB_PATH"
+          fi
 
       - name: Build installer
         shell: bash
