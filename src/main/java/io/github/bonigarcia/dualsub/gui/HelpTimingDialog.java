@@ -24,6 +24,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 
+import net.miginfocom.swing.MigLayout;
+
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -62,87 +64,74 @@ public class HelpTimingDialog extends HelpParent {
 		this.setResizable(false);
 		getContentPane().setLayout(new BorderLayout());
 		JPanel panel = new JPanel();
-		panel.setLayout(null);
-		panel.setPreferredSize(new Dimension(getWidth(), getHeight() + 1000));
+		panel.setLayout(new MigLayout("wrap 1, insets 20 23 20 23", "[440!]", "[]10[]"));
 		panel.setBackground(parent.getBackground());
 		JScrollPane scroll = new JScrollPane(panel,
-				JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+				JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
 				JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		scroll.getVerticalScrollBar().setUnitIncrement(16);
 		getContentPane().add(scroll);
 
 		// Title
-		final String title = I18N.getHtmlText("PanelOutput.border.text");
+		final String title = I18N.getHtmlText("PanelTiming.border.text");
 		setTitle(I18N.getText("Window.name.text"));
 		JLabel lblTitle = new JLabel(title);
 		lblTitle.setFont(new Font("Lucida", Font.BOLD, 20));
-		lblTitle.setBounds(marginLeft, 21, 435, 25);
 		panel.add(lblTitle);
 
 		// Content
 		JLabel lblContent01 = new JLabel(
 				I18N.getHtmlText("HelpTimingDialog.help.01"));
-		lblContent01.setBounds(marginLeft, 50, 435, 220);
 		panel.add(lblContent01);
 
 		JLabel lblContent02 = new JLabel(I18N.getHtmlText(
 				"HelpTimingDialog.help.02", Html.BOLD));
-		lblContent02.setBounds(marginLeft, 270, 435, 20);
 		panel.add(lblContent02);
 
 		ImageIcon sampleIcon1 = new ImageIcon(
 				ClassLoader.getSystemResource("img/cosmos1.gif"));
 		JLabel sampleLabel1 = new JLabel();
 		sampleLabel1.setIcon(sampleIcon1);
-		sampleLabel1.setBounds(marginLeft, 290, 240, 176);
 		panel.add(sampleLabel1);
 
 		JLabel lblContent03 = new JLabel(I18N.getHtmlText(
 				"HelpTimingDialog.help.03", Html.BOLD));
-		lblContent03.setBounds(marginLeft, 466, 435, 20);
 		panel.add(lblContent03);
 
 		ImageIcon sampleIcon2 = new ImageIcon(
 				ClassLoader.getSystemResource("img/cosmos2.gif"));
 		JLabel sampleLabel2 = new JLabel();
 		sampleLabel2.setIcon(sampleIcon2);
-		sampleLabel2.setBounds(marginLeft, 486, 240, 176);
 		panel.add(sampleLabel2);
 
 		JLabel lblContent04 = new JLabel(I18N.getHtmlText(
 				"HelpTimingDialog.help.04", Html.BOLD));
-		lblContent04.setBounds(marginLeft, 662, 435, 20);
 		panel.add(lblContent04);
 
 		ImageIcon sampleIcon3 = new ImageIcon(
 				ClassLoader.getSystemResource("img/cosmos3.gif"));
 		JLabel sampleLabel3 = new JLabel();
 		sampleLabel3.setIcon(sampleIcon3);
-		sampleLabel3.setBounds(marginLeft, 682, 240, 176);
 		panel.add(sampleLabel3);
 
 		JLabel lblContent05 = new JLabel(
 				I18N.getHtmlText("HelpTimingDialog.help.05"));
-		lblContent05.setBounds(marginLeft, 858, 435, 60);
 		panel.add(lblContent05);
 
 		JLabel lblContent06 = new JLabel(I18N.getHtmlText(
 				"HelpTimingDialog.help.06", Html.MONOSPACE));
-		lblContent06.setBounds(marginLeft, 918, 435, 130);
 		panel.add(lblContent06);
 
 		JLabel lblContent07 = new JLabel(
 				I18N.getHtmlText("HelpTimingDialog.help.07"));
-		lblContent07.setBounds(marginLeft, 1048, 435, 60);
 		panel.add(lblContent07);
 
 		JLabel lblContent08 = new JLabel(
 				I18N.getHtmlText("HelpTimingDialog.help.08"));
-		lblContent08.setBounds(marginLeft, 1108, 435, 160);
 		panel.add(lblContent08);
 
 		JLabel lblContent09 = new JLabel(
 				I18N.getHtmlText("HelpTimingDialog.help.09"));
-		lblContent09.setBounds(marginLeft, 1268, 435, 150);
 		panel.add(lblContent09);
 
 		// Borders (for debug purposes)

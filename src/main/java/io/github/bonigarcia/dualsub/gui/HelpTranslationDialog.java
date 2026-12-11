@@ -23,6 +23,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 
+import net.miginfocom.swing.MigLayout;
+
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -48,7 +50,7 @@ public class HelpTranslationDialog extends HelpParent {
 
 	public HelpTranslationDialog(DualSub parent, boolean modal) {
 		super(parent, modal);
-		setHeight(330);
+		setHeight(420);
 		parent.setHelpTranslation(this);
 	}
 
@@ -60,12 +62,12 @@ public class HelpTranslationDialog extends HelpParent {
 		this.setResizable(false);
 		getContentPane().setLayout(new BorderLayout());
 		JPanel panel = new JPanel();
-		panel.setLayout(null);
-		panel.setPreferredSize(new Dimension(getWidth(), getHeight()));
+		panel.setLayout(new MigLayout("wrap 1, insets 20 23 20 23", "[440!]", "[]10[]"));
 		panel.setBackground(parent.getBackground());
 		JScrollPane scroll = new JScrollPane(panel,
-				JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+				JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
 				JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		scroll.getVerticalScrollBar().setUnitIncrement(16);
 		getContentPane().add(scroll);
 
 		// Title
@@ -73,18 +75,15 @@ public class HelpTranslationDialog extends HelpParent {
 		setTitle(I18N.getText("Window.name.text"));
 		JLabel lblTitle = new JLabel(title);
 		lblTitle.setFont(new Font("Lucida", Font.BOLD, 20));
-		lblTitle.setBounds(marginLeft, 21, 435, 25);
 		panel.add(lblTitle);
 
 		// Content
 		JLabel lblContent01 = new JLabel(
 				I18N.getHtmlText("HelpTranslationDialog.help.01"));
-		lblContent01.setBounds(marginLeft, 50, 435, 80);
 		panel.add(lblContent01);
 
 		JLabel lblContent02 = new JLabel(
 				I18N.getHtmlText("HelpTranslationDialog.help.02"));
-		lblContent02.setBounds(marginLeft, 130, 435, 140);
 		panel.add(lblContent02);
 
 		// Borders (for debug purposes)

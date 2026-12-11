@@ -24,6 +24,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 
+import net.miginfocom.swing.MigLayout;
+
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -61,12 +63,12 @@ public class HelpOutputDialog extends HelpParent {
 		this.setResizable(false);
 		getContentPane().setLayout(new BorderLayout());
 		JPanel panel = new JPanel();
-		panel.setLayout(null);
-		panel.setPreferredSize(new Dimension(getWidth(), getHeight() + 100));
+		panel.setLayout(new MigLayout("wrap 1, insets 20 23 20 23", "[540!]", "[]10[]"));
 		panel.setBackground(parent.getBackground());
 		JScrollPane scroll = new JScrollPane(panel,
-				JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+				JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
 				JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		scroll.getVerticalScrollBar().setUnitIncrement(16);
 		getContentPane().add(scroll);
 
 		// Title
@@ -74,28 +76,23 @@ public class HelpOutputDialog extends HelpParent {
 		setTitle(I18N.getText("Window.name.text"));
 		JLabel lblTitle = new JLabel(title);
 		lblTitle.setFont(new Font("Lucida", Font.BOLD, 20));
-		lblTitle.setBounds(marginLeft, 21, 535, 25);
 		panel.add(lblTitle);
 
 		// Content
 		JLabel lblContent01 = new JLabel(
 				I18N.getHtmlText("HelpOutputDialog.help.01"));
-		lblContent01.setBounds(marginLeft, 50, 535, 230);
 		panel.add(lblContent01);
 
 		JLabel lblContent02 = new JLabel(I18N.getHtmlText(
 				"HelpOutputDialog.help.02", Html.MONOSPACE));
-		lblContent02.setBounds(marginLeft, 280, 535, 120);
 		panel.add(lblContent02);
 
 		JLabel lblContent03 = new JLabel(
 				I18N.getHtmlText("HelpOutputDialog.help.03"));
-		lblContent03.setBounds(marginLeft, 400, 535, 40);
 		panel.add(lblContent03);
 
 		JLabel lblContent04 = new JLabel(I18N.getHtmlText(
 				"HelpOutputDialog.help.04", Html.MONOSPACE));
-		lblContent04.setBounds(marginLeft, 440, 535, 70);
 		panel.add(lblContent04);
 
 		// Borders (for debug purposes)

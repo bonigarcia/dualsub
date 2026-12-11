@@ -23,6 +23,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 
+import net.miginfocom.swing.MigLayout;
+
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -60,12 +62,12 @@ public class HelpSubtitlesDialog extends HelpParent {
 		this.setResizable(false);
 		getContentPane().setLayout(new BorderLayout());
 		JPanel panel = new JPanel();
-		panel.setLayout(null);
-		panel.setPreferredSize(new Dimension(getWidth(), getHeight() + 620));
+		panel.setLayout(new MigLayout("wrap 1, insets 20 23 20 23", "[440!]", "[]10[]"));
 		panel.setBackground(parent.getBackground());
 		JScrollPane scroll = new JScrollPane(panel,
-				JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+				JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
 				JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		scroll.getVerticalScrollBar().setUnitIncrement(16);
 		getContentPane().add(scroll);
 
 		// Title
@@ -73,42 +75,35 @@ public class HelpSubtitlesDialog extends HelpParent {
 		setTitle(I18N.getText("Window.name.text"));
 		JLabel lblTitle = new JLabel(title);
 		lblTitle.setFont(new Font("Lucida", Font.BOLD, 20));
-		lblTitle.setBounds(marginLeft, 21, 435, 25);
 		panel.add(lblTitle);
 
 		// Content
 		JLabel lblContent01 = new JLabel(
 				I18N.getHtmlText("HelpSubtitlesDialog.help.01"));
-		lblContent01.setBounds(marginLeft, 50, 435, 40);
 		panel.add(lblContent01);
 
 		ImageIcon sampleIcon = new ImageIcon(
 				ClassLoader.getSystemResource("img/vlc-1.1.11-sample.png"));
 		JLabel sampleLabel = new JLabel();
 		sampleLabel.setIcon(sampleIcon);
-		sampleLabel.setBounds(marginLeft, 90, 435, 334);
 		panel.add(sampleLabel);
 
 		ImageIcon sampleIcon2 = new ImageIcon(
 				ClassLoader.getSystemResource("img/vlc-2.1.15-sample.png"));
 		JLabel sampleLabel2 = new JLabel();
 		sampleLabel2.setIcon(sampleIcon2);
-		sampleLabel2.setBounds(marginLeft, 424, 435, 318);
 		panel.add(sampleLabel2);
 
 		JLabel lblContent02 = new JLabel(
 				I18N.getHtmlText("HelpSubtitlesDialog.help.02"));
-		lblContent02.setBounds(marginLeft, 742, 435, 100);
 		panel.add(lblContent02);
 
 		JLabel lblContent03 = new JLabel(
 				I18N.getHtmlText("HelpSubtitlesDialog.help.03"));
-		lblContent03.setBounds(marginLeft, 842, 435, 60);
 		panel.add(lblContent03);
 
 		JLabel lblContent04 = new JLabel(
 				I18N.getHtmlText("HelpSubtitlesDialog.help.04"));
-		lblContent04.setBounds(marginLeft, 902, 435, 140);
 		panel.add(lblContent04);
 
 		// Borders (for debug purposes)

@@ -25,6 +25,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Rectangle;
 
+import net.miginfocom.swing.MigLayout;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -62,60 +64,55 @@ public class HelpPlayerDialog extends HelpParent {
 		this.setResizable(false);
 		getContentPane().setLayout(new BorderLayout());
 		JPanel panel = new JPanel();
-		panel.setLayout(null);
-		panel.setPreferredSize(new Dimension(getWidth(), getHeight() + 140));
+		panel.setLayout(new MigLayout("wrap 1, insets 20 23 20 23", "[440!]", "[]10[]"));
 		panel.setBackground(parent.getBackground());
 		JScrollPane scroll = new JScrollPane(panel,
-				JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+				JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
 				JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		scroll.getVerticalScrollBar().setUnitIncrement(16);
 		getContentPane().add(scroll);
 
 		// Title
-		final String title = I18N.getHtmlText("PanelOutput.border.text");
+		final String title = I18N.getHtmlText("PanelPlayer.border.text");
 		setTitle(I18N.getText("Window.name.text"));
 		JLabel lblTitle = new JLabel(title);
 		lblTitle.setFont(new Font("Lucida", Font.BOLD, 20));
-		lblTitle.setBounds(marginLeft, 21, 435, 25);
 		panel.add(lblTitle);
 
 		// Content
 		JLabel lblContent01 = new JLabel(
 				I18N.getHtmlText("HelpPlayerDialog.help.01"));
-		lblContent01.setBounds(marginLeft, 50, 435, 120);
 		panel.add(lblContent01);
 
 		JButton lblContent02 = new UrlButton(I18N.getHtmlText(
 				"HelpPlayerDialog.help.02", Html.LINK), parent.getCursor(),
 				parent.getBackground(), new Rectangle(marginLeft + 20, 170,
 						240, 20));
-		panel.add(lblContent02);
+		panel.add(lblContent02, "gapleft 20");
 
 		UrlButton lblContent03 = new UrlButton(I18N.getHtmlText(
 				"HelpPlayerDialog.help.03", Html.LINK), parent.getCursor(),
 				parent.getBackground(), new Rectangle(marginLeft + 20, 190,
 						240, 20));
-		panel.add(lblContent03);
+		panel.add(lblContent03, "gapleft 20");
 
 		UrlButton lblContent04 = new UrlButton(I18N.getHtmlText(
 				"HelpPlayerDialog.help.04", Html.LINK), parent.getCursor(),
 				parent.getBackground(), new Rectangle(marginLeft + 20, 210,
 						240, 20));
-		panel.add(lblContent04);
+		panel.add(lblContent04, "gapleft 20");
 
 		JLabel lblContent05 = new JLabel(
 				I18N.getHtmlText("HelpPlayerDialog.help.05"));
-		lblContent05.setBounds(marginLeft, 230, 435, 180);
 		panel.add(lblContent05);
 
 		JLabel lblContent06 = new JLabel(
 				I18N.getHtmlText("HelpPlayerDialog.help.06"));
-		lblContent06.setBounds(marginLeft, 410, 435, 100);
 		panel.add(lblContent06);
 
 		JLabel lblContent07 = new JLabel(
 				I18N.getHtmlText("HelpPlayerDialog.help.07"));
-		lblContent07.setBounds(marginLeft + 20, 510, 415, 40);
-		panel.add(lblContent07);
+		panel.add(lblContent07, "gapleft 20");
 
 		// Borders (for debug purposes)
 		if (log.isTraceEnabled()) {
