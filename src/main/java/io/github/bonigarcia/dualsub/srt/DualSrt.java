@@ -474,9 +474,9 @@ public class DualSrt {
 	 * This method extends the duration of each subtitle 1 second (EXTENSION).
 	 * If the following subtitle is located inside that extension, the extension
 	 * will be only until the beginning of this next subtitle minus 20
-	 * milliseconds (GAP).
+	 * milliseconds (GAP). A subtitle is never shortened (e.g. when it overlaps
+	 * with the next one).
 	 * 
-	 * @throws ParseException
 	 */
 	public void shiftSubs(int extension, boolean progressive) {
 		TreeMap<String, Entry[]> newSubtitles = new TreeMap<String, Entry[]>();
@@ -503,7 +503,9 @@ public class DualSrt {
 					log.debug("Shift {} to {} ... extension {}", timeBefore,
 							newTime, shiftTime);
 				} else {
-					newTime = SrtTime.timing(tsBeforeInit, init - gap);
+					// Extend until the next entry, but never shorten
+					newTime = SrtTime.timing(tsBeforeInit,
+							Math.max(tsBeforeEnd, init - gap));
 					log.debug("Shift {} to {}", timeBefore, newTime);
 				}
 				newSubtitles.put(newTime, entries);

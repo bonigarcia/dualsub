@@ -186,4 +186,15 @@ public class TestMergeFixes {
 		assertEquals("<font color=\"blue\">Right</font>", lines.get(3));
 	}
 
+	@Test
+	public void testExtensionDoesNotShortenOverlappedEntries()
+			throws Exception {
+		init(false, true);
+		String srt = "1\n00:00:01,000 --> 00:00:05,000\nOne\n\n"
+				+ "2\n00:00:03,000 --> 00:00:04,000\nTwo\n";
+		List<String> lines = merge(merger(true, false, 0, false, true),
+				srt("left.srt", srt), srt("right.srt", srt));
+		assertEquals("00:00:01,000 --> 00:00:05,000", lines.get(1));
+	}
+
 }
