@@ -50,6 +50,7 @@ The site is the `online/` folder of the `gh-pages` branch. To publish a new vers
 
 ```
 git worktree add /tmp/gh-pages gh-pages
-rsync -a --delete --exclude test --exclude package.json --exclude README.md online/ /tmp/gh-pages/online/
-cd /tmp/gh-pages && git add online && git commit -m "Update DualSub online" && git push
+rm -rf /tmp/gh-pages/online && mkdir /tmp/gh-pages/online
+cp -r online/index.html online/css online/js online/img online/vendor /tmp/gh-pages/online/
+cd /tmp/gh-pages && git add -A online && git commit -m "Update DualSub online" && git push
 ```
