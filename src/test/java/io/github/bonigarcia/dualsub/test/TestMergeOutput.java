@@ -207,23 +207,29 @@ public class TestMergeOutput {
 	}
 
 	@Test
+	public void testDesyncAuto() throws Exception {
+		// Currently, automatic is the same as maximize
+		testDesync(0, "desync-max.srt");
+	}
+
+	@Test
 	public void testDesyncLeft() throws Exception {
-		testDesync(0, "desync-left.srt");
+		testDesync(1, "desync-left.srt");
 	}
 
 	@Test
 	public void testDesyncRight() throws Exception {
-		testDesync(1, "desync-right.srt");
+		testDesync(2, "desync-right.srt");
 	}
 
 	@Test
 	public void testDesyncMax() throws Exception {
-		testDesync(2, "desync-max.srt");
+		testDesync(3, "desync-max.srt");
 	}
 
 	@Test
 	public void testDesyncMin() throws Exception {
-		testDesync(3, "desync-min.srt");
+		testDesync(4, "desync-min.srt");
 	}
 
 	private void testDesync(int desync, String expected) throws Exception {
@@ -277,7 +283,7 @@ public class TestMergeOutput {
 	public void testRealSubtitles() throws Exception {
 		init(true, false, true);
 		assertMerge("django-unchained.srt",
-				merger(false, 0, false, 2, false, true),
+				merger(false, 0, false, 0, false, true),
 				new Srt("Django Unchained (English).srt"),
 				new Srt("Django Unchained (Spanish).srt"));
 	}

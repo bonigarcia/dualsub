@@ -19,6 +19,7 @@ package io.github.bonigarcia.dualsub.srt;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -52,39 +53,44 @@ public class Merger {
 	public DualSrt mergeSubs(Srt srtLeft, Srt srtRigth) {
 		DualSrt dualSrt = new DualSrt(options);
 
-		Map<String, Entry> subtitlesLeft = new TreeMap<String, Entry>(
-				srtLeft.getSubtitles());
-		Map<String, Entry> subtitlesRight = new TreeMap<String, Entry>(
-				srtRigth.getSubtitles());
+		Map<String, Entry> subtitlesLeft = srtLeft.getSubtitles();
+		Map<String, Entry> subtitlesRight = srtRigth.getSubtitles();
 
 		if (subtitlesLeft.isEmpty() || subtitlesRight.isEmpty()) {
 			if (subtitlesLeft.isEmpty()) {
-				dualSrt.addAll(subtitlesRight);
+				dualSrt.addAll(new TreeMap<String, Entry>(subtitlesRight));
 			} else if (subtitlesRight.isEmpty()) {
-				dualSrt.addAll(subtitlesLeft);
+				dualSrt.addAll(new TreeMap<String, Entry>(subtitlesLeft));
 			}
 		} else {
-			for (String t : subtitlesLeft.keySet()) {
-				if (subtitlesRight.containsKey(t)) {
-					dualSrt.addEntry(t, new Entry[] { subtitlesLeft.get(t),
-							subtitlesRight.get(t) });
-					subtitlesRight.remove(t);
-				} else {
-					dualSrt.addEntry(t, new Entry[] { subtitlesLeft.get(t),
-							new Entry() });
-				}
+			List<Synchronizer.Segment> segments = Synchronizer.merge(
+					subtitlesLeft, subtitlesRight, options.getDesync());
+			for (Synchronizer.Segment segment : segments) {
+				dualSrt.addEntry(
+						SrtTime.timing(segment.getStart(), segment.getEnd()),
+						new Entry[] { join(segment.getTop()),
+								join(segment.getBottom()) });
 			}
-
-			if (!subtitlesRight.isEmpty()) {
-				for (String t : subtitlesRight.keySet()) {
-					log.debug("Desynchronization on " + t + " "
-							+ subtitlesRight.get(t).subtitleLines);
-					dualSrt.processDesync(t, subtitlesRight.get(t));
-				}
-			}
+			log.debug("Merged {} and {} entries in {} entries",
+					subtitlesLeft.size(), subtitlesRight.size(),
+					segments.size());
 		}
 
 		return dualSrt;
+	}
+
+	/**
+	 * Copies the lines of the given entries in a new entry (the same entry can
+	 * be shown in several segments, and the layout changes the lines).
+	 */
+	private static Entry join(List<Synchronizer.Cue> cues) {
+		Entry entry = new Entry();
+		for (Synchronizer.Cue cue : cues) {
+			for (String line : cue.getEntry().getSubtitleLines()) {
+				entry.add(line);
+			}
+		}
+		return entry;
 	}
 
 	public String getMergedFileName(Srt subs1, Srt subs2) {

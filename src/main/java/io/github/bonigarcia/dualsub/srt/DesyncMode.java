@@ -17,14 +17,17 @@
 package io.github.bonigarcia.dualsub.srt;
 
 /**
- * Timing used when an entry of the right subtitle is out of sync with the
- * entries of the left subtitle (and therefore both are merged in a single
- * entry).
+ * Timing used when the start (or end) of an entry of the left subtitle and
+ * of an entry of the right subtitle are slightly different (closer than
+ * {@link Synchronizer#SNAP} ms), and therefore both are set to the same time.
  *
  * @author Boni Garcia
  * @since 2.0.0
  */
 public enum DesyncMode {
+
+	/** Chosen by DualSub (recommended). Currently, the same as MAX. */
+	AUTO,
 
 	/** Timing of the left subtitle. */
 	LEFT,
@@ -40,8 +43,8 @@ public enum DesyncMode {
 
 	/**
 	 * @param index
-	 *            position of the mode in the GUI (0 = left, 1 = right, 2 =
-	 *            max, 3 = min)
+	 *            position of the mode in the GUI (0 = auto, 1 = left, 2 =
+	 *            right, 3 = max, 4 = min)
 	 */
 	public static DesyncMode fromIndex(int index) {
 		return values()[index];

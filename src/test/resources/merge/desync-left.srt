@@ -4,20 +4,25 @@ One
 Uno
 
 2
-00:00:04,000 --> 00:00:08,000
-Two Three
+00:00:04,000 --> 00:00:06,500
+Two
 Dos y tres
 
 3
+00:00:06,500 --> 00:00:08,000
+Three
+Dos y tres
+
+4
 00:00:09,000 --> 00:00:10,000
 Entre medias
 
-4
+5
 00:00:12,000 --> 00:00:13,000
 Four
 Cuatro
 
-5
+6
 00:00:15,000 --> 00:00:25,000
 Subtitles merged by DualSub
 https://bonigarcia.dev/dualsub/

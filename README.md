@@ -36,7 +36,7 @@ DualSub also has a **command line interface**, used when it is started with argu
 
 ```
 java -jar dualsub.jar movie.en.srt movie.es.srt
-java -jar dualsub.jar --layout vertical --sync max -o out.srt movie.en.vtt movie.es.vtt
+java -jar dualsub.jar --layout vertical -o out.srt movie.en.vtt movie.es.vtt
 java -jar dualsub.jar --list-tracks movie.mkv
 java -jar dualsub.jar --top-track 3 --bottom-track 4 movie.mkv movie.mkv
 java -jar dualsub.jar --translate en:es --provider deepl --key <key> movie.en.srt

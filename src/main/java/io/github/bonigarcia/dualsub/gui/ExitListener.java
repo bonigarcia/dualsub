@@ -89,7 +89,7 @@ public class ExitListener extends WindowAdapter {
 				String.valueOf(parent.getPanelTiming().getProgressiveCheckBox()
 						.isSelected()));
 		parent.getPreferences().put(
-				"desync",
+				"sync",
 				String.valueOf(parent.getPanelTiming().getDesyncComboBox()
 						.getSelectedIndex()));
 

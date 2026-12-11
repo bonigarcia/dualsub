@@ -171,11 +171,13 @@ public class PanelTiming extends JPanel {
 		desyncComboBox = new JComboBox<String>();
 		desyncComboBox.setCursor(parent.getCursor());
 		desyncComboBox.setModel(new DefaultComboBoxModel<String>(new String[] {
+				I18N.getHtmlText("PanelTiming.auto.text"),
 				I18N.getHtmlText("PanelTiming.left.text"),
 				I18N.getHtmlText("PanelTiming.right.text"),
 				I18N.getHtmlText("PanelTiming.max.text"),
 				I18N.getHtmlText("PanelTiming.min.text") }));
-		String savedDesync = parent.getPreferences().get("desync",
+		// "sync" (not "desync", saved by 1.x with other indexes)
+		String savedDesync = parent.getPreferences().get("sync",
 				parent.getProperties().getProperty("selectedDesyncIndex"));
 		if (savedDesync != null) {
 			desyncComboBox.setSelectedIndex(Integer.parseInt(savedDesync));

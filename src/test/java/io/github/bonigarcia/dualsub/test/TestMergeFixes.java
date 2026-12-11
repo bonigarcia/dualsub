@@ -142,7 +142,8 @@ public class TestMergeFixes {
 				+ "2\n00:00:05,000 --> 00:00:06,000\nSecond\n";
 		String right = "1\n00:00:01,500 --> 00:00:02,500\nPrimero\n\n"
 				+ "2\n00:00:05,000 --> 00:00:06,000\nSegundo\n";
-		String[] expected = { "00:00:01,000 --> 00:00:03,000", // left
+		String[] expected = { "00:00:01,000 --> 00:00:03,000", // auto
+				"00:00:01,000 --> 00:00:03,000", // left
 				"00:00:01,500 --> 00:00:02,500", // right
 				"00:00:01,000 --> 00:00:03,000", // max
 				"00:00:01,500 --> 00:00:02,500" }; // min
@@ -209,7 +210,12 @@ public class TestMergeFixes {
 				+ "2\n00:00:03,000 --> 00:00:04,000\nTwo\n";
 		List<String> lines = merge(merger(true, false, 0, false, true),
 				srt("left.srt", srt), srt("right.srt", srt));
-		assertEquals("00:00:01,000 --> 00:00:05,000", lines.get(1));
+		// "Two" is shown together with "One" while both are on screen
+		assertEquals("00:00:01,000 --> 00:00:03,000", lines.get(1));
+		int second = lines.indexOf("2");
+		assertEquals("00:00:03,000 --> 00:00:04,000", lines.get(second + 1));
+		int third = lines.indexOf("3");
+		assertEquals("00:00:04,000 --> 00:00:06,000", lines.get(third + 1));
 	}
 
 	@Test

@@ -13,6 +13,7 @@ dualsub (2.0.0) stable; urgency=low
   + More robust SRT parser: BOM, empty entries, numeric texts, and other timing formats (GitHub issues #12, #16, and #18)
   + Better name for merged files (GitHub issue #29)
   + Merged and translated files always use the SRT extension
+  + New synchronization of subtitles timed in a different way: sentences are never piled up, and each one is shown next to its translation (automatic by default)
 
  -- Boni Garcia <boni.gg@gmail.com>
 

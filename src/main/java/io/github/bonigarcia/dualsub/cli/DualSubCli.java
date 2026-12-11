@@ -125,7 +125,7 @@ public class DualSubCli implements Callable<Integer> {
 	@Option(names = "--bottom-color", paramLabel = "#RRGGBB", description = "Color of the BOTTOM subtitle")
 	String rightColor;
 
-	@Option(names = "--sync", paramLabel = "MODE", defaultValue = "top", description = "Timing when subtitles are not synchronized: top, bottom, max, or min (default: ${DEFAULT-VALUE})")
+	@Option(names = "--sync", paramLabel = "MODE", defaultValue = "auto", description = "Timing when the subtitles start or end at slightly different times: auto, top, bottom, max, or min (default: ${DEFAULT-VALUE})")
 	String sync;
 
 	@Option(names = "--persistence", paramLabel = "SECONDS", defaultValue = "1", description = "Extends the duration of each subtitle up to these seconds, when there is a gap (0 = disabled, default: ${DEFAULT-VALUE})")
@@ -274,6 +274,8 @@ public class DualSubCli implements Callable<Integer> {
 
 	private DesyncMode parseSync() {
 		switch (sync.toLowerCase(Locale.ROOT)) {
+		case "auto":
+			return DesyncMode.AUTO;
 		case "top":
 		case "left":
 			return DesyncMode.LEFT;
@@ -286,7 +288,7 @@ public class DualSubCli implements Callable<Integer> {
 			return DesyncMode.MIN;
 		default:
 			throw new IllegalArgumentException("Unknown sync mode " + sync
-					+ " (valid values: top, bottom, max, min)");
+					+ " (valid values: auto, top, bottom, max, min)");
 		}
 	}
 
