@@ -40,6 +40,7 @@ import javax.swing.border.TitledBorder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.github.bonigarcia.dualsub.translate.Translator;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 /**
@@ -94,12 +95,11 @@ public class PanelTranslation extends JPanel {
 		enableTranslation.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
-				String key = preferences.get("googleTranslateKey", "");
-				if (key != null && !key.equals("")) {
+				if (Translator.isConfigured(preferences)) {
 					switchLang(getEnableTranslation().isSelected());
 				} else {
-					log.trace("Key for Google Translate service not defined");
-					openKeyDialog(key);
+					log.trace("Translation service not configured");
+					openKeyDialog();
 				}
 			}
 		});
@@ -194,9 +194,8 @@ public class PanelTranslation extends JPanel {
 		groupExtension.add(rdbtnMerged);
 		groupExtension.add(rdbtnTranslated);
 
-		String key = parent.getPreferences().get("googleTranslateKey", "");
-		boolean keyWithValue = key != null && !key.equals("");
-		switchLang(getEnableTranslation().isSelected() & keyWithValue);
+		switchLang(getEnableTranslation().isSelected()
+				&& Translator.isConfigured(parent.getPreferences()));
 
 		// Help
 		JButton buttonHelpSub = new JButton(
@@ -223,8 +222,7 @@ public class PanelTranslation extends JPanel {
 		buttonLock.setCursor(parent.getCursor());
 		buttonLock.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String key = preferences.get("googleTranslateKey", "");
-				openKeyDialog(key);
+				openKeyDialog();
 			}
 		});
 		this.add(buttonLock);
@@ -241,24 +239,21 @@ public class PanelTranslation extends JPanel {
 		}
 	}
 
-	private void openKeyDialog(String key) {
+	private void openKeyDialog() {
 		KeyTranslationDialog keyTranslationDialog = parent
 				.getKeyTranslationDialog();
 		if (keyTranslationDialog == null) {
-			keyTranslationDialog = new KeyTranslationDialog(parent, true, key);
+			keyTranslationDialog = new KeyTranslationDialog(parent, true);
 		}
 
-		keyTranslationDialog.setKey(key);
+		keyTranslationDialog.load();
 		keyTranslationDialog.setVisible();
 	}
 
 	public void updateLang() {
-		// Read key to check if has changed by user
-		String key = parent.getPreferences().get("googleTranslateKey", "");
-		if (key != null && !key.equals("")) {
-			log.trace("Key for Google Translate service: {}", key);
+		// Check if the translation service has been configured by user
+		if (Translator.isConfigured(parent.getPreferences())) {
 			switchLang(true);
-
 		} else {
 			switchLang(false);
 		}

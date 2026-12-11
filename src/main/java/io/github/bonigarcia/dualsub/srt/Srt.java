@@ -118,13 +118,15 @@ public class Srt {
 					.getSubtitleLines()) {
 				lineToTranslate += line + " ";
 			}
-			inputLines.add(lineToTranslate);
+			inputLines.add(lineToTranslate.trim());
 		}
 
-		int max = Integer
-				.parseInt(properties.getProperty("maxTranslationBatch"));
+		int max = Math.min(
+				Integer.parseInt(
+						properties.getProperty("maxTranslationBatch")),
+				Translator.getInstance().getMaxBatch());
 		int size = inputLines.size();
-		int rounds = 1 + (size / max);
+		int rounds = (size + max - 1) / max;
 		log.trace("Number of rounds {} (total lines {})", rounds, size);
 
 		List<String> translations = new ArrayList<String>();

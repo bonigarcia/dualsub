@@ -45,8 +45,7 @@ public class TranslateMessages {
 	private final static String MASTER_PROPERTIES = "./src/main/resources/lang/messages.properties";
 	private final static String MASTER_CHARSET = Charset.ISO88591;
 	public final static String EXCEPTIONS[] = { "HelpOutputDialog.help.02",
-			"HelpOutputDialog.help.04", "HelpTimingDialog.help.06",
-			"KeyTranslation.help.03" };
+			"HelpOutputDialog.help.04", "HelpTimingDialog.help.06" };
 
 	public final static String TRANSLATE_LANG[] = { Language.ARABIC,
 			Language.CHINESE, Language.DANISH, Language.GERMAN,
