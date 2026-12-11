@@ -151,4 +151,14 @@ public class TestMergeFixes {
 		}
 	}
 
+	@Test
+	public void testTranslatedFileNameWithoutExtension() throws Exception {
+		Srt srt = srt("movie", "1\n00:00:01,000 --> 00:00:02,000\nHello\n");
+		String fileName = merger(false, false, 0, true, false)
+				.getMergedFileName(srt, srt);
+		assertEquals(tempDir.resolve("movie "
+				+ I18N.getText("Merger.translated.text")).toString(),
+				fileName);
+	}
+
 }

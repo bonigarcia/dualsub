@@ -108,7 +108,7 @@ public class Merger {
 			File file = new File(srt.getFileName());
 			String fileName = file.getName();
 			int i = fileName.lastIndexOf('.');
-			i = i == -1 ? fileName.length() - 1 : i;
+			i = i == -1 ? fileName.length() : i;
 			String extension = fileName.substring(i);
 			mergedFileName = getOutputFolder() + File.separator
 					+ fileName.substring(0, i);
