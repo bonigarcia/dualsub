@@ -291,7 +291,7 @@ public class DualSub {
 		help.add(item("ui.report", null, e -> UrlOpener.open(ISSUES_URL)));
 		help.addSeparator();
 		help.add(item("ui.about", null,
-				e -> new AboutDialog(this, true).setVisible()));
+				e -> AboutDialog.show(frame)));
 		bar.add(help);
 		return bar;
 	}

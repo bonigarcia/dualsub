@@ -12,7 +12,7 @@ dualsub (2.0.0) stable; urgency=low
   + Translation with DeepL or LibreTranslate, replacing Google Translate
   + More robust SRT parser: BOM, empty entries, numeric texts, and other timing formats (GitHub issues #12, #16, and #18)
   + Better name for merged files (GitHub issue #29)
-  + New interface with the same design as DualSub online: preview of the merged subtitle, simpler options, and drag and drop
+  + New interface with the same design as DualSub online: preview of the merged subtitle, simpler options, drag and drop, and a simpler About window
   + Output in SRT, WebVTT or ASS format, and a new layout with each language at the top and bottom of the screen (ASS)
   + Input subtitles in ASS/SSA format
   + Automatic estimation of the delay between both subtitles
