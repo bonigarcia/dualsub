@@ -19,7 +19,6 @@ package io.github.bonigarcia.dualsub.srt;
 import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
-import java.text.ParseException;
 import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
@@ -62,7 +61,7 @@ public class Merger {
 		this.merge = merge;
 	}
 
-	public DualSrt mergeSubs(Srt srtLeft, Srt srtRigth) throws ParseException {
+	public DualSrt mergeSubs(Srt srtLeft, Srt srtRigth) {
 		DualSrt dualSrt = new DualSrt(properties, getDesynch(), extend,
 				extension, progressive);
 

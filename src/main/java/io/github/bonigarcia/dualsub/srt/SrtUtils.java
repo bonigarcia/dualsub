@@ -19,9 +19,6 @@ package io.github.bonigarcia.dualsub.srt;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Toolkit;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,7 +50,6 @@ public class SrtUtils {
 	private float spaceWidth;
 	private float halfWidth;
 	private String blankLine;
-	private SimpleDateFormat simpleDateFormat;
 	private String padding;
 	private String separator;
 	private boolean usingSeparator;
@@ -99,7 +95,6 @@ public class SrtUtils {
 		SrtUtils srtUtils = getSingleton();
 		srtUtils.measurer = measurer;
 		srtUtils.maxWidth = Float.parseFloat(maxWidth) - guard;
-		srtUtils.simpleDateFormat = new SimpleDateFormat("HH:mm:ss,SSS");
 		srtUtils.separator = separator ? separatorChar : "";
 		srtUtils.padding = space ? SrtUtils.SPACE : SrtUtils.HARD_SPACE;
 		srtUtils.usingSeparator = separator;
@@ -145,54 +140,6 @@ public class SrtUtils {
 		return new String(new char[times]).replace("\0", str);
 	}
 
-	/**
-	 * It reads the initial time of a subtitle entry
-	 * 
-	 * @param line
-	 * @return
-	 * @throws ParseException
-	 */
-	public static Date getInitTime(String line) throws ParseException {
-		Date out = null;
-		int i = line.indexOf(SrtUtils.SEP_SRT);
-		if (i != -1) {
-			String time = line.substring(0, i).trim();
-			if (time.length() == 8) {
-				// Time without milliseconds (e.g. 01:27:40)
-				time += ",000";
-			}
-			out = SrtUtils.getSingleton().parse(time);
-		}
-		return out;
-	}
-
-	/**
-	 * It reads the ending time of a subtitle entry
-	 * 
-	 * @param line
-	 * @return
-	 * @throws ParseException
-	 */
-	public static Date getEndTime(String line) throws ParseException {
-		Date out = null;
-		int i = line.indexOf(SrtUtils.SEP_SRT);
-		if (i != -1) {
-			String time = line.substring(i + SrtUtils.SEP_SRT.length());
-			if (time.length() == 8) {
-				// Time without milliseconds (e.g. 01:27:40)
-				time += ",000";
-			}
-			out = SrtUtils.getSingleton().parse(time);
-
-		}
-		return out;
-	}
-
-	public static String createSrtTime(Date dateFrom, Date dateTo) {
-		return SrtUtils.format(dateFrom) + SrtUtils.SEP_SRT
-				+ SrtUtils.format(dateTo);
-	}
-
 	public static float getMaxWidth() {
 		return SrtUtils.getSingleton().maxWidth;
 	}
@@ -203,20 +150,6 @@ public class SrtUtils {
 
 	public static float getHalfWidth() {
 		return SrtUtils.getSingleton().halfWidth;
-	}
-
-	public static String format(Date date) {
-		return SrtUtils.getSingleton().simpleDateFormat.format(date);
-	}
-
-	public Date parse(String date) throws ParseException {
-		Date out = null;
-		try {
-			out = SrtUtils.getSingleton().simpleDateFormat.parse(date);
-		} catch (ParseException e) {
-			out = new SimpleDateFormat("HH:mm:ss.SSS").parse(date);
-		}
-		return out;
 	}
 
 	public static String getBlankLine() {

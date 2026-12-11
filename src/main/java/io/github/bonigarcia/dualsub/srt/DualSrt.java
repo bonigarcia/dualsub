@@ -25,8 +25,6 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CodingErrorAction;
-import java.text.ParseException;
-import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -224,30 +222,19 @@ public class DualSrt {
 		return newLine;
 	}
 
-	public void processDesync(String time, Entry desyncEntry)
-			throws ParseException {
+	public void processDesync(String time, Entry desyncEntry) {
 		TreeMap<String, Entry[]> newSubtitles = new TreeMap<String, Entry[]>();
+		String[] keys = subtitles.keySet().toArray(new String[0]);
 
-		Date inTime = SrtUtils.getInitTime(time);
-		Date enTime = SrtUtils.getEndTime(time);
-		long initTime = inTime != null ? inTime.getTime() : 0;
-		long endTime = enTime != null ? enTime.getTime() : 0;
-		long iTime, jTime;
-		int top = 0, down = subtitles.keySet().size();
+		long initTime = SrtTime.start(time);
+		long endTime = SrtTime.end(time);
+		int top = 0, down = keys.length;
 		boolean topOver = false, downOver = false;
 		int from, to;
 
-		for (String t : subtitles.keySet()) {
-			inTime = SrtUtils.getInitTime(time);
-			enTime = SrtUtils.getEndTime(time);
-
-			// Added to ensure format
-			if (!t.contains("-->")) {
-				continue;
-			}
-
-			iTime = inTime != null ? SrtUtils.getInitTime(t).getTime() : 0;
-			jTime = enTime != null ? SrtUtils.getEndTime(t).getTime() : 0;
+		for (String t : keys) {
+			long iTime = SrtTime.start(t);
+			long jTime = SrtTime.end(t);
 
 			if (iTime <= initTime) {
 				top++;
@@ -265,60 +252,47 @@ public class DualSrt {
 		from = top - 1 + (topOver ? 0 : 1);
 		to = down - (downOver ? 0 : 1);
 
-		log.debug(time + " TOP " + top + " DOWN " + down + " TOPOVER " + topOver
-				+ " DOWNOVER " + downOver + " SIZE " + subtitles.size()
-				+ " FROM " + from + " TO " + to + " "
-				+ desyncEntry.getSubtitleLines());
-		String mixedTime = mixTime(initTime, endTime, from, to);
+		log.debug("{} TOP {} DOWN {} TOPOVER {} DOWNOVER {} SIZE {} FROM {} TO {} {}",
+				time, top, down, topOver, downOver, keys.length, from, to,
+				desyncEntry.getSubtitleLines());
+		String mixedTime = mixTime(keys, initTime, endTime, from, to);
 		log.debug(mixedTime);
 
 		Entry newEntryLeft = new Entry();
 		Entry newEntryRight = new Entry();
 		for (int i = from; i <= to; i++) {
-			newEntryLeft
-					.addAll(subtitles.get(subtitles.keySet().toArray()[i])[0]);
-			newEntryRight
-					.addAll(subtitles.get(subtitles.keySet().toArray()[i])[1]);
+			newEntryLeft.addAll(subtitles.get(keys[i])[0]);
+			newEntryRight.addAll(subtitles.get(keys[i])[1]);
 		}
 		newEntryRight.addAll(desyncEntry);
 
 		if (top != 0) {
 			newSubtitles.putAll(subtitles.subMap(subtitles.firstKey(), true,
-					(String) subtitles.keySet().toArray()[top - 1], !topOver));
+					keys[top - 1], !topOver));
 		}
 		newSubtitles.put(mixedTime,
 				new Entry[] { newEntryLeft, newEntryRight });
-		if (down != subtitles.size()) {
-			newSubtitles.putAll(subtitles.subMap(
-					(String) subtitles.keySet().toArray()[down], !downOver,
+		if (down != keys.length) {
+			newSubtitles.putAll(subtitles.subMap(keys[down], !downOver,
 					subtitles.lastKey(), true));
 		}
 
 		subtitles = newSubtitles;
 	}
 
-	private String mixTime(long initTime, long endTime, int from, int to)
-			throws ParseException {
-
+	private String mixTime(String[] keys, long initTime, long endTime,
+			int from, int to) {
 		long initCandidate = initTime;
 		long endCandidate = endTime;
 		long initFromTime = initTime;
 		long endToTime = endTime;
 
 		if (to >= 0 && to >= from) {
-			if (from < subtitles.size()) {
-				Date iTime = SrtUtils.getInitTime(
-						(String) subtitles.keySet().toArray()[from]);
-				if (iTime != null) {
-					initFromTime = iTime.getTime();
-				}
+			if (from < keys.length) {
+				initFromTime = SrtTime.start(keys[from]);
 			}
-			if (to < subtitles.size()) {
-				Date eTime = SrtUtils
-						.getEndTime((String) subtitles.keySet().toArray()[to]);
-				if (eTime != null) {
-					endToTime = eTime.getTime();
-				}
+			if (to < keys.length) {
+				endToTime = SrtTime.end(keys[to]);
 			}
 
 			switch (getDesync()) {
@@ -345,8 +319,7 @@ public class DualSrt {
 			}
 		}
 
-		return SrtUtils.createSrtTime(new Date(initCandidate),
-				new Date(endCandidate));
+		return SrtTime.timing(initCandidate, endCandidate);
 	}
 
 	/**
@@ -358,7 +331,7 @@ public class DualSrt {
 	 * @throws ParseException
 	 */
 	public void writeSrt(String fileOuput, String charsetStr, boolean translate,
-			boolean merge) throws IOException, ParseException {
+			boolean merge) throws IOException {
 
 		boolean horizontal = SrtUtils.isHorizontal();
 		if (!horizontal && (!translate || (translate & merge))) {
@@ -397,14 +370,14 @@ public class DualSrt {
 			}
 		}
 
-		String left, right, time;
+		String left, right;
 		String separator = SrtUtils.getSeparator().trim().isEmpty() ? SPACE_HTML
 				: SrtUtils.getSeparator();
 		String horizontalSeparator = SrtUtils.EOL
 				+ (SrtUtils.isUsingSeparator() ? separator + SrtUtils.EOL : "");
-		for (int j = 0; j < subtitles.keySet().size(); j++) {
-			time = (String) subtitles.keySet().toArray()[j];
-			byteBuffer = ByteBuffer.wrap((String.valueOf(j + 1) + SrtUtils.EOL)
+		int j = 0;
+		for (String time : subtitles.keySet()) {
+			byteBuffer = ByteBuffer.wrap((String.valueOf(++j) + SrtUtils.EOL)
 					.getBytes(Charset.forName(charsetStr)));
 			fileChannel.write(byteBuffer);
 			byteBuffer = ByteBuffer.wrap((time + SrtUtils.EOL)
@@ -478,21 +451,14 @@ public class DualSrt {
 	 * @param subs
 	 * @throws ParseException
 	 */
-	private List<String> signature(boolean translate, boolean merge)
-			throws ParseException {
+	private List<String> signature(boolean translate, boolean merge) {
 		List<String> signature = new LinkedList<String>();
 		if (subtitles.isEmpty()) {
 			return signature;
 		}
-		String lastEntryTime = (String) subtitles.keySet()
-				.toArray()[subtitles.keySet().size() - 1];
-		Date end = SrtUtils.getEndTime(lastEntryTime);
-		if (end == null) {
-			return signature;
-		}
-		final Date newDateInit = new Date(end.getTime() + signatureGap);
-		final Date newDateEnd = new Date(end.getTime() + signatureTime);
-		String newTime = SrtUtils.createSrtTime(newDateInit, newDateEnd);
+		long end = SrtTime.end(subtitles.lastKey());
+		String newTime = SrtTime.timing(end + signatureGap,
+				end + signatureTime);
 		signature.add(String.valueOf(subtitles.size() + 1));
 		signature.add(newTime);
 		String signatureText = "";
@@ -516,59 +482,50 @@ public class DualSrt {
 	 * 
 	 * @throws ParseException
 	 */
-	public void shiftSubs(int extension, boolean progressive)
-			throws ParseException {
+	public void shiftSubs(int extension, boolean progressive) {
 		TreeMap<String, Entry[]> newSubtitles = new TreeMap<String, Entry[]>();
 
-		String timeBefore = "";
-		Date init;
-		Date tsBeforeInit = new Date();
-		Date tsBeforeEnd = new Date();
-		String newTime = "";
+		String timeBefore = null;
+		long tsBeforeInit = 0;
+		long tsBeforeEnd = 0;
+		String newTime;
 		Entry[] entries;
 		int shiftTime = extension;
 
 		for (String t : subtitles.keySet()) {
-			if (!timeBefore.isEmpty()) {
-				init = SrtUtils.getInitTime(t);
-				if (init != null) {
-					entries = subtitles.get(timeBefore);
-					if (progressive) {
-						shiftTime = extension * (entries.length > 1
-								? Math.max(entries[0].size(), entries[1].size())
-								: entries[0].size());
-					}
-					if (tsBeforeEnd.getTime() + shiftTime < init.getTime()) {
-						newTime = SrtUtils.createSrtTime(tsBeforeInit,
-								new Date(tsBeforeEnd.getTime() + shiftTime));
-						log.debug("Shift " + timeBefore + " to " + newTime
-								+ " ... extension " + shiftTime);
-					} else {
-						newTime = SrtUtils.createSrtTime(tsBeforeInit,
-								new Date(init.getTime() - gap));
-						log.debug("Shift " + timeBefore + " to " + newTime);
-					}
-					newSubtitles.put(newTime, entries);
+			if (timeBefore != null) {
+				long init = SrtTime.start(t);
+				entries = subtitles.get(timeBefore);
+				if (progressive) {
+					shiftTime = extension * (entries.length > 1
+							? Math.max(entries[0].size(), entries[1].size())
+							: entries[0].size());
 				}
+				if (tsBeforeEnd + shiftTime < init) {
+					newTime = SrtTime.timing(tsBeforeInit,
+							tsBeforeEnd + shiftTime);
+					log.debug("Shift {} to {} ... extension {}", timeBefore,
+							newTime, shiftTime);
+				} else {
+					newTime = SrtTime.timing(tsBeforeInit, init - gap);
+					log.debug("Shift {} to {}", timeBefore, newTime);
+				}
+				newSubtitles.put(newTime, entries);
 			}
 			timeBefore = t;
-			tsBeforeInit = SrtUtils.getInitTime(timeBefore);
-			tsBeforeEnd = SrtUtils.getEndTime(timeBefore);
-			if (tsBeforeInit == null || tsBeforeEnd == null) {
-				continue;
-			}
+			tsBeforeInit = SrtTime.start(timeBefore);
+			tsBeforeEnd = SrtTime.end(timeBefore);
 		}
 
 		// Last entry
-		entries = subtitles.get(timeBefore);
-		if (entries != null && tsBeforeInit != null && tsBeforeEnd != null) {
+		if (timeBefore != null) {
+			entries = subtitles.get(timeBefore);
 			if (progressive) {
 				extension *= entries.length > 1
 						? Math.max(entries[0].size(), entries[1].size())
 						: entries[0].size();
 			}
-			newTime = SrtUtils.createSrtTime(tsBeforeInit,
-					new Date(tsBeforeEnd.getTime() + extension));
+			newTime = SrtTime.timing(tsBeforeInit, tsBeforeEnd + extension);
 			newSubtitles.put(newTime, entries);
 		}
 

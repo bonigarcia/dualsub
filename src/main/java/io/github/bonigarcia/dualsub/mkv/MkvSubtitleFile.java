@@ -21,12 +21,12 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
 import io.github.bonigarcia.dualsub.srt.Entry;
 import io.github.bonigarcia.dualsub.srt.Srt;
+import io.github.bonigarcia.dualsub.srt.SrtTime;
 import io.github.bonigarcia.dualsub.srt.SrtUtils;
 
 /**
@@ -111,12 +111,7 @@ public class MkvSubtitleFile extends File {
 
 	/** Formats milliseconds as SRT time (HH:mm:ss,SSS). */
 	public static String formatTime(long ms) {
-		long hours = ms / 3600000;
-		long minutes = (ms / 60000) % 60;
-		long seconds = (ms / 1000) % 60;
-		long millis = ms % 1000;
-		return String.format(Locale.ROOT, "%02d:%02d:%02d,%03d", hours, minutes, seconds,
-				millis);
+		return SrtTime.format(ms);
 	}
 
 	@Override
