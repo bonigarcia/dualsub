@@ -33,6 +33,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.io.UncheckedIOException;
 import java.util.Properties;
 import java.util.prefs.Preferences;
 
@@ -45,6 +46,7 @@ import javax.swing.JList;
 import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.TitledBorder;
 
@@ -497,10 +499,14 @@ public class DualSub {
 
 	/**
 	 * Launch the application.
-	 * 
-	 * @throws IOException
 	 */
-	public static void main(String[] args) throws IOException {
-		new DualSub();
+	public static void main(String[] args) {
+		SwingUtilities.invokeLater(() -> {
+			try {
+				new DualSub();
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
+		});
 	}
 }

@@ -37,7 +37,6 @@ public class MergeButtonListener implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		Worker worker = new Worker(parent);
-		worker.execute();
+		Worker.start(parent);
 	}
 }

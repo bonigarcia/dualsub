@@ -31,60 +31,98 @@ import io.github.bonigarcia.dualsub.util.I18N;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
 
 import javax.swing.ListModel;
 import javax.swing.SwingWorker;
 
 /**
- * Worker.
+ * Merges (and translates) the subtitles selected in the GUI in background.
+ * The values of the GUI are read and validated in the event dispatch thread
+ * (when the worker is created), and the result is shown also in the event
+ * dispatch thread (when the worker is done).
  * 
  * @author Boni Garcia (boni.gg@gmail.com)
  * @since 1.0.0
  */
-public class Worker extends SwingWorker<Integer, String> {
+public class Worker extends SwingWorker<Void, Void> {
 
-	// Parent
-	private DualSub parent;
+	private final DualSub parent;
+	private final List<File> leftFiles = new ArrayList<File>();
+	private final List<File> rightFiles = new ArrayList<File>();
+	private final boolean translate;
+	private final boolean merge;
+	private Merger merger;
+	private String fromLang;
+	private String toLang;
+	private TranslationService service;
+	private int maxBatch;
 
-	public Worker(DualSub parent) {
+	private Worker(DualSub parent) {
 		this.parent = parent;
+		ListModel<File> leftModel = parent.getLeftSubtitles().getModel();
+		for (int i = 0; i < leftModel.getSize(); i++) {
+			leftFiles.add(leftModel.getElementAt(i));
+		}
+		ListModel<File> rightModel = parent.getRightSubtitles().getModel();
+		for (int i = 0; i < rightModel.getSize(); i++) {
+			rightFiles.add(rightModel.getElementAt(i));
+		}
+		PanelTranslation translation = parent.getPanelTranslation();
+		translate = translation.getEnableTranslation().isSelected();
+		merge = translation.getRdbtnMerged().isSelected();
 	}
 
-	@Override
-	protected Integer doInBackground() {
-		ListModel<File> leftSrtModel = parent.getLeftSubtitles().getModel();
-		ListModel<File> rightSrtModel = parent.getRightSubtitles().getModel();
-
-		boolean translate = parent.getPanelTranslation().getEnableTranslation()
-				.isSelected();
-		boolean merge = parent.getPanelTranslation().getRdbtnMerged()
-				.isSelected();
-
-		// Input validations (left and right list, output folder)
-		if (leftSrtModel.getSize() == 0 && rightSrtModel.getSize() == 0) {
-			Alert.error(I18N.getHtmlText("MergeButton.selectFile.error"));
-			return 0;
+	/**
+	 * Validates the input of the GUI and, if it is right, starts merging the
+	 * subtitles in background. It must be called in the event dispatch
+	 * thread.
+	 */
+	public static void start(DualSub parent) {
+		Worker worker = new Worker(parent);
+		String error = worker.validate();
+		if (error != null) {
+			Alert.error(I18N.getHtmlText(error));
+			return;
 		}
-		if (!translate && leftSrtModel.getSize() != rightSrtModel.getSize()) {
-			Alert.error(I18N.getHtmlText("MergeButton.listSize.error"));
-			return 0;
+		try {
+			worker.configure();
+		} catch (RuntimeException e) {
+			showException(parent, e);
+			return;
 		}
-		if (translate
-				&& (leftSrtModel.getSize() != 0 && rightSrtModel.getSize() != 0)) {
-			Alert.error(I18N.getHtmlText("MergeButton.translateSize.error"));
-			return 0;
-		}
-		File outputFolderFile = new File(parent.getOutputFolder().getText());
-		if (!outputFolderFile.exists() || !outputFolderFile.isDirectory()) {
-			Alert.error(I18N.getHtmlText("MergeButton.outputFolder.error"));
-			return 0;
-		}
-
 		parent.getProgressBar().setVisible(true);
+		worker.execute();
+	}
 
+	/**
+	 * @return key of the error message, or null if the input is right
+	 */
+	private String validate() {
+		if (leftFiles.isEmpty() && rightFiles.isEmpty()) {
+			return "MergeButton.selectFile.error";
+		}
+		if (!translate && leftFiles.size() != rightFiles.size()) {
+			return "MergeButton.listSize.error";
+		}
+		if (translate && !leftFiles.isEmpty() && !rightFiles.isEmpty()) {
+			return "MergeButton.translateSize.error";
+		}
+		File outputFolder = new File(parent.getOutputFolder().getText());
+		if (!outputFolder.isDirectory()) {
+			return "MergeButton.outputFolder.error";
+		}
+		return null;
+	}
+
+	/**
+	 * Reads the merge options (and the translation service) from the GUI.
+	 */
+	private void configure() {
 		PanelPlayer player = parent.getPanelPlayer();
 		PanelOutput output = parent.getPanelOutput();
 		PanelTiming timing = parent.getPanelTiming();
@@ -112,84 +150,78 @@ public class Worker extends SwingWorker<Integer, String> {
 					timing.getExtensionSeconds().getText()),
 					timing.getProgressiveCheckBox().isSelected());
 		}
-		Merger merger = new Merger(outputFolderFile.getAbsolutePath(),
+		merger = new Merger(
+				new File(parent.getOutputFolder().getText()).getAbsolutePath(),
 				options);
 
-		Srt leftSrt = null, rightSrt = null;
-		String mergedFileName = null;
-		DualSrt dualSrt;
-		boolean error = false;
+		if (translate) {
+			PanelTranslation translation = parent.getPanelTranslation();
+			fromLang = ((LangItem) translation.getFromComboBox()
+					.getSelectedItem()).getId();
+			toLang = ((LangItem) translation.getToComboBox().getSelectedItem())
+					.getId();
+			Translator translator = Translator.getInstance();
+			translator.setPreferences(parent.getPreferences());
+			service = translator.getService();
+			maxBatch = Integer.parseInt(
+					parent.getProperties().getProperty("maxTranslationBatch"));
+		}
+	}
 
-		for (int i = 0; i < Math.max(leftSrtModel.getSize(),
-				rightSrtModel.getSize()); i++) {
-			try {
-				File leftFile = i < leftSrtModel.getSize()
-						? leftSrtModel.getElementAt(i) : null;
-				File rightFile = i < rightSrtModel.getSize()
-						? rightSrtModel.getElementAt(i) : null;
-				Srt[] srts = readSubtitles(leftFile, rightFile);
-				if (srts[0] != null) {
-					leftSrt = srts[0];
-				}
-				if (srts[1] != null) {
-					rightSrt = srts[1];
-				}
+	@Override
+	protected Void doInBackground() throws IOException {
+		for (int i = 0; i < Math.max(leftFiles.size(),
+				rightFiles.size()); i++) {
+			File leftFile = i < leftFiles.size() ? leftFiles.get(i) : null;
+			File rightFile = i < rightFiles.size() ? rightFiles.get(i) : null;
+			Srt[] srts = readSubtitles(leftFile, rightFile);
+			Srt leftSrt = srts[0];
+			Srt rightSrt = srts[1];
 
-				if (translate) {
-					String fromLang = ((LangItem) parent.getPanelTranslation()
-							.getFromComboBox().getSelectedItem()).getId();
-					String toLang = ((LangItem) parent.getPanelTranslation()
-							.getToComboBox().getSelectedItem()).getId();
-					Translator translator = Translator.getInstance();
-					translator.setPreferences(parent.getPreferences());
-					TranslationService service = translator.getService();
-					int maxBatch = Integer.parseInt(parent.getProperties()
-							.getProperty("maxTranslationBatch"));
-					if (rightSrt != null && leftSrt == null) {
-						leftSrt = Srt.translate(rightSrt, fromLang, toLang,
-								service, maxBatch);
-						if (!merge) {
-							rightSrt.resetSubtitles();
-						}
-					} else if (leftSrt != null && rightSrt == null) {
-						rightSrt = Srt.translate(leftSrt, fromLang, toLang,
-								service, maxBatch);
-						if (!merge) {
-							leftSrt.resetSubtitles();
-						}
+			if (translate) {
+				if (rightSrt != null && leftSrt == null) {
+					leftSrt = Srt.translate(rightSrt, fromLang, toLang,
+							service, maxBatch);
+					if (!merge) {
+						rightSrt.resetSubtitles();
+					}
+				} else if (leftSrt != null && rightSrt == null) {
+					rightSrt = Srt.translate(leftSrt, fromLang, toLang,
+							service, maxBatch);
+					if (!merge) {
+						leftSrt.resetSubtitles();
 					}
 				}
+			}
 
-				mergedFileName = merger.getMergedFileName(leftSrt, rightSrt);
-				dualSrt = merger.mergeSubs(leftSrt, rightSrt);
+			String mergedFileName = merger.getMergedFileName(leftSrt,
+					rightSrt);
+			DualSrt dualSrt = merger.mergeSubs(leftSrt, rightSrt);
+			dualSrt.writeSrt(mergedFileName);
+		}
+		return null;
+	}
 
-				dualSrt.writeSrt(mergedFileName);
-
-				leftSrt = null;
-				rightSrt = null;
-
-			} catch (TranslationCanceled tc) {
-				error = true;
-				break;
-			} catch (Throwable exc) {
-				ExceptionDialog exceptionDialog = parent.getException();
-				if (exceptionDialog == null) {
-					exceptionDialog = new ExceptionDialog(parent, true, exc);
-					parent.setException(exceptionDialog);
-				}
-				exceptionDialog.setVisible();
-				error = true;
-				break;
+	@Override
+	protected void done() {
+		parent.getProgressBar().setVisible(false);
+		try {
+			get();
+			Alert.info(I18N.getHtmlText("MergeButton.merged.ok"));
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		} catch (ExecutionException e) {
+			if (!(e.getCause() instanceof TranslationCanceled)) {
+				showException(parent, e.getCause());
 			}
 		}
+	}
 
-		parent.getProgressBar().setVisible(false);
-
-		if (!error) {
-			Alert.info(I18N.getHtmlText("MergeButton.merged.ok"));
-		}
-
-		return 0;
+	private static void showException(DualSub parent, Throwable exception) {
+		ExceptionDialog exceptionDialog = new ExceptionDialog(parent, true,
+				exception);
+		parent.setException(exceptionDialog);
+		exceptionDialog.setVisible();
 	}
 
 	/**
