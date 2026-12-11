@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 env:
-  MAIN_CLASS: io.github.bonigarcia.dualsub.gui.DualSub
+  MAIN_CLASS: io.github.bonigarcia.dualsub.Main
   JAVA_MODULES: java.base,java.desktop,java.net.http,java.prefs,java.sql,java.logging,jdk.unsupported,jdk.crypto.ec,jdk.charsets,jdk.localedata,jdk.accessibility
   JLINK_OPTIONS: --strip-debug --no-man-pages --no-header-files --strip-native-commands
 

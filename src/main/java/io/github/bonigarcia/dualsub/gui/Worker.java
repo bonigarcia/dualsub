@@ -245,7 +245,7 @@ public class Worker extends SwingWorker<Void, Void> {
 	 * Reads the left and right subtitles, which can be SRT files or tracks of
 	 * MKV files. When both are tracks of the same MKV, it is read only once.
 	 */
-	static Srt[] readSubtitles(File left, File right) throws IOException {
+	public static Srt[] readSubtitles(File left, File right) throws IOException {
 		if (left instanceof MkvSubtitleFile && right instanceof MkvSubtitleFile
 				&& left.getAbsoluteFile().equals(right.getAbsoluteFile())) {
 			MkvSubtitleFile leftMkv = (MkvSubtitleFile) left;
