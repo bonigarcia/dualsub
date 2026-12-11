@@ -37,6 +37,9 @@ public class MergeOptions {
 	private boolean horizontal = true;
 	private String leftColor;
 	private String rightColor;
+	private String fontFace;
+	private Integer leftFontSize;
+	private Integer rightFontSize;
 
 	// Timing
 	private DesyncMode desync = DesyncMode.LEFT;
@@ -112,6 +115,26 @@ public class MergeOptions {
 		return this;
 	}
 
+	/**
+	 * Font included in the merged subtitles with the tag &lt;font&gt;
+	 * (supported by players such as VLC). The size is applied only when
+	 * each subtitle is in its own line (horizontal), since in the side by
+	 * side layout both subtitles must have the same size to be aligned.
+	 *
+	 * @param face
+	 *            font name (null to keep the font of the player)
+	 * @param leftSize
+	 *            size of the left (top) subtitle (null for default size)
+	 * @param rightSize
+	 *            size of the right (bottom) subtitle (null for default size)
+	 */
+	public MergeOptions font(String face, Integer leftSize, Integer rightSize) {
+		this.fontFace = face;
+		this.leftFontSize = leftSize;
+		this.rightFontSize = rightSize;
+		return this;
+	}
+
 	public MergeOptions desync(DesyncMode desync) {
 		this.desync = desync;
 		return this;
@@ -184,6 +207,18 @@ public class MergeOptions {
 
 	public String getRightColor() {
 		return rightColor;
+	}
+
+	public String getFontFace() {
+		return fontFace;
+	}
+
+	public Integer getLeftFontSize() {
+		return leftFontSize;
+	}
+
+	public Integer getRightFontSize() {
+		return rightFontSize;
 	}
 
 	public DesyncMode getDesync() {

@@ -27,7 +27,6 @@ public class Layout {
 
 	private static final String SPACE = " ";
 	private static final String HARD_SPACE = "\\h";
-	private static final String FONT_INIT = "<font color=\"%s\">";
 	private static final String FONT_END = "%s</font>";
 
 	private final TextMeasurer measurer;
@@ -41,6 +40,9 @@ public class Layout {
 	private final boolean horizontal;
 	private final String leftColor;
 	private final String rightColor;
+	private final String fontFace;
+	private final Integer leftFontSize;
+	private final Integer rightFontSize;
 
 	public Layout(MergeOptions options) {
 		measurer = options.getMeasurer();
@@ -51,6 +53,9 @@ public class Layout {
 		horizontal = options.isHorizontal();
 		leftColor = options.getLeftColor();
 		rightColor = options.getRightColor();
+		fontFace = options.getFontFace();
+		leftFontSize = horizontal ? options.getLeftFontSize() : null;
+		rightFontSize = horizontal ? options.getRightFontSize() : null;
 		float separatorWidth = usingSeparator && !horizontal
 				? getWidth(separator)
 				: 0;
@@ -109,17 +114,31 @@ public class Layout {
 
 	/** Format (for String.format) of a line of the left subtitle. */
 	public String getLeftFormat() {
-		return colorFormat(leftColor);
+		return fontFormat(leftColor, fontFace, leftFontSize);
 	}
 
 	/** Format (for String.format) of a line of the right subtitle. */
 	public String getRightFormat() {
-		return colorFormat(rightColor);
+		return fontFormat(rightColor, fontFace, rightFontSize);
 	}
 
-	private static String colorFormat(String color) {
-		return color != null ? String.format(FONT_INIT, color) + FONT_END
-				: "%s";
+	private static String fontFormat(String color, String face, Integer size) {
+		StringBuilder attributes = new StringBuilder();
+		if (face != null && !face.trim().isEmpty()) {
+			attributes.append(" face=\"").append(face.replace("%", "%%"))
+					.append('"');
+		}
+		if (size != null) {
+			attributes.append(" size=\"").append(size).append('"');
+		}
+		if (color != null) {
+			attributes.append(" color=\"").append(color.replace("%", "%%"))
+					.append('"');
+		}
+		if (attributes.length() == 0) {
+			return "%s";
+		}
+		return "<font" + attributes + ">" + FONT_END;
 	}
 
 }

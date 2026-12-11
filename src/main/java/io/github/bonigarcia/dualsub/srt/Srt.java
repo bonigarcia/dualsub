@@ -79,8 +79,46 @@ public class Srt {
 	public static Srt fromString(String fileName, String content) {
 		Srt srt = new Srt(fileName, new TreeMap<String, Entry>(),
 				StandardCharsets.UTF_8.name());
-		srt.parseSrt(Arrays.asList(content.split("\\r?\\n|\\r", -1)));
+		List<String> lines = Arrays.asList(content.split("\\r?\\n|\\r", -1));
+		if (Vtt.isVtt(fileName)) {
+			lines = Vtt.toSrtLines(lines);
+		}
+		srt.parseSrt(lines);
 		return srt;
+	}
+
+	/**
+	 * Returns a copy of this subtitle with all its timings shifted (e.g., to
+	 * fix a subtitle which appears too early or too late). Times are never
+	 * negative: entries that would start before zero are moved to zero.
+	 *
+	 * @param millis
+	 *            delay in milliseconds (negative to show it earlier)
+	 * @return shifted subtitle
+	 */
+	public Srt shift(long millis) {
+		if (millis == 0) {
+			return this;
+		}
+		Map<String, Entry> shifted = new TreeMap<String, Entry>();
+		for (Map.Entry<String, Entry> subtitle : subtitles.entrySet()) {
+			long start = Math.max(0,
+					SrtTime.start(subtitle.getKey()) + millis);
+			long end = Math.max(start,
+					SrtTime.end(subtitle.getKey()) + millis);
+			String timing = SrtTime.timing(start, end);
+			Entry existing = shifted.get(timing);
+			if (existing != null) {
+				existing.getSubtitleLines()
+						.addAll(subtitle.getValue().getSubtitleLines());
+			} else {
+				Entry copy = new Entry();
+				copy.getSubtitleLines()
+						.addAll(subtitle.getValue().getSubtitleLines());
+				shifted.put(timing, copy);
+			}
+		}
+		return new Srt(fileName, shifted, charset);
 	}
 
 	/**
@@ -176,6 +214,9 @@ public class Srt {
 			String line;
 			while ((line = br.readLine()) != null) {
 				lines.add(line);
+			}
+			if (Vtt.isVtt(file)) {
+				lines = Vtt.toSrtLines(lines);
 			}
 			parseSrt(lines);
 		}

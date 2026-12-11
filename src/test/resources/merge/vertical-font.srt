@@ -1,0 +1,28 @@
+1
+00:00:01,000 --> 00:00:03,000
+<font face="Arial">         Hello there        </font><font face="Arial">            Hola            </font>
+
+2
+00:00:05,000 --> 00:00:07,500
+<font face="Arial">  This line is long enough  </font><font face="Arial">        Esta línea es       </font>
+<font face="Arial">   to be split in several   </font><font face="Arial">    suficientemente larga   </font>
+<font face="Arial">            lines           </font><font face="Arial">        para partirla       </font>
+
+3
+00:00:10,000 --> 00:00:12,000
+<font face="Arial">         First line         </font><font face="Arial">           Primera          </font>
+<font face="Arial">         Second line        </font><font face="Arial">                          </font>
+
+4
+00:00:20,000 --> 00:00:21,000
+<font face="Arial">      Only on the left      </font><font face="Arial">                          </font>
+
+5
+00:00:30,000 --> 00:00:31,000
+<font face="Arial">                          </font><font face="Arial">      Solo a la derecha     </font>
+
+6
+00:00:33,000 --> 00:00:43,000
+Subtitles merged by DualSub
+https://bonigarcia.dev/dualsub/
+

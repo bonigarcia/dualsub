@@ -189,6 +189,24 @@ public class TestMergeOutput {
 	}
 
 	@Test
+	public void testHorizontalWithFontSizesAndColors() throws Exception {
+		init(true, false, true);
+		options.colors("#ffff00", null).font("Arial", 28, 20);
+		assertMerge("horizontal-font-colors.srt",
+				merger(false, 0, false, 0, false, true),
+				srt("left.srt", LEFT), srt("right.srt", RIGHT));
+	}
+
+	@Test
+	public void testVerticalWithFontIgnoresSizes() throws Exception {
+		init(true, false, false);
+		options.font("Arial", 28, 20);
+		assertMerge("vertical-font.srt",
+				merger(false, 0, false, 0, false, true),
+				srt("left.srt", LEFT), srt("right.srt", RIGHT));
+	}
+
+	@Test
 	public void testDesyncLeft() throws Exception {
 		testDesync(0, "desync-left.srt");
 	}
