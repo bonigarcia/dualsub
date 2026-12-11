@@ -323,7 +323,7 @@ public class DualSrt {
 		long initFromTime = initTime;
 		long endToTime = endTime;
 
-		if (to > 0 && to >= from) {
+		if (to >= 0 && to >= from) {
 			if (from < subtitles.size()) {
 				Date iTime = SrtUtils.getInitTime(
 						(String) subtitles.keySet().toArray()[from]);

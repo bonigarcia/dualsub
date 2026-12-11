@@ -131,4 +131,24 @@ public class TestMergeFixes {
 		assertEquals("00:00:01,000 --> 00:00:04,000", lines.get(1));
 	}
 
+	@Test
+	public void testDesyncOnFirstEntry() throws Exception {
+		String left = "1\n00:00:01,000 --> 00:00:03,000\nFirst\n\n"
+				+ "2\n00:00:05,000 --> 00:00:06,000\nSecond\n";
+		String right = "1\n00:00:01,500 --> 00:00:02,500\nPrimero\n\n"
+				+ "2\n00:00:05,000 --> 00:00:06,000\nSegundo\n";
+		String[] expected = { "00:00:01,000 --> 00:00:03,000", // left
+				"00:00:01,500 --> 00:00:02,500", // right
+				"00:00:01,000 --> 00:00:03,000", // max
+				"00:00:01,500 --> 00:00:02,500" }; // min
+		init(false, true);
+		for (int desync = 0; desync < expected.length; desync++) {
+			List<String> lines = merge(merger(false, false, desync, false, true),
+					srt("left.srt", left), srt("right.srt", right));
+			assertEquals(expected[desync], lines.get(1), "Desync " + desync);
+			assertEquals("First", lines.get(2));
+			assertEquals("Primero", lines.get(3));
+		}
+	}
+
 }
