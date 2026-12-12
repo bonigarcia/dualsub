@@ -15,7 +15,7 @@ To create dual subtitles, you need two subtitle files for the same video, for in
 
 There is also **[DualSub online]**, a web version that merges subtitles (SRT, VTT, ASS, or the tracks of an MKV) directly in the browser, without installing anything and without uploading your files anywhere.
 
-Sometimes it is hard to find subtitles for a video in both languages. For that reason, DualSub can also **translate subtitles**, for free and with nothing to set up: the translation is made on your own computer (or in your browser, with DualSub online) with [Firefox Translations], the translation engine and models of Mozilla. The model of each language is downloaded the first time it is used (about 25 MB). Optionally, the desktop application can use an online service instead: [DeepL] (which offers a free API key) or [LibreTranslate] (open source, and you can host it yourself).
+Sometimes it is hard to find subtitles for a video in both languages. For that reason, DualSub can also **translate subtitles**, for free and with nothing to set up: the translation is made on your own computer (or in your browser, with DualSub online) with [Firefox Translations], the translation engine and models of Mozilla. The model of each language is downloaded the first time it is used (about 25 MB). Optionally, the desktop application can use an online service instead (menu *Settings* > *Translation service*): [DeepL] (which offers a free API key) or [LibreTranslate] (open source, and you can host it yourself).
 
 ![DualSub][screenshot]
 
