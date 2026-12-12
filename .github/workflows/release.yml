@@ -115,6 +115,18 @@ jobs:
             --add-modules "$JAVA_MODULES" --jlink-options "$JLINK_OPTIONS" \
             ${{ matrix.extra }} --dest dist
 
+      - name: Check the installed app translates (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          # the runner has no desktop menus, which the package script needs
+          sudo mkdir -p /usr/share/desktop-directories /usr/share/applications
+          sudo apt-get install -y ./dist/*.deb
+          ls -l /opt/dualsub/lib/app/translator
+          cp "src/test/resources/Game of Thrones 1x01 - Winter Is Coming (English)(short).srt" /tmp/got.en.srt
+          /opt/dualsub/bin/DualSub --translate en:es --translation-only --output /tmp/got.es.srt /tmp/got.en.srt
+          head -20 /tmp/got.es.srt
+          grep -qiE "que|el|la" /tmp/got.es.srt
+
       - name: Portable ZIP (Windows)
         if: runner.os == 'Windows'
         shell: bash
