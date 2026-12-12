@@ -400,7 +400,7 @@ public class ModelRegistry {
 	}
 
 	/** Stream that tells how many bytes are read (and can be interrupted). */
-	private static class CountingStream extends InputStream {
+	static class CountingStream extends InputStream {
 		private final InputStream in;
 		private final LongConsumer progress;
 

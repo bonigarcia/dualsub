@@ -22,11 +22,19 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.io.InputStream;
+import java.io.InterruptedIOException;
+import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -58,11 +66,18 @@ public class LocalTranslationService implements TranslationService {
 	public static final String ENGINE_PROPERTY = "dualsub.translator";
 	public static final String ENGINE_ENV = "DUALSUB_TRANSLATOR";
 	private static final int BATCH = 32;
+	/**
+	 * Where the engine is downloaded from when DualSub runs from the JAR
+	 * alone: the files attached to the latest release of DualSub.
+	 */
+	public static final String ENGINE_DOWNLOAD = System.getProperty(
+			"dualsub.translator.download",
+			"https://github.com/bonigarcia/dualsub/releases/latest/download/");
 
 	private static LocalTranslationService instance;
 
 	private final ModelRegistry registry;
-	private final Path engine;
+	private Path engine;
 	private Process process;
 	private String processRoute;
 	private BufferedWriter toEngine;
@@ -91,9 +106,105 @@ public class LocalTranslationService implements TranslationService {
 		return registry;
 	}
 
-	/** @return true if the engine is installed */
+	/**
+	 * @return true if the engine is installed, or it can be downloaded for
+	 *         this system
+	 */
 	public boolean isAvailable() {
-		return engine != null;
+		return engine != null || engineAsset() != null;
+	}
+
+	/** @return true if the engine must be downloaded before translating */
+	public boolean isEngineMissing() {
+		return engine == null;
+	}
+
+	/**
+	 * Name of the engine for this system in the releases of DualSub (e.g.
+	 * dualsub-translator-windows-x64.exe), or null if there is none.
+	 */
+	public static String engineAsset() {
+		String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+		String arch = System.getProperty("os.arch").toLowerCase(Locale.ROOT);
+		boolean x64 = arch.equals("amd64") || arch.equals("x86_64");
+		boolean arm64 = arch.equals("aarch64") || arch.equals("arm64");
+		if (os.contains("win") && x64) {
+			return "dualsub-translator-windows-x64.exe";
+		}
+		if (os.contains("mac") && arm64) {
+			return "dualsub-translator-macos-arm64";
+		}
+		if (os.contains("linux") && x64) {
+			return "dualsub-translator-linux-x64";
+		}
+		return null;
+	}
+
+	private static Path downloadedEngine() {
+		boolean windows = System.getProperty("os.name")
+				.toLowerCase(Locale.ROOT).contains("win");
+		return Paths.get(System.getProperty("user.home"), ".dualsub",
+				"translator",
+				windows ? "dualsub-translator.exe" : "dualsub-translator");
+	}
+
+	/**
+	 * Downloads the engine into ~/.dualsub/translator (only when DualSub runs
+	 * from the JAR alone; the installers include it).
+	 */
+	synchronized void downloadEngine(LongConsumer progress) {
+		if (engine != null) {
+			return;
+		}
+		String asset = engineAsset();
+		if (asset == null) {
+			throw new TranslationException(
+					"The local translation engine is not available for this system");
+		}
+		Path target = downloadedEngine();
+		Path tmp = target.resolveSibling(target.getFileName() + ".part");
+		try {
+			Files.createDirectories(target.getParent());
+			HttpClient http = HttpClient.newBuilder()
+					.followRedirects(HttpClient.Redirect.NORMAL)
+					.connectTimeout(Duration.ofSeconds(20)).build();
+			log.info("Downloading the translation engine from {}{}",
+					ENGINE_DOWNLOAD, asset);
+			HttpResponse<InputStream> res = http.send(
+					HttpRequest.newBuilder(URI.create(ENGINE_DOWNLOAD + asset))
+							.timeout(Duration.ofMinutes(10)).build(),
+					HttpResponse.BodyHandlers.ofInputStream());
+			if (res.statusCode() != 200) {
+				res.body().close();
+				throw new IOException("HTTP " + res.statusCode() + " "
+						+ ENGINE_DOWNLOAD + asset);
+			}
+			try (InputStream in = new ModelRegistry.CountingStream(res.body(),
+					progress)) {
+				Files.copy(in, tmp, StandardCopyOption.REPLACE_EXISTING);
+			}
+			if (!tmp.toFile().setExecutable(true)) {
+				log.debug("Cannot set {} as executable", tmp);
+			}
+			Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+			engine = target;
+		} catch (InterruptedIOException e) {
+			throw new TranslationCanceled();
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new TranslationCanceled();
+		} catch (IOException e) {
+			throw new TranslationException(
+					"The local translation engine could not be downloaded: "
+							+ e.getMessage(),
+					e);
+		} finally {
+			try {
+				Files.deleteIfExists(tmp);
+			} catch (IOException e) {
+				log.debug("Cannot delete {}", tmp, e);
+			}
+		}
 	}
 
 	/** Receives the bytes downloaded while the models are downloaded. */
@@ -130,8 +241,7 @@ public class LocalTranslationService implements TranslationService {
 		} catch (URISyntaxException | RuntimeException e) {
 			log.debug("Location of DualSub not found", e);
 		}
-		candidates.add(Paths.get(System.getProperty("user.home"), ".dualsub",
-				"translator", exe));
+		candidates.add(downloadedEngine());
 		for (Path candidate : candidates) {
 			if (Files.isRegularFile(candidate)) {
 				File file = candidate.toFile();
@@ -157,8 +267,7 @@ public class LocalTranslationService implements TranslationService {
 	public synchronized List<String> translate(List<String> texts,
 			String languageFrom, String languageTo) {
 		if (engine == null) {
-			throw new TranslationException(
-					"The local translation engine is not installed");
+			downloadEngine(downloadProgress);
 		}
 		List<Model> route = registry.route(languageFrom, languageTo);
 		if (route.isEmpty()) {

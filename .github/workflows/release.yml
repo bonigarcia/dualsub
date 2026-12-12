@@ -156,8 +156,20 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
+          pattern: dualsub-*
           path: dist
           merge-multiple: true
+      # The engine alone, for the JAR (it downloads it the first time)
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: translator-*
+          path: engine
+      - name: Engine files
+        run: |
+          cp engine/translator-Linux/dualsub-translator dist/dualsub-translator-linux-x64
+          cp engine/translator-Windows/dualsub-translator.exe dist/dualsub-translator-windows-x64.exe
+          cp engine/translator-macOS/dualsub-translator dist/dualsub-translator-macos-arm64
+          ls -l dist
       - name: Create draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

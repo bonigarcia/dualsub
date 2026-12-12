@@ -102,6 +102,8 @@ public class DualSub {
 
 	private static final String LAST_FOLDER = "lastFolder";
 	private static final String ONLINE_URL = "https://bonigarcia.dev/dualsub/online/";
+	/** Approximate size of the translation engine, when it is downloaded. */
+	private static final long ENGINE_SIZE = 11_000_000;
 	private static final String ISSUES_URL = "https://github.com/bonigarcia/dualsub/issues";
 
 	private final Preferences preferences = Preferences
@@ -638,7 +640,8 @@ public class DualSub {
 								"ui.noModel", Languages.name(from),
 								Languages.name(to)));
 					}
-					long total = engine.getRegistry().downloadSize(route);
+					long total = engine.getRegistry().downloadSize(route)
+							+ (engine.isEngineMissing() ? ENGINE_SIZE : 0);
 					long[] done = { 0 };
 					int[] last = { -1 };
 					engine.setDownloadProgress(n -> {

@@ -81,10 +81,19 @@ public class Translator {
 		return service;
 	}
 
+	/**
+	 * @return the selected provider; a provider that needs a key that was
+	 *         never given (e.g. DeepL selected by older versions of DualSub)
+	 *         gives the local translation, which needs nothing
+	 */
 	public static TranslationProvider getProvider(Preferences preferences) {
-		return TranslationProvider.fromName(preferences.get(
-				TranslationProvider.PROVIDER_PREFERENCE,
-				TranslationProvider.DEFAULT.name()));
+		TranslationProvider provider = TranslationProvider.fromName(
+				preferences.get(TranslationProvider.PROVIDER_PREFERENCE,
+						TranslationProvider.DEFAULT.name()));
+		if (provider.isKeyRequired() && getKey(preferences, provider).isEmpty()) {
+			return TranslationProvider.LOCAL;
+		}
+		return provider;
 	}
 
 	public static String getKey(Preferences preferences,
