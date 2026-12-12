@@ -1,169 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DualSub - Merge and Translate Subtitles</title>
-<link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico" />
-<link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
-<link rel="stylesheet" href="css/flexslider.css" type="text/css"
-	media="all" />
-
-<script src="js/jquery-1.7.2.min.js" type="text/javascript"></script>
-<!--[if lt IE 9]>
-		<script src="js/modernizr.custom.js"></script>
-	<![endif]-->
-<script src="js/jquery.flexslider-min.js" type="text/javascript"></script>
-<script src="js/functions.js" type="text/javascript"></script>
-<script>
-	 (function(i, s, o, g, r, a, m) {
-	 i['GoogleAnalyticsObject'] = r;
-	 i[r] = i[r] || function() {
-	 (i[r].q = i[r].q || []).push(arguments)
-	 }, i[r].l = 1 * new Date();
-	 a = s.createElement(o), m = s.getElementsByTagName(o)[0];
-	 a.async = 1;
-	 a.src = g;
-	 m.parentNode.insertBefore(a, m)
-	 })(window, document, 'script', '//www.google-analytics.com/analytics.js',
-	 'ga');
-
-	 ga('create', 'UA-53455200-1', 'auto');
-	 ga('send', 'pageview');
-</script>
+<title>DualSub - Merge two subtitles in a single file</title>
+<meta name="description" content="DualSub merges two subtitles into a single file, to watch videos with subtitles in two languages at the same time. Desktop app (Windows, macOS, Linux), command line, and online version.">
+<link rel="icon" href="img/favicon.ico">
+<link rel="alternate" hreflang="es" href="https://bonigarcia.dev/dualsub/index.es.html">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-	<div id="wrapper">
-		<!-- header -->
-		<header class="header">
-			<!-- shell -->
-			<div class="shell">
-				<h1 id="logo">
-					<a href="index.html">DualSub</a>
-				</h1>
-				<!-- navigation -->
-				<nav id="navigation">
-					<ul>
-						<li class="active"><a href="index.html">Home</a></li>
-						<li><a href="doc.html">Documentation</a></li>
-						<li><a href="downloads.html">Downloads</a></li>
-						<li><a href="http://bonigarcia.github.io/">About</a></li>
-					</ul>
-				</nav>
-				<!-- navigation -->
-			</div>
-			<!-- end of shell -->
-		</header>
-		<!-- end of header -->
-		<!-- shell -->
-		<div class="shell">
-			<!-- main -->
-			<div class="main">
-				<!-- slider-holder -->
-				<section class="slider-section">
-					<h2 class="alignleft">
-						<strong>DualSub</strong>: Merge and Translate Subtitles
-					</h2>
-					<a href="https://github.com/bonigarcia/dualsub/" class="buy-btn">Source
-						code</a>
-					<div class="cl">&nbsp;</div>
-					<p class="alignleft">
-						<strong style="color: red;">DualSub 1.1 Released!</strong>
-						Includes new features for <strong>horizontal</strong> and <strong>colored</strong>
-						subtitles
-					</p>
-					<div class="cl">&nbsp;</div>
-					<!-- slider -->
-					<div class="slider-holder">
-						<span class="slider-shadow"></span>
-						<div class="flexslider">
-							<ul class="slides">
-								<li><img src="img/dualsub-win10-screenshot-1.png"
-									alt="DualSub in VLC 2.1.5, Windows 10"
-									title="DualSub in VLC 2.1.5, Windows 10" /></li>
-								<li><img src="img/dualsub-ubuntu13_10-mplayer.png"
-									alt="DualSub in MPlayer, Ubuntu 13.10"
-									title="DualSub in MPlayer, Ubuntu 13.10" /></li>
-								<li><img src="img/dualsub-win10-screenshot-3.png"
-									alt="DualSub in VLC 2.1.5, Windows 10"
-									title="DualSub in VLC 2.1.5, Windows 10" /></li>
-								<li><img src="img/dualsub-macosx_mavericks-vlc.png"
-									alt="DualSub in VLC 1.1.11, Mac OS X Mavericks"
-									title="DualSub in VLC 1.1.11, Mac OS X Mavericks" /></li>
-								<li><img src="img/dualsub-win8_1-wmp.png"
-									alt="DualSub in Windows Media Player, Windows 8.1"
-									title="DualSub in Windows Media Player, Windows 8.1" /></li>
-								<li><img src="img/dualsub-win10-screenshot-2.png"
-									alt="DualSub in VLC 2.1.5, Windows 10"
-									title="DualSub in VLC 2.1.5, Windows 10" /></li>
-								<li><img src="img/dualsub-ubuntu13_10-vlc.png"
-									alt="DualSub in VLC 2.1.3, Ubuntu 13.10"
-									title="DualSub in VLC 2.1.3, Ubuntu 13.10" /></li>
-								<li><img src="img/dualsub-win7-wmp.png"
-									alt="DualSub in Windows Media Player, Windows 7"
-									title="DualSub in Windows Media Player, Windows 7" /></li>
-							</ul>
-						</div>
-					</div>
-					<!-- end of slider -->
-				</section>
-				<!-- slider-holder -->
-				<!-- cols -->
-				<section class="cols">
-					<div class="col">
-						<h3 class="starter-ico">
-							<a href="doc.html">Getting Started</a>
-						</h3>
-						<p>DualSub is a tool which allows you to merge two SRT
-							subtitles in a single file. The idea of using merged subtitles is
-							to watch movies/series in original version with two sets of
-							subtitles. This can be used to learn a second language while
-							watching movies/series.</p>
-						<a href="doc.html" class="more">More</a>
-					</div>
-					<div class="col">
-						<h3 class="save-ico">
-							<a href="downloads.html">Get DualSub</a>
-						</h3>
-						<p>
-							This software is Open Source (GPL v3). You can fork the source
-							code on <a href="https://github.com/bonigarcia/dualsub/">GitHub</a>.
-							Binary releases for Windows, Linux, and Mac OS X are also
-							available on <a
-								href="https://github.com/bonigarcia/dualsub/releases">GitHub</a>.
-						</p>
-						<a href="downloads.html" class="more">More</a>
-					</div>
-					<div class="col">
-						<h3 class="awesome-ico">
-							<a href="http://bonigarcia.github.io/">About</a>
-						</h3>
-						<p>
-							DualSub is a personal project of <a
-								href="http://about.me/boni.garcia">Boni Garc&iacute;a</a>.
-							Comments, questions and suggestions are always very <a
-								href="https://groups.google.com/forum/?hl=es#!forum/dualsub">welcome</a>!
-						</p>
-						<a href="http://bonigarcia.github.io/" class="more">More</a>
-					</div>
-					<div class="cl">&nbsp;</div>
-				</section>
-				<!-- end of cols -->
-				<section>
-					<a href="index.es.html" class="all-projects-es">Spanish version</a>
-				</section>
-			</div>
-			<!-- end of shell -->
 
-		</div>
-		<!-- footer -->
-		<div id="footer">
-			<p class="copy">
-				&copy; 2015 Boni Garc&iacute;a. Design by <a
-					href="http://chocotemplates.com" target="_blank">Chocotemplates.com</a>
-			</p>
-		</div>
-		<!-- end of footer -->
-	</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">DualSub</a>
+    <nav>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#usage">Usage</a>
+      <a href="#downloads">Downloads</a>
+      <a class="opt" href="online/">Online</a>
+      <a class="opt" href="https://github.com/bonigarcia/dualsub">GitHub</a>
+      <a class="lang" href="index.es.html" hreflang="es" lang="es">Español</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <img class="logo" src="img/icon.png" alt="DualSub logo">
+    <h1>DualSub</h1>
+    <div class="version">Version 2.0.0</div>
+    <p class="tagline">Merge two subtitles into a single file and watch your movies and series with subtitles in two languages at the same time.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#downloads">Download DualSub</a>
+      <a class="btn" href="online/">Use it online</a>
+      <a class="btn" href="https://github.com/bonigarcia/dualsub">Source code</a>
+    </div>
+    <div class="shot"><img src="img/dualsub-light.png" width="1220" height="860" alt="DualSub window with two subtitles and the preview of the merged result"></div>
+  </div>
+
+  <section id="what">
+    <h2>What is DualSub?</h2>
+    <div class="two">
+      <div>
+        <p>DualSub merges two subtitles into a single file. Merged subtitles (let's call them <em>dual</em> or <em>bilingual subtitles</em>) show two languages on screen at the same time, so you can watch a video in its original language and still have your own language at hand.</p>
+        <p>This is a handy way to learn a second language: whenever you miss a word or an expression, its translation is right there.</p>
+        <p>You only need the two subtitles of the same video, for instance one in English and another one in Spanish. DualSub can also read the subtitles embedded in an MKV video, and translate a subtitle when you only have one language.</p>
+      </div>
+      <div class="sample" aria-label="Example of dual subtitles">
+        <span>The only way that entire car is worth 500 bucks</span>
+        <span class="b">La única manera de que este coche valga 500 pavos</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🎬</div><h3>Any subtitle</h3><p>Input subtitles in SRT, WebVTT or ASS/SSA format, or the subtitle tracks of an MKV video (you choose the track of each language). Encodings are detected automatically.</p></div>
+      <div class="card"><div class="ico">👀</div><h3>Live preview</h3><p>See the merged result on a simulated screen before saving it, and browse the whole subtitle.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Automatic sync</h3><p>Subtitles timed in a different way are synchronized automatically, without piling up sentences. DualSub also estimates the delay between both subtitles, and you can delay or advance each one by hand.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>Layouts and colors</h3><p>One language above the other, side by side, or each one at a different edge of the screen. Choose a color for each language.</p></div>
+      <div class="card"><div class="ico">💾</div><h3>SRT, WebVTT or ASS</h3><p>Save the result in the format your player likes best. SRT with colors works in VLC, mpv, Kodi, MPC-HC, Plex and most players.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Translation</h3><p>Only have one subtitle? DualSub translates it on your own computer, with no account, key or cost. DeepL and LibreTranslate are also available.</p></div>
+      <div class="card"><div class="ico">🖥️</div><h3>Everywhere</h3><p>Installers for Windows, macOS and Linux, a command line for scripts, and an online version that works in any browser, also on mobile.</p></div>
+      <div class="card"><div class="ico">🌗</div><h3>Modern interface</h3><p>Light and dark themes, in English or Spanish, with drag and drop and sharp rendering on HiDPI screens.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>Free and open source</h3><p>DualSub is free software, released under the GPL v3 license. Your subtitles never leave your computer unless you choose an online translation service.</p></div>
+    </div>
+  </section>
+
+  <section id="usage">
+    <h2>How to use it</h2>
+    <div class="two">
+      <div>
+        <ol class="steps">
+          <li><strong>Add the two subtitles</strong> of the video, one in each language: drop the files on the window or choose them. They can be SRT, WebVTT or ASS files, or an MKV video with subtitles inside (then choose the track of each language). If you only have one subtitle, DualSub can translate it.</li>
+          <li><strong>Check the result in the preview</strong> and adjust the options if you want (layout, colors, timing, output format). They are kept for the next time.</li>
+          <li><strong>Save the merged file</strong> and load it in your video player as a regular subtitle. The easiest way is giving it the same name as the video (for example, <code>movie.mkv</code> and <code>movie.srt</code>).</li>
+        </ol>
+        <p>If one subtitle is ahead or behind the other, use the delays or the <em>Auto-sync subtitle 2</em> button. For the layout with each language at a different edge of the screen, save the result in ASS format.</p>
+      </div>
+      <img src="img/dualsub-dark.png" width="1220" height="860" alt="DualSub in dark theme with the side by side layout" loading="lazy">
+    </div>
+  </section>
+
+  <section id="online">
+    <h2>DualSub online</h2>
+    <div class="two">
+      <div>
+        <p><a href="online/">DualSub online</a> is the web version of DualSub. It has the same features as the desktop application (SRT, WebVTT, ASS and MKV input, preview, automatic synchronization, and SRT, WebVTT or ASS output) and works in any modern browser, also on phones and tablets.</p>
+        <p>Nothing is installed and nothing is uploaded: your files are processed in your own browser. Translation also runs in the browser, with models that are downloaded only the first time.</p>
+        <p><a class="btn primary" href="online/">Open DualSub online</a></p>
+      </div>
+      <img src="img/dualsub-online.png" width="1280" height="900" alt="DualSub online in a web browser" loading="lazy">
+    </div>
+  </section>
+
+  <section id="translation">
+    <h2>Translation</h2>
+    <p class="lead">Sometimes it is hard to find the subtitles of a video in both languages. In that case, add the only subtitle you have and use the <em>translate</em> option of the other one: DualSub translates it and merges both.</p>
+    <div class="grid">
+      <div class="card"><h3>Local (default)</h3><p>The translation runs on your own computer with the open source models of <a href="https://github.com/mozilla/translations">Firefox Translations</a>. No account, key or cost, and your subtitles stay with you. The models of each language pair are downloaded the first time they are used.</p></div>
+      <div class="card"><h3>DeepL</h3><p>High quality translation with <a href="https://www.deepl.com/pro-api">DeepL</a>. It needs an API key (there is a free plan). Your subtitles are sent to DeepL.</p></div>
+      <div class="card"><h3>LibreTranslate</h3><p><a href="https://github.com/LibreTranslate/LibreTranslate">LibreTranslate</a> is an open source translation server that you can host yourself. Some public servers need a key.</p></div>
+    </div>
+  </section>
+
+  <section id="cli">
+    <h2>Command line</h2>
+    <p class="lead">DualSub also has a command line interface, used when it is started with arguments. It is handy for scripts and to merge many files at once.</p>
+<pre><code>java -jar dualsub.jar movie.en.srt movie.es.srt
+java -jar dualsub.jar --layout vertical -o out.srt movie.en.vtt movie.es.vtt
+java -jar dualsub.jar --layout screen -o out.ass movie.en.srt movie.es.srt
+java -jar dualsub.jar --list-tracks movie.mkv
+java -jar dualsub.jar --top-track 3 --bottom-track 4 movie.mkv movie.mkv
+java -jar dualsub.jar --translate en:es movie.en.srt</code></pre>
+    <p>Run <code>java -jar dualsub.jar --help</code> to see all the options: output format and charset, layout, colors, fonts, delays, synchronization, and translation, among others.</p>
+  </section>
+
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <p class="lead">The current version is <strong>DualSub 2.0.0</strong>. The installers include everything DualSub needs (also Java), so you don't have to install anything else.</p>
+    <table class="dl">
+      <thead><tr><th>System</th><th>Download</th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/DualSub-2.0.0.msi">Installer (MSI)</a> · <a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/DualSub-2.0.0-windows-portable.zip">Portable (ZIP)</a><br><small>Windows 10 or newer, 64 bits. The portable version runs without installing: unzip it and open <code>DualSub.exe</code>.</small></td></tr>
+        <tr><td>macOS</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/DualSub-2.0.0.dmg">Disk image (DMG)</a><br><small>Macs with Apple silicon (M1 or newer). On Intel Macs, use the JAR.</small></td></tr>
+        <tr><td>Linux</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/dualsub_2.0.0-1_amd64.deb">Debian/Ubuntu package (DEB)</a><br><small>64 bits (x86-64). Install it with <code>sudo apt install ./dualsub_2.0.0-1_amd64.deb</code>.</small></td></tr>
+        <tr><td>Any system</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/dualsub-2.0.0.jar">Executable JAR</a><br><small>Needs Java 21 or newer. Run it with <code>java -jar dualsub-2.0.0.jar</code>. The local translation is only available in the installers.</small></td></tr>
+      </tbody>
+    </table>
+    <p class="note">All versions, with their release notes, are available on <a href="https://github.com/bonigarcia/dualsub/releases">GitHub Releases</a>. See also the <a href="https://github.com/bonigarcia/dualsub/blob/master/changelog">changelog</a>.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Windows or macOS say the application is not safe</summary>
+      <p>DualSub is not signed with a paid certificate, so the first time you open it, Windows may show a SmartScreen warning (click <em>More info</em> and then <em>Run anyway</em>) and macOS may refuse to open it (right-click the application, choose <em>Open</em>, and confirm; or allow it in <em>System Settings &gt; Privacy &amp; Security</em>).</p></details>
+    <details><summary>Where do I get the subtitles?</summary>
+      <p>From any subtitle website (for example <a href="https://www.opensubtitles.org/">OpenSubtitles</a>), from the MKV video itself if it has subtitles inside, or by translating the subtitle you have.</p></details>
+    <details><summary>The two subtitles are not synchronized</summary>
+      <p>If both subtitles come from different releases of the video, one may be ahead of the other. Click <em>Auto-sync subtitle 2</em> to estimate the delay automatically, or set the delay of each subtitle by hand, checking the result in the preview.</p></details>
+    <details><summary>Accents or special characters look wrong</summary>
+      <p>DualSub detects the encoding of each subtitle, but if it gets it wrong, choose the right one in the <em>Encoding</em> list of that subtitle. UTF-8 is the best encoding for the output.</p></details>
+    <details><summary>The subtitles side by side don't fit on the screen</summary>
+      <p>With the side by side layout, DualSub pads the lines to fill the width of the player. Set the player width and font in the layout options so that they match your player.</p></details>
+    <details><summary>How do I build DualSub from the source code?</summary>
+      <p>DualSub is a Java application built with Maven. With Java 21 or newer, run <code>mvn clean package</code> and start it with <code>java -jar target/dualsub-&lt;version&gt;-jar-with-dependencies.jar</code>. See the <a href="https://github.com/bonigarcia/dualsub">GitHub repository</a>.</p></details>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>DualSub is a personal project of <a href="https://bonigarcia.dev/">Boni Garcia</a>, licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL v3</a>.</span>
+    <span>Questions and suggestions are welcome in <a href="https://github.com/bonigarcia/dualsub/issues">GitHub Issues</a>.</span>
+  </div>
+</footer>
+
 </body>
 </html>
