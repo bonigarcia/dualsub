@@ -17,9 +17,7 @@ There is also **[DualSub online]**, a web version that merges subtitles (SRT, VT
 
 Sometimes it is hard to find subtitles for a video in both languages. For that reason, DualSub can also **translate subtitles**, for free and with nothing to set up: the translation is made on your own computer (or in your browser, with DualSub online) with [Firefox Translations], the translation engine and models of Mozilla. The model of each language is downloaded the first time it is used (about 25 MB). Optionally, the desktop application can use an online service instead: [DeepL] (which offers a free API key) or [LibreTranslate] (open source, and you can host it yourself).
 
-A picture is worth a thousand words:
-
-![][screenshot]
+![DualSub][screenshot]
 
 
 Usage
@@ -57,12 +55,21 @@ DualSub is a **Java** application built with **Maven**, and it requires Java 21 
 Downloads
 ---------
 
-Released versions of DualSub are available on [GitHub Releases].
+The current version is **DualSub 2.0.0**. Its installers include everything DualSub needs (also Java), so you don't have to install anything else:
+
+| System | Download |
+|--------|----------|
+| Windows (10 or newer, 64 bits) | Installer (`.msi`) or portable version (`-windows-portable.zip`, unzip it and open `DualSub.exe`) |
+| macOS (Apple silicon) | Disk image (`.dmg`) |
+| Linux (Debian/Ubuntu, x86-64) | Package (`.deb`), installed with `sudo apt install ./dualsub_*.deb` |
+| Any system with Java 21+ | Executable JAR (`dualsub-<version>.jar`), started with `java -jar` (local translation only in the installers) |
+
+All of them are available on [GitHub Releases] and on the [website][Site]. DualSub is not signed with a paid certificate, so the first time you open it, Windows may show a SmartScreen warning (*More info* > *Run anyway*) and macOS may ask you to confirm it (right-click the application > *Open*).
 
 About
 -----
 
-DualSub is a personal project of [Boni Garcia], currently being updated to version 2.0.0. Comments, questions, and suggestions are always welcome in [GitHub Issues]!
+DualSub is a personal project of [Boni Garcia]. Comments, questions, and suggestions are always welcome in [GitHub Issues]!
 
 [Logo]: https://bonigarcia.dev/dualsub/img/dualsub.png
 [GPL v3]: https://www.gnu.org/licenses/gpl-3.0.html
@@ -75,4 +82,4 @@ DualSub is a personal project of [Boni Garcia], currently being updated to versi
 [DeepL]: https://www.deepl.com/pro-api
 [LibreTranslate]: https://github.com/LibreTranslate/LibreTranslate
 [GitHub Issues]: https://github.com/bonigarcia/dualsub/issues
-[screenshot]: https://bonigarcia.dev/dualsub/img/dualsub-collage.png
+[screenshot]: https://bonigarcia.dev/dualsub/img/dualsub-light.png

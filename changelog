@@ -7,7 +7,7 @@ dualsub (2.0.0) stable; urgency=low
   + Input subtitles from MKV videos, choosing the subtitle tracks
   + Input subtitles in WebVTT format (GitHub issue #24)
   + Delay or advance each subtitle before merging (GitHub issue #20)
-  + Optional font face and size of each subtitle in the output (GitHub issues #8 and #28)
+  + Optional font face and size of each subtitle in the output, from the command line (GitHub issues #8 and #28)
   + Command line interface (GitHub issue #23)
   + Free translation with no key, on the computer, with the engine and models of Firefox Translations (Mozilla): many languages, downloaded when they are needed; DeepL and LibreTranslate are also available
   + More robust SRT parser: BOM, empty entries, numeric texts, and other timing formats (GitHub issues #12, #16, and #18)
@@ -16,10 +16,12 @@ dualsub (2.0.0) stable; urgency=low
   + Output in SRT, WebVTT or ASS format, and a new layout with each language at the top and bottom of the screen (ASS)
   + Input subtitles in ASS/SSA format
   + Automatic estimation of the delay between both subtitles
+  + DualSub online, a web version that runs in the browser: https://bonigarcia.dev/dualsub/online/
+  + New website with the documentation of version 2.0.0
   + Interface in English and Spanish (the other translations were outdated and have been removed)
   + New synchronization of subtitles timed in a different way: sentences are never piled up, and each one is shown next to its translation (automatic by default)
 
- -- Boni Garcia <boni.gg@gmail.com>
+ -- Boni Garcia <boni.gg@gmail.com>  Sat, 12 Dec 2026 09:00:00 +0100
 
 dualsub (1.2.0) precise; urgency=low
 
