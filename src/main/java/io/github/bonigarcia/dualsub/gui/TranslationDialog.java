@@ -35,8 +35,8 @@ import io.github.bonigarcia.dualsub.util.I18N;
 import net.miginfocom.swing.MigLayout;
 
 /**
- * Settings of the translation service (provider, API key, and URL of the
- * LibreTranslate server).
+ * Settings of the translation service (local translation, or an online
+ * provider with its API key and the URL of the LibreTranslate server).
  *
  * @author Boni Garcia
  * @since 2.0.0
@@ -52,6 +52,8 @@ class TranslationDialog extends JDialog {
 	private final JPasswordField key = new JPasswordField(28);
 	private final JLabel urlLabel = new JLabel(I18N.getText("ui.serviceUrl"));
 	private final JTextField url = new JTextField(28);
+	private final JLabel keyLabel = new JLabel(I18N.getText("ui.apiKey"));
+	private JButton getKey;
 	private TranslationProvider current;
 	private boolean saved;
 
@@ -66,12 +68,12 @@ class TranslationDialog extends JDialog {
 		panel.add(text, "span 2");
 		panel.add(new JLabel(I18N.getText("ui.service")));
 		panel.add(provider);
-		JButton getKey = Ui.link(I18N.getText("ui.getKey"));
+		getKey = Ui.link(I18N.getText("ui.getKey"));
 		getKey.addActionListener(e -> UrlOpener.open(
 				((TranslationProvider) provider.getSelectedItem())
 						.getHelpUrl()));
 		panel.add(getKey, "skip 1, left");
-		panel.add(new JLabel(I18N.getText("ui.apiKey")));
+		panel.add(keyLabel);
 		panel.add(key);
 		panel.add(urlLabel);
 		panel.add(url);
@@ -113,10 +115,15 @@ class TranslationDialog extends JDialog {
 	}
 
 	private void updateUrl() {
-		boolean libre = provider
-				.getSelectedItem() == TranslationProvider.LIBRETRANSLATE;
+		TranslationProvider selected = (TranslationProvider) provider
+				.getSelectedItem();
+		boolean libre = selected == TranslationProvider.LIBRETRANSLATE;
+		boolean local = selected == TranslationProvider.LOCAL;
 		urlLabel.setVisible(libre);
 		url.setVisible(libre);
+		keyLabel.setVisible(!local);
+		key.setVisible(!local);
+		getKey.setVisible(!local);
 		pack();
 	}
 

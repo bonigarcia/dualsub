@@ -15,7 +15,7 @@ To create dual subtitles, you need two subtitle files for the same video, for in
 
 There is also **[DualSub online]**, a web version that merges subtitles (SRT, VTT, ASS, or the tracks of an MKV) directly in the browser, without installing anything and without uploading your files anywhere.
 
-Sometimes it is hard to find subtitles for a video in both languages. For that reason, DualSub can also **translate subtitles** using an online service: [DeepL] (which offers a free API key) or [LibreTranslate] (open source, and you can host it yourself).
+Sometimes it is hard to find subtitles for a video in both languages. For that reason, DualSub can also **translate subtitles**, for free and with nothing to set up: the translation is made on your own computer (or in your browser, with DualSub online) with [Firefox Translations], the translation engine and models of Mozilla. The model of each language is downloaded the first time it is used (about 25 MB). Optionally, the desktop application can use an online service instead: [DeepL] (which offers a free API key) or [LibreTranslate] (open source, and you can host it yourself).
 
 A picture is worth a thousand words:
 
@@ -30,7 +30,7 @@ DualSub has a graphical interface with the same design as DualSub online: add th
 * Input subtitles in **SRT**, **WebVTT** or **ASS/SSA** format, or the subtitle tracks of an **MKV** video (choosing the track of each language).
 * Output in **SRT**, **WebVTT** or **ASS** format. With ASS, each language can be shown at a different edge of the screen.
 * Automatic synchronization of subtitles timed in a different way, and an automatic estimation of the delay between them. Each subtitle can also be delayed (or advanced) by hand.
-* Translation of a subtitle when you only have one language.
+* Translation of a subtitle when you only have one language, on your computer and with no key (many languages, downloaded when they are needed).
 * Light and dark themes, in English or Spanish, and a resizable window that looks sharp on HiDPI screens.
 
 DualSub also has a **command line interface**, used when it is started with arguments:
@@ -41,10 +41,11 @@ java -jar dualsub.jar --layout vertical -o out.srt movie.en.vtt movie.es.vtt
 java -jar dualsub.jar --layout screen -o out.ass movie.en.srt movie.es.srt
 java -jar dualsub.jar --list-tracks movie.mkv
 java -jar dualsub.jar --top-track 3 --bottom-track 4 movie.mkv movie.mkv
+java -jar dualsub.jar --translate en:es movie.en.srt
 java -jar dualsub.jar --translate en:es --provider deepl --key <key> movie.en.srt
 ```
 
-Run `java -jar dualsub.jar --help` to see all the options (output format and charset, colors, fonts, delays, persistence, and translation, among others).
+The local translation from the command line needs the translation engine that comes with the installers (`dualsub-translator`, in the folder `translator` of the installation); with the plain JAR, give its path in the environment variable `DUALSUB_TRANSLATOR`. Run `java -jar dualsub.jar --help` to see all the options (output format and charset, colors, fonts, delays, persistence, and translation, among others).
 
 Source
 ------
@@ -70,6 +71,7 @@ DualSub is a personal project of [Boni Garcia], currently being updated to versi
 [Boni Garcia]: https://bonigarcia.dev/
 [GitHub Repository]: https://github.com/bonigarcia/dualsub
 [GitHub Releases]: https://github.com/bonigarcia/dualsub/releases
+[Firefox Translations]: https://github.com/mozilla/translations
 [DeepL]: https://www.deepl.com/pro-api
 [LibreTranslate]: https://github.com/LibreTranslate/LibreTranslate
 [GitHub Issues]: https://github.com/bonigarcia/dualsub/issues

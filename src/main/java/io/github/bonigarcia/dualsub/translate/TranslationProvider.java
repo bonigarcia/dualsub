@@ -24,12 +24,14 @@ package io.github.bonigarcia.dualsub.translate;
  */
 public enum TranslationProvider {
 
+	LOCAL("Firefox Translations (local)", false,
+			"https://github.com/mozilla/translations", "localKey"),
 	DEEPL("DeepL", true, "https://www.deepl.com/pro-api", "deeplKey"),
 	LIBRETRANSLATE("LibreTranslate", false,
 			"https://github.com/LibreTranslate/LibreTranslate",
 			"libreTranslateKey");
 
-	public static final TranslationProvider DEFAULT = DEEPL;
+	public static final TranslationProvider DEFAULT = LOCAL;
 	public static final String PROVIDER_PREFERENCE = "translationProvider";
 	public static final String LIBRETRANSLATE_URL_PREFERENCE = "libreTranslateUrl";
 	public static final String LIBRETRANSLATE_DEFAULT_URL = "https://libretranslate.com";

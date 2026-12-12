@@ -24,7 +24,11 @@ env:
   JLINK_OPTIONS: --strip-debug --no-man-pages --no-header-files --strip-native-commands
 
 jobs:
+  translator:
+    uses: ./.github/workflows/translator.yml
+
   package:
+    needs: translator
     strategy:
       fail-fast: false
       matrix:
@@ -67,6 +71,18 @@ jobs:
           mkdir -p staging dist
           cp target/*-jar-with-dependencies.jar staging/dualsub.jar
           cp staging/dualsub.jar "dist/dualsub-$VERSION.jar"
+
+      - name: Local translation engine
+        uses: actions/download-artifact@v8
+        with:
+          name: translator-${{ runner.os }}
+          path: staging/translator
+
+      - name: Engine executable
+        shell: bash
+        run: |
+          chmod +x staging/translator/dualsub-translator* || true
+          ls -l staging/translator
 
       - name: Install packaging tools (Linux)
         if: runner.os == 'Linux'

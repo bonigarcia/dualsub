@@ -59,6 +59,7 @@ import io.github.bonigarcia.dualsub.mkv.MkvTrackSelector;
 import io.github.bonigarcia.dualsub.srt.Ass;
 import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.Vtt;
+import io.github.bonigarcia.dualsub.translate.SubtitleText;
 import io.github.bonigarcia.dualsub.util.I18N;
 import net.miginfocom.swing.MigLayout;
 
@@ -282,8 +283,27 @@ class SubtitleSlot extends JPanel {
 		if (translationOf != null) {
 			return translationOf;
 		}
-		return track == null ? null : Languages.twoLetters(track.getLanguage());
+		if (track != null) {
+			String code = Languages.twoLetters(track.getLanguage());
+			if (code != null) {
+				return code;
+			}
+		}
+		if (srt == null) {
+			return null;
+		}
+		if (guessedFor != srt) {
+			List<List<String>> entries = new ArrayList<List<String>>();
+			srt.getSubtitles().values()
+					.forEach(e -> entries.add(e.getSubtitleLines()));
+			guessed = SubtitleText.guessLanguage(entries, name);
+			guessedFor = srt;
+		}
+		return guessed;
 	}
+
+	private Srt guessedFor;
+	private String guessed;
 
 	void clear() {
 		if (worker != null) {
@@ -308,6 +328,12 @@ class SubtitleSlot extends JPanel {
 		boolean show = translatable && isEmpty();
 		if (show && !translateRow.isVisible() && otherLanguage != null) {
 			selectLanguage(fromLang, otherLanguage);
+			LangItem to = (LangItem) toLang.getSelectedItem();
+			if (to != null && to.getId().equalsIgnoreCase(otherLanguage)) {
+				String ui = I18N.getLocale().getLanguage();
+				selectLanguage(toLang, !ui.equals(otherLanguage) ? ui
+						: otherLanguage.equals("en") ? "es" : "en");
+			}
 		}
 		translateRow.setVisible(show);
 	}
@@ -442,17 +468,33 @@ class SubtitleSlot extends JPanel {
 	}
 
 	/** Shows that a translation is being done in this card. */
-	void translating(String source) {
+	void translating(String source, SwingWorker<?, ?> job) {
 		clear();
 		name = source;
 		busy = true;
+		worker = job;
+		progress.setIndeterminate(true);
 		count.setText(I18N.getText("ui.translating"));
 		render();
+	}
+
+	/** Shows the progress of a translation (percent < 0: unknown). */
+	void translationProgress(String status, int percent) {
+		if (!busy) {
+			return;
+		}
+		count.setText(status);
+		progress.setIndeterminate(percent < 0);
+		if (percent >= 0) {
+			progress.setValue(percent);
+		}
 	}
 
 	/** Fills this card with a translation. */
 	void translated(Srt translation, String displayName, String language) {
 		busy = false;
+		worker = null;
+		progress.setIndeterminate(true);
 		srt = translation;
 		name = displayName;
 		translationOf = language;
@@ -462,6 +504,8 @@ class SubtitleSlot extends JPanel {
 
 	void translationFailed(String message) {
 		busy = false;
+		worker = null;
+		progress.setIndeterminate(true);
 		error.setText(message);
 		render();
 	}
@@ -598,9 +642,9 @@ class SubtitleSlot extends JPanel {
 		return sb.toString();
 	}
 
-	private void fillLanguages() {
-		String[] codes = app.getProperties().getProperty("languages")
-				.split(",");
+	void fillLanguages() {
+		LangItem oldFrom = (LangItem) fromLang.getSelectedItem();
+		List<String> codes = app.getTranslationLanguages();
 		List<LangItem> items = new ArrayList<LangItem>();
 		for (String code : codes) {
 			items.add(new LangItem(code, Languages.name(code)));
@@ -614,6 +658,9 @@ class SubtitleSlot extends JPanel {
 				app.getProperties().getProperty("langFrom")));
 		selectLanguage(toLang, app.getPreferences().get("langTo",
 				app.getProperties().getProperty("langTo")));
+		if (oldFrom != null) {
+			selectLanguage(fromLang, oldFrom.getId());
+		}
 	}
 
 	private static void selectLanguage(JComboBox<LangItem> combo,

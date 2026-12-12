@@ -26,16 +26,19 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.BiConsumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.github.bonigarcia.dualsub.translate.SubtitleText;
+import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
 import io.github.bonigarcia.dualsub.translate.TranslationException;
 import io.github.bonigarcia.dualsub.translate.TranslationService;
 import io.github.bonigarcia.dualsub.util.Charset;
@@ -155,8 +158,10 @@ public class Srt {
 	}
 
 	/**
-	 * Translates a subtitle. The text of each entry is joined in a single
-	 * line and sent to the translation service in batches.
+	 * Translates a subtitle. The text of each entry is prepared with
+	 * {@link SubtitleText} (the lines of a sentence are joined, the lines of a
+	 * dialogue are kept apart) and the unique texts are sent to the
+	 * translation service in batches.
 	 *
 	 * @param inputSrt
 	 *            subtitle to be translated
@@ -167,25 +172,49 @@ public class Srt {
 	 * @param service
 	 *            translation service
 	 * @param maxBatch
-	 *            maximum number of entries per request (it is also limited by
+	 *            maximum number of texts per request (it is also limited by
 	 *            the maximum batch of the service)
 	 * @return translated subtitle (without file name)
 	 */
 	public static Srt translate(Srt inputSrt, String fromLang, String toLang,
 			TranslationService service, int maxBatch) {
-		Map<String, Entry> subtitlesToTranslate = inputSrt.getSubtitles();
-		List<String> inputLines = new ArrayList<String>();
-		for (Entry entry : subtitlesToTranslate.values()) {
-			inputLines.add(String.join(" ", entry.getSubtitleLines()).trim());
-		}
+		return translate(inputSrt, fromLang, toLang, service, maxBatch, null);
+	}
 
-		int max = Math.min(maxBatch, service.getMaxBatch());
+	/**
+	 * Translates a subtitle, telling the progress (texts translated, total).
+	 * It can be canceled interrupting the thread ({@link TranslationCanceled}
+	 * is thrown).
+	 */
+	public static Srt translate(Srt inputSrt, String fromLang, String toLang,
+			TranslationService service, int maxBatch,
+			BiConsumer<Integer, Integer> progress) {
+		Map<String, Entry> subtitlesToTranslate = inputSrt.getSubtitles();
+		Map<String, SubtitleText> sources = new LinkedHashMap<>();
+		Map<String, Integer> unique = new LinkedHashMap<>();
+		for (Map.Entry<String, Entry> entry : subtitlesToTranslate.entrySet()) {
+			SubtitleText text = new SubtitleText(
+					entry.getValue().getSubtitleLines());
+			sources.put(entry.getKey(), text);
+			for (String part : text.getParts()) {
+				unique.putIfAbsent(part, unique.size());
+			}
+		}
+		List<String> inputLines = new ArrayList<String>(unique.keySet());
+
+		int max = Math.max(1, Math.min(maxBatch, service.getMaxBatch()));
 		int size = inputLines.size();
 		int rounds = (size + max - 1) / max;
-		log.trace("Number of rounds {} (total lines {})", rounds, size);
+		log.trace("Number of rounds {} (total texts {})", rounds, size);
+		if (progress != null) {
+			progress.accept(0, size);
+		}
 
 		List<String> translations = new ArrayList<String>();
 		for (int i = 0; i < rounds; i++) {
+			if (Thread.currentThread().isInterrupted()) {
+				throw new TranslationCanceled();
+			}
 			int fromIndex = i * max;
 			int toIndex = Math.min(fromIndex + max, size);
 			log.trace("Round {}/{} ... from {} to {}", i + 1, rounds, fromIndex,
@@ -198,14 +227,23 @@ public class Srt {
 						+ roundTranslation.size());
 			}
 			translations.addAll(roundTranslation);
+			if (progress != null) {
+				progress.accept(toIndex, size);
+			}
 		}
 
 		Map<String, Entry> translated = new TreeMap<String, Entry>();
-		Iterator<String> iterator = translations.iterator();
-		for (String time : subtitlesToTranslate.keySet()) {
-			Entry translatedEntry = new Entry();
-			translatedEntry.add(iterator.next());
-			translated.put(time, translatedEntry);
+		for (Map.Entry<String, SubtitleText> source : sources.entrySet()) {
+			List<String> parts = new ArrayList<String>();
+			for (String part : source.getValue().getParts()) {
+				parts.add(translations.get(unique.get(part)));
+			}
+			List<String> lines = source.getValue().fromTranslation(parts);
+			if (!lines.isEmpty()) {
+				Entry translatedEntry = new Entry();
+				lines.forEach(translatedEntry::add);
+				translated.put(source.getKey(), translatedEntry);
+			}
 		}
 		return new Srt(null, translated, null);
 	}

@@ -23,9 +23,11 @@ import java.util.prefs.Preferences;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.github.bonigarcia.dualsub.translate.local.LocalTranslationService;
+
 /**
  * Translator. It delegates to the translation service selected by the user in
- * the preferences (DeepL by default).
+ * the preferences (the local translation by default).
  *
  * @author Boni Garcia
  * @since 1.0.0
@@ -101,6 +103,9 @@ public class Translator {
 	 */
 	public static boolean isConfigured(Preferences preferences) {
 		TranslationProvider provider = getProvider(preferences);
+		if (provider == TranslationProvider.LOCAL) {
+			return true;
+		}
 		if (provider.isKeyRequired()) {
 			return !getKey(preferences, provider).isEmpty();
 		}
@@ -112,6 +117,8 @@ public class Translator {
 		TranslationProvider provider = getProvider(preferences);
 		String key = getKey(preferences, provider);
 		switch (provider) {
+		case LOCAL:
+			return LocalTranslationService.getInstance();
 		case LIBRETRANSLATE:
 			return new LibreTranslateService(getLibreTranslateUrl(preferences),
 					key);

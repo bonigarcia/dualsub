@@ -30,6 +30,7 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
@@ -71,6 +72,10 @@ import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.Synchronizer;
 import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
+import io.github.bonigarcia.dualsub.translate.TranslationException;
+import io.github.bonigarcia.dualsub.translate.TranslationProvider;
+import io.github.bonigarcia.dualsub.translate.local.LocalTranslationService;
+import io.github.bonigarcia.dualsub.translate.local.ModelRegistry;
 import io.github.bonigarcia.dualsub.translate.TranslationService;
 import io.github.bonigarcia.dualsub.translate.Translator;
 import io.github.bonigarcia.dualsub.util.I18N;
@@ -193,6 +198,7 @@ public class DualSub {
 
 		slots[0] = new SubtitleSlot(this, 0);
 		slots[1] = new SubtitleSlot(this, 1);
+		loadTranslationLanguages();
 		preview = new PreviewPanel(this::save, this::showHelp);
 		options = new OptionsPanel(preferences, this::scheduleRefresh);
 		options.getEstimateButton().addActionListener(e -> estimate());
@@ -280,8 +286,11 @@ public class DualSub {
 		}
 		settings.add(theme);
 		settings.addSeparator();
-		settings.add(item("ui.translationService", null,
-				e -> new TranslationDialog(frame, preferences).showDialog()));
+		settings.add(item("ui.translationService", null, e -> {
+			if (new TranslationDialog(frame, preferences).showDialog()) {
+				loadTranslationLanguages();
+			}
+		}));
 		bar.add(settings);
 
 		JMenu help = new JMenu(I18N.getText("ui.menuHelp"));
@@ -548,12 +557,61 @@ public class DualSub {
 	 * Translates the subtitle of the other card and puts the translation in
 	 * the given card.
 	 */
+	private volatile List<String> localLanguages;
+
+	/**
+	 * Languages offered to translate: those with models of Firefox
+	 * Translations (local translation, read in background) or the list of
+	 * the properties (online services).
+	 */
+	List<String> getTranslationLanguages() {
+		if (Translator.getProvider(preferences) == TranslationProvider.LOCAL
+				&& localLanguages != null) {
+			return localLanguages;
+		}
+		return Arrays.asList(
+				properties.getProperty("languages").split(","));
+	}
+
+	private void loadTranslationLanguages() {
+		if (Translator.getProvider(preferences) != TranslationProvider.LOCAL
+				|| localLanguages != null) {
+			refillLanguages();
+			return;
+		}
+		Thread thread = new Thread(() -> {
+			try {
+				localLanguages = LocalTranslationService.getInstance()
+						.getRegistry().getLanguages();
+				SwingUtilities.invokeLater(this::refillLanguages);
+			} catch (RuntimeException e) {
+				log.warn("Languages of the local translation not available: {}",
+						e.getMessage());
+			}
+		}, "translation-languages");
+		thread.setDaemon(true);
+		thread.start();
+	}
+
+	private void refillLanguages() {
+		for (SubtitleSlot slot : slots) {
+			slot.fillLanguages();
+		}
+	}
+
 	void translate(int index, String from, String to) {
 		if (!Translator.isConfigured(preferences)
 				&& !new TranslationDialog(frame, preferences).showDialog()) {
 			return;
 		}
 		if (!Translator.isConfigured(preferences)) {
+			return;
+		}
+		boolean local = Translator
+				.getProvider(preferences) == TranslationProvider.LOCAL;
+		if (local && !LocalTranslationService.getInstance().isAvailable()) {
+			Alert.error(I18N.getText("ui.localNotInstalled"));
+			new TranslationDialog(frame, preferences).showDialog();
 			return;
 		}
 		preferences.put("langFrom", from);
@@ -568,16 +626,55 @@ public class DualSub {
 		TranslationService service = Translator.createService(preferences);
 		int maxBatch = Integer
 				.parseInt(properties.getProperty("maxTranslationBatch"));
-		target.translating(sourceName);
-		inputChanged();
-		new SwingWorker<Srt, Void>() {
+		SwingWorker<Srt, Object[]> job = new SwingWorker<Srt, Object[]>() {
 			@Override
 			protected Srt doInBackground() {
-				return Srt.translate(srt, from, to, service, maxBatch);
+				if (local) {
+					LocalTranslationService engine = (LocalTranslationService) service;
+					List<ModelRegistry.Model> route = engine.getRegistry()
+							.route(from, to);
+					if (route.isEmpty()) {
+						throw new TranslationException(I18N.getText(
+								"ui.noModel", Languages.name(from),
+								Languages.name(to)));
+					}
+					long total = engine.getRegistry().downloadSize(route);
+					long[] done = { 0 };
+					int[] last = { -1 };
+					engine.setDownloadProgress(n -> {
+						done[0] += n;
+						int p = (int) Math.min(99, done[0] * 100 / total);
+						if (p != last[0]) {
+							last[0] = p;
+							publish(new Object[] { I18N.getText(
+									"ui.downloadingModel", p), p });
+						}
+					});
+					if (total > 0) {
+						publish(new Object[] {
+								I18N.getText("ui.downloadingModel", 0), 0 });
+					}
+				}
+				return Srt.translate(srt, from, to, service, maxBatch,
+						(n, total) -> {
+							int p = total == 0 ? 0 : n * 100 / total;
+							publish(new Object[] {
+									I18N.getText("ui.translatingP", p), p });
+						});
+			}
+
+			@Override
+			protected void process(List<Object[]> chunks) {
+				Object[] last = chunks.get(chunks.size() - 1);
+				target.translationProgress((String) last[0],
+						(Integer) last[1]);
 			}
 
 			@Override
 			protected void done() {
+				if (isCancelled()) {
+					return;
+				}
 				try {
 					target.translated(get(), translatedName(sourceName, to),
 							to);
@@ -594,16 +691,58 @@ public class DualSub {
 				preview.resetFileName();
 				inputChanged();
 			}
-		}.execute();
+		};
+		target.translating(sourceName, job);
+		inputChanged();
+		job.execute();
 	}
 
-	private static String translatedName(String sourceName, String language) {
+	/**
+	 * Name of a translation: "Movie (English).srt" gives "Movie
+	 * (Spanish).srt", "movie.en.srt" gives "movie.es.srt".
+	 */
+	static String translatedName(String sourceName, String language) {
 		String name = sourceName == null ? "" : sourceName;
 		int dot = name.lastIndexOf('.');
-		if (dot > 0) {
+		if (dot > 0 && name.length() - dot <= 5) {
 			name = name.substring(0, dot);
 		}
+		String two = Languages.twoLetters(language);
+		java.util.regex.Matcher marker = java.util.regex.Pattern
+				.compile("^(.*?)\\s*[(\\[]\\s*([^()\\[\\]]+?)\\s*[)\\]]$")
+				.matcher(name);
+		if (marker.matches() && isLanguageName(marker.group(2))) {
+			String english = Locale.forLanguageTag(two == null ? language : two)
+					.getDisplayLanguage(Locale.ENGLISH);
+			return marker.group(1) + " (" + english + ").srt";
+		}
+		java.util.regex.Matcher code = java.util.regex.Pattern
+				.compile("^(.*)[._-]([a-zA-Z]{2,3})$").matcher(name);
+		if (code.matches() && Languages.twoLetters(code.group(2)) != null
+				&& isLanguageName(Locale.forLanguageTag(
+						Languages.twoLetters(code.group(2)))
+						.getDisplayLanguage(Locale.ENGLISH))) {
+			return code.group(1) + "." + language + ".srt";
+		}
 		return name + "." + language + ".srt";
+	}
+
+	private static boolean isLanguageName(String text) {
+		String t = text.trim().toLowerCase(Locale.ROOT);
+		if (t.isEmpty()) {
+			return false;
+		}
+		for (String code : Locale.getISOLanguages()) {
+			Locale l = Locale.forLanguageTag(code);
+			if (t.equals(l.getDisplayLanguage(Locale.ENGLISH)
+					.toLowerCase(Locale.ROOT))
+					|| t.equals(l.getDisplayLanguage(l).toLowerCase(Locale.ROOT))
+					|| t.equals(l.getDisplayLanguage(new Locale("es"))
+							.toLowerCase(Locale.ROOT))) {
+				return true;
+			}
+		}
+		return t.equals("latino") || t.equals("castellano");
 	}
 
 	// ------------------------------------------------------------- help

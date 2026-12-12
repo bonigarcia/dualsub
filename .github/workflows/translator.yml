@@ -1,0 +1,54 @@
+name: translator
+
+# Builds dualsub-translator, the local translation engine (bergamot-translator),
+# for Windows, macOS and Linux. It is also called by the release workflow.
+
+on:
+  push:
+    paths: [ 'native/**', '.github/workflows/translator.yml' ]
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: Linux
+          - os: windows-latest
+            name: Windows
+          - os: macos-latest
+            name: macOS
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: native/dist
+          key: translator-${{ matrix.os }}-${{ hashFiles('native/**') }}
+
+      - name: Visual Studio environment (Windows)
+        if: runner.os == 'Windows' && steps.cache.outputs.cache-hit != 'true'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: native/build.sh native/dist
+
+      - name: Test
+        shell: bash
+        run: |
+          ls -l native/dist
+          native/dist/dualsub-translator* --version
+          native/smoke-test.sh "$(ls native/dist/dualsub-translator*)"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: translator-${{ runner.os }}
+          path: native/dist/*

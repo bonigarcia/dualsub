@@ -43,6 +43,7 @@ import io.github.bonigarcia.dualsub.translate.DeepLService;
 import io.github.bonigarcia.dualsub.translate.LibreTranslateService;
 import io.github.bonigarcia.dualsub.translate.TranslationProvider;
 import io.github.bonigarcia.dualsub.translate.TranslationService;
+import io.github.bonigarcia.dualsub.translate.local.LocalTranslationService;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.IVersionProvider;
@@ -160,7 +161,7 @@ public class DualSubCli implements Callable<Integer> {
 	@Option(names = "--translation-only", description = "With --translate, writes only the translated subtitle")
 	boolean translationOnly;
 
-	@Option(names = "--provider", paramLabel = "NAME", defaultValue = "deepl", description = "Translation service: deepl or libretranslate (default: ${DEFAULT-VALUE})")
+	@Option(names = "--provider", paramLabel = "NAME", defaultValue = "local", description = "Translation service: local (Firefox Translations, on this computer, no key), deepl or libretranslate (default: ${DEFAULT-VALUE})")
 	String provider;
 
 	@Option(names = "--key", paramLabel = "KEY", description = "API key of the translation service. By default, the environment variable DUALSUB_TRANSLATION_KEY")
@@ -410,9 +411,21 @@ public class DualSubCli implements Callable<Integer> {
 		String apiKey = key != null ? key
 				: System.getenv("DUALSUB_TRANSLATION_KEY");
 		String name = provider.toLowerCase(Locale.ROOT);
-		if (!name.equals("deepl") && !name.equals("libretranslate")) {
+		if (!name.equals("local") && !name.equals("deepl")
+				&& !name.equals("libretranslate")) {
 			throw new IllegalArgumentException("Unknown provider " + provider
-					+ " (valid values: deepl, libretranslate)");
+					+ " (valid values: local, deepl, libretranslate)");
+		}
+		if (name.equals("local")) {
+			LocalTranslationService local = LocalTranslationService
+					.getInstance();
+			if (!local.isAvailable()) {
+				throw new IllegalArgumentException(
+						"The local translation engine (dualsub-translator) is not installed; set its path with the environment variable "
+								+ LocalTranslationService.ENGINE_ENV
+								+ " or use --provider deepl or libretranslate");
+			}
+			return local;
 		}
 		TranslationProvider translationProvider = TranslationProvider
 				.fromName(name);

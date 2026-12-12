@@ -20,11 +20,11 @@ The translation is local: it uses the engine of Firefox Translations ([Bergamot]
 
 - `js/core/translation.js` prepares the text (the lines of a sentence are joined, each line of a dialogue is translated apart, tags are removed but italics are kept, long translations are split in two lines), chooses the models (English is the pivot between two other languages) and guesses the language of a subtitle.
 - `js/translator.js` downloads the models of the pair (about 25 MB, gzipped) the first time and keeps them in the Cache Storage of the browser; the text is translated in batches by up to three web workers.
-- The models are not kept in master. The Mozilla bucket does not allow requests from other sites (no CORS), so they are published with the site, in `models/` (with `models/index.json`, which says which pairs there are). To download them (by default English ↔ Spanish; other pairs can be added, for instance `en-fr fr-en`):
+- The models are not kept in master. The Mozilla bucket does not allow requests from other sites (no CORS), so they are published with the site, in `models/` (with `models/index.json`, which says which pairs there are). Now the site has English ↔ Spanish, French, German, Italian and Portuguese (any pair of them, through English); each language adds about 50 MB to `gh-pages`, so only the most common ones are published (the desktop application downloads any language from the registry). To download them (by default English ↔ Spanish; other pairs can be added, for instance `en-fr fr-en`):
 
 ```
 cd online
-node tools/fetch-models.mjs en-es es-en
+node tools/fetch-models.mjs en-es es-en en-fr fr-en en-de de-en en-it it-en en-pt pt-en
 ```
 
 Merge algorithm
