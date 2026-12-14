@@ -1,3 +1,11 @@
+dualsub (2.0.1) stable; urgency=low
+
+  * DualSub 2.0.1 release:
+  + SRT files are written in UTF-8 with BOM by default, so that TVs that do not detect the encoding show accents and symbols properly; plain UTF-8 is still available (desktop application, command line, and DualSub online)
+  + New splash screen and About window, with the icon and text that follow the theme and language
+
+ -- Boni Garcia <boni.gg@gmail.com>  Tue, 15 Dec 2026 00:30:00 +0100
+
 dualsub (2.0.0) stable; urgency=low
 
   * DualSub 2.0.0 release:
