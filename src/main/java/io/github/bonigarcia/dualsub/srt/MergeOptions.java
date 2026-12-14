@@ -56,7 +56,7 @@ public class MergeOptions {
 	private int minDuration = Synchronizer.MIN_DURATION;
 
 	// Output
-	private String charset = "UTF-8";
+	private String charset = DualSrt.UTF8_BOM;
 	private boolean translate = false;
 	private boolean merge = true;
 	private OutputFormat format = OutputFormat.SRT;

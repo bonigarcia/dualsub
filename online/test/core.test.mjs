@@ -226,6 +226,13 @@ test('single-byte output encodings replace missing characters', () => {
   assert.deepEqual([...encode('a', 'utf-8-bom')], [0xEF, 0xBB, 0xBF, 97]);
 });
 
+test('a UTF-8 file with BOM is detected and read without the BOM', async () => {
+  const bytes = encode('1\n00:00:01,000 --> 00:00:02,000\nCañón\n', 'utf-8-bom');
+  const { encoding } = await detectEncoding(bytes);
+  assert.equal(encoding, 'utf-8');
+  assert.match(decode(bytes, encoding), /^1\n.*Cañón/s);
+});
+
 // ---------------------------------------------------------------- output
 
 const SEGMENTS = [

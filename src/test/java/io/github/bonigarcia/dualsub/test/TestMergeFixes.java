@@ -103,8 +103,11 @@ public class TestMergeFixes {
 		DualSrt dualSrt = merger.mergeSubs(left, right);
 		Path output = tempDir.resolve("output.srt");
 		dualSrt.writeSrt(output.toString());
-		return Arrays.asList(new String(Files.readAllBytes(output),
-				StandardCharsets.UTF_8).split("\r\n", -1));
+		String content = new String(Files.readAllBytes(output),
+				StandardCharsets.UTF_8);
+		// The SRT is written in UTF-8 with BOM by default
+		assertTrue(content.startsWith("\uFEFF"));
+		return Arrays.asList(content.substring(1).split("\r\n", -1));
 	}
 
 	@Test
@@ -229,8 +232,8 @@ public class TestMergeFixes {
 		// Writing afterwards does not apply padding or extension twice
 		Path output = tempDir.resolve("output.srt");
 		dualSrt.writeSrt(output.toString());
-		assertEquals(content, new String(Files.readAllBytes(output),
-				StandardCharsets.UTF_8));
+		assertEquals("\uFEFF" + content, new String(
+				Files.readAllBytes(output), StandardCharsets.UTF_8));
 		assertTrue(content.contains("00:00:01,000 --> 00:00:03,000"));
 	}
 

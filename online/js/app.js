@@ -34,7 +34,7 @@ const DEFAULTS = {
   topColor: '#ffffff',
   useBottomColor: true,
   bottomColor: '#ffd966',
-  outEncoding: 'utf-8',
+  outEncoding: 'utf-8-bom', // TVs need the BOM to recognize UTF-8
 };
 delete DEFAULTS.signatureText;
 
@@ -567,7 +567,7 @@ function refresh() {
   }
   scaleScreen();
   renderPreview();
-  saveSettings({ options: v });
+  saveSettings({ options: v, bomDefault: true });
 }
 
 function download() {
@@ -638,7 +638,11 @@ function init() {
   form.elements.outEncoding.replaceChildren(...OUTPUT_ENCODINGS.map((e) => new Option(
     e === 'utf-8-bom' ? 'utf-8 (BOM)' : e, e,
   )));
-  fillForm({ ...DEFAULTS, ...(settings.options || {}), offsetTop: 0, offsetBottom: 0 });
+  const savedOptions = { ...(settings.options || {}) };
+  if (!settings.bomDefault && savedOptions.outEncoding === 'utf-8') {
+    delete savedOptions.outEncoding; // utf-8 was the default before utf-8-bom
+  }
+  fillForm({ ...DEFAULTS, ...savedOptions, offsetTop: 0, offsetBottom: 0 });
 
   setupSlot(0);
   setupSlot(1);

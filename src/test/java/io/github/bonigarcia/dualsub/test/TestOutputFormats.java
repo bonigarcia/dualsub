@@ -132,6 +132,30 @@ public class TestOutputFormats {
 	}
 
 	@Test
+	public void testUtf8BomByDefault() throws Exception {
+		Path file = tempDir.resolve("default.srt");
+		merge(options()).write(file.toString());
+		byte[] bytes = Files.readAllBytes(file);
+		assertEquals((byte) 0xEF, bytes[0]);
+		assertEquals((byte) 0xBB, bytes[1]);
+		assertEquals((byte) 0xBF, bytes[2]);
+
+		// The BOM is ignored when the file is read again
+		Srt reread = new Srt(file.toString());
+		assertEquals("UTF-8", reread.getCharset().toUpperCase());
+		Entry first = reread.getSubtitles().values().iterator().next();
+		assertTrue(String.join("\n", first.getSubtitleLines())
+				.contains("Hello my friend"), first.toString());
+	}
+
+	@Test
+	public void testUtf8WithoutBom() throws Exception {
+		Path file = tempDir.resolve("plain.srt");
+		merge(options().charset("UTF-8")).write(file.toString());
+		assertEquals((byte) '1', Files.readAllBytes(file)[0]);
+	}
+
+	@Test
 	public void testFileName() {
 		Merger merger = new Merger("out",
 				options().format(OutputFormat.ASS));

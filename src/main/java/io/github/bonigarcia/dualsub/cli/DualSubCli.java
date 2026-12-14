@@ -98,7 +98,7 @@ public class DualSubCli implements Callable<Integer> {
 	@Option(names = "--format", paramLabel = "FORMAT", description = "Format of the output: srt, vtt, or ass (default: the extension of --output, or srt)")
 	String format;
 
-	@Option(names = "--charset", paramLabel = "NAME", defaultValue = "UTF-8", description = "Charset of the output, only for SRT (default: ${DEFAULT-VALUE})")
+	@Option(names = "--charset", paramLabel = "NAME", defaultValue = DualSrt.UTF8_BOM, description = "Charset of the output, only for SRT: UTF-8-BOM (UTF-8 with byte order mark, recognized by TVs), UTF-8, or any other Java charset (default: ${DEFAULT-VALUE})")
 	String charset;
 
 	@Option(names = "--layout", paramLabel = "MODE", defaultValue = "horizontal", description = "horizontal (one subtitle above the other), vertical (side by side), or screen (top and bottom of the screen, ASS only). Default: ${DEFAULT-VALUE}")

@@ -75,7 +75,7 @@ class OptionsPanel extends JPanel implements Scrollable {
 	private static final Color DEFAULT_BOTTOM_COLOR = new Color(0xffd966);
 
 	/** Encodings of the output (only for SRT). */
-	static final String[] OUTPUT_ENCODINGS = { "UTF-8", DualSrt.UTF8_BOM,
+	static final String[] OUTPUT_ENCODINGS = { DualSrt.UTF8_BOM, "UTF-8",
 			"UTF-16LE", "windows-1252", "ISO-8859-1", "ISO-8859-15",
 			"windows-1250", "ISO-8859-2", "windows-1251", "KOI8-R",
 			"windows-1253", "windows-1254", "windows-1255", "windows-1256",
@@ -361,7 +361,7 @@ class OptionsPanel extends JPanel implements Scrollable {
 		minDuration.setValue(Synchronizer.MIN_DURATION);
 		gap.setValue(20);
 		format.setSelectedItem(OutputFormat.SRT);
-		outEncoding.setSelectedItem("UTF-8");
+		outEncoding.setSelectedItem(DualSrt.UTF8_BOM);
 		signature.setSelected(true);
 		loading = false;
 		updateVisibility();
@@ -398,7 +398,14 @@ class OptionsPanel extends JPanel implements Scrollable {
 		gap.setValue(p.getInt(PREFIX + "gap", 20));
 		format.setSelectedItem(enumValue(OutputFormat.class,
 				p.get(PREFIX + "format", null), OutputFormat.SRT));
-		outEncoding.setSelectedItem(p.get(PREFIX + "outEncoding", "UTF-8"));
+		String encoding = p.get(PREFIX + "outEncoding", DualSrt.UTF8_BOM);
+		if (!p.getBoolean(PREFIX + "bomDefault", false)
+				&& "UTF-8".equals(encoding)) {
+			// UTF-8 was the default before UTF-8 with BOM (TVs need the BOM
+			// to recognize UTF-8)
+			encoding = DualSrt.UTF8_BOM;
+		}
+		outEncoding.setSelectedItem(encoding);
 		signature.setSelected(p.getBoolean(PREFIX + "signature", true));
 		loading = false;
 	}
@@ -428,6 +435,7 @@ class OptionsPanel extends JPanel implements Scrollable {
 		p.put(PREFIX + "format", ((OutputFormat) format.getSelectedItem())
 				.name());
 		p.put(PREFIX + "outEncoding", getCharset());
+		p.putBoolean(PREFIX + "bomDefault", true);
 		p.putBoolean(PREFIX + "signature", signature.isSelected());
 	}
 

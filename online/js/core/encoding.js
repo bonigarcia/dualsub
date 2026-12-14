@@ -133,7 +133,7 @@ export function decode(bytes, encoding) {
 
 /** Output encodings (single-byte ones are encoded with a reverse table). */
 export const OUTPUT_ENCODINGS = [
-  'utf-8', 'utf-8-bom', 'utf-16le',
+  'utf-8-bom', 'utf-8', 'utf-16le',
   'windows-1252', 'iso-8859-1', 'iso-8859-15', 'windows-1250', 'iso-8859-2',
   'windows-1251', 'koi8-r', 'windows-1253', 'windows-1254', 'windows-1255',
   'windows-1256', 'windows-1257', 'windows-1258', 'windows-874',
