@@ -127,12 +127,10 @@ public class DualSub {
 	 */
 	private DualSub(DualSub previous) throws IOException {
 		setupLookAndFeel(isDarkTheme(preferences));
-		Splash splash = previous == null
-				? new Splash(ClassLoader.getSystemResource("img/splash.png"))
-				: null;
 		loadProperties();
 		I18N.setLanguage(preferences.get(LOCALE_PREFERENCE,
 				properties.getProperty("locale")));
+		Splash splash = previous == null ? new Splash() : null;
 		initialize();
 		if (previous != null) {
 			frame.setBounds(previous.frame.getBounds());

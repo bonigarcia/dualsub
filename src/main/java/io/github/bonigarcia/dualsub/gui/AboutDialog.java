@@ -18,11 +18,9 @@ package io.github.bonigarcia.dualsub.gui;
 
 import io.github.bonigarcia.dualsub.util.I18N;
 
-import java.awt.Color;
 import java.awt.event.KeyEvent;
 
 import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
@@ -64,17 +62,13 @@ public class AboutDialog {
 		JPanel content = new JPanel(
 				new MigLayout("insets 0, gap 0, wrap 1", "[grow, fill]"));
 
-		// White header, like the splash: the logo is drawn for a white
-		// background
-		JLabel logo = new JLabel(new ImageIcon(
-				AboutDialog.class.getResource("/img/dualsub-about.png")));
-		logo.setHorizontalAlignment(SwingConstants.CENTER);
-		logo.setOpaque(true);
-		logo.setBackground(Color.WHITE);
-		logo.setBorder(BorderFactory.createCompoundBorder(
-				BorderFactory.createMatteBorder(0, 0, 1, 0,
-						UIManager.getColor("Component.borderColor")),
-				BorderFactory.createEmptyBorder(6, 40, 6, 40)));
+		// Header like the splash: icon and name, in the colors of the theme
+		JPanel logo = new JPanel(new MigLayout("insets 18 40 18 40",
+				"[grow, center]"));
+		logo.setBackground(UIManager.getColor("List.background"));
+		logo.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0,
+				UIManager.getColor("Component.borderColor")));
+		logo.add(new Logo(72));
 		content.add(logo);
 
 		JPanel body = new JPanel(new MigLayout("insets 16 24 18 24, wrap 1",
