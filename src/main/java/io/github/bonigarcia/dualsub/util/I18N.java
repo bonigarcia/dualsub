@@ -22,7 +22,7 @@ import java.util.ResourceBundle;
 /**
  * I18N.
  * 
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class I18N {

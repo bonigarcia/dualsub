@@ -19,7 +19,7 @@ package io.github.bonigarcia.dualsub.translate;
 /**
  * TranslationCanceled.
  * 
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.1
  */
 public class TranslationCanceled extends RuntimeException {

@@ -88,7 +88,7 @@ import net.miginfocom.swing.MigLayout;
  * layout as DualSub online). The preview is updated every time an input or
  * an option changes.
  *
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class DualSub {

@@ -19,7 +19,7 @@ package io.github.bonigarcia.dualsub.translate;
 /**
  * Language.
  * 
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class Language {

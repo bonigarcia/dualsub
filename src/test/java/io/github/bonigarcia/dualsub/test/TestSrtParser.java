@@ -50,7 +50,7 @@ import io.github.bonigarcia.dualsub.srt.Srt;
  * Robustness of the SRT parser with malformed input (empty entries, blank
  * lines, missing final blank line, BOM, non-standard timings).
  *
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 2.0.0
  */
 public class TestSrtParser {

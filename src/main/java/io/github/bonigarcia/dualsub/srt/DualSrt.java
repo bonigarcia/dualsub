@@ -41,7 +41,7 @@ import io.github.bonigarcia.dualsub.util.I18N;
 /**
  * DualSrt.
  * 
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class DualSrt {

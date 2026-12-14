@@ -29,7 +29,7 @@ import io.github.bonigarcia.dualsub.util.Charset;
 /**
  * TestCharset.
  * 
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class TestCharset {

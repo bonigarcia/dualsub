@@ -43,7 +43,7 @@ import net.miginfocom.swing.MigLayout;
  * created, i.e., when it is not needed anymore), and it stays on screen a
  * minimum time so it does not just flicker.
  *
- * @author Boni Garcia (boni.gg@gmail.com)
+ * @author Boni Garcia
  * @since 1.0.0
  */
 public class Splash extends JWindow {
