@@ -31,7 +31,7 @@
   <div class="hero">
     <img class="logo" src="img/icon.png" alt="Logo de DualSub">
     <h1>DualSub</h1>
-    <div class="version">Versión 2.0.0</div>
+    <div class="version">Versión 2.0.1</div>
     <p class="tagline">Fusiona dos subtítulos en un solo fichero y mira tus películas y series con subtítulos en dos idiomas a la vez.</p>
     <div class="buttons">
       <a class="btn primary" href="#descargas">Descargar DualSub</a>
@@ -122,14 +122,14 @@ java -jar dualsub.jar --translate en:es movie.en.srt</code></pre>
 
   <section id="descargas">
     <h2>Descargas</h2>
-    <p class="lead">La versión actual es <strong>DualSub 2.0.0</strong>. Los instaladores incluyen todo lo que necesita DualSub (también Java), así que no hace falta instalar nada más.</p>
+    <p class="lead">La versión actual es <strong>DualSub 2.0.1</strong>. Los instaladores incluyen todo lo que necesita DualSub (también Java), así que no hace falta instalar nada más.</p>
     <table class="dl">
       <thead><tr><th>Sistema</th><th>Descarga</th></tr></thead>
       <tbody>
-        <tr><td>Windows</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/DualSub-2.0.0.msi">Instalador (MSI)</a> · <a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/DualSub-2.0.0-windows-portable.zip">Portable (ZIP)</a><br><small>Windows 10 o posterior, 64 bits. La versión portable funciona sin instalar: descomprímela y abre <code>DualSub.exe</code>.</small></td></tr>
-        <tr><td>macOS</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/DualSub-2.0.0.dmg">Imagen de disco (DMG)</a><br><small>Mac con Apple silicon (M1 o posterior). En Mac con Intel, usa el JAR.</small></td></tr>
-        <tr><td>Linux</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/dualsub_2.0.0_amd64.deb">Paquete Debian/Ubuntu (DEB)</a><br><small>64 bits (x86-64). Instálalo con <code>sudo apt install ./dualsub_2.0.0_amd64.deb</code>.</small></td></tr>
-        <tr><td>Cualquier sistema</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.0/dualsub-2.0.0.jar">JAR ejecutable</a><br><small>Necesita Java 21 o posterior. Ejecútalo con <code>java -jar dualsub-2.0.0.jar</code>. La traducción local solo está disponible en los instaladores.</small></td></tr>
+        <tr><td>Windows</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/DualSub-2.0.1.msi">Instalador (MSI)</a> · <a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/DualSub-2.0.1-windows-portable.zip">Portable (ZIP)</a><br><small>Windows 10 o posterior, 64 bits. La versión portable funciona sin instalar: descomprímela y abre <code>DualSub.exe</code>.</small></td></tr>
+        <tr><td>macOS</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/DualSub-2.0.1.dmg">Imagen de disco (DMG)</a><br><small>Mac con Apple silicon (M1 o posterior). En Mac con Intel, usa el JAR.</small></td></tr>
+        <tr><td>Linux</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/dualsub_2.0.1_amd64.deb">Paquete Debian/Ubuntu (DEB)</a><br><small>64 bits (x86-64). Instálalo con <code>sudo apt install ./dualsub_2.0.1_amd64.deb</code>.</small></td></tr>
+        <tr><td>Cualquier sistema</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/dualsub-2.0.1.jar">JAR ejecutable</a><br><small>Necesita Java 21 o posterior. Ejecútalo con <code>java -jar dualsub-2.0.1.jar</code>. La traducción local solo está disponible en los instaladores.</small></td></tr>
       </tbody>
     </table>
     <p class="note">Todas las versiones, con sus notas, están disponibles en <a href="https://github.com/bonigarcia/dualsub/releases">GitHub Releases</a>. Consulta también el <a href="https://github.com/bonigarcia/dualsub/blob/master/changelog">historial de cambios</a>.</p>
@@ -144,7 +144,7 @@ java -jar dualsub.jar --translate en:es movie.en.srt</code></pre>
     <details><summary>Los dos subtítulos no están sincronizados</summary>
       <p>Si los subtítulos vienen de versiones distintas del vídeo, uno puede ir adelantado respecto al otro. Pulsa <em>Sincronizar el subtítulo 2 automáticamente</em> para estimar el desfase automáticamente, o pon el retardo de cada subtítulo a mano, comprobando el resultado en la vista previa.</p></details>
     <details><summary>Las tildes o los caracteres especiales se ven mal</summary>
-      <p>DualSub detecta la codificación de cada subtítulo, pero si se equivoca, elige la correcta en la lista <em>Codificación</em> de ese subtítulo. UTF-8 es la mejor codificación para la salida.</p></details>
+      <p>DualSub detecta la codificación de cada subtítulo, pero si se equivoca, elige la correcta en la lista <em>Codificación</em> de ese subtítulo. La salida se escribe por defecto en UTF-8 con BOM, que también funciona en los televisores que no detectan la codificación.</p></details>
     <details><summary>Los subtítulos uno al lado del otro no caben en la pantalla</summary>
       <p>Con esa disposición, DualSub rellena las líneas para ocupar el ancho del reproductor. Ajusta el ancho del reproductor y la fuente en las opciones de disposición para que coincidan con tu reproductor.</p></details>
     <details><summary>¿Cómo compilo DualSub desde el código fuente?</summary>
