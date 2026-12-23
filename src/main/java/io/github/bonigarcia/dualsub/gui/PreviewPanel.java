@@ -88,8 +88,9 @@ class PreviewPanel extends JPanel {
 		saveRow.setOpaque(false);
 		saveRow.add(fileName);
 		save.putClientProperty("FlatLaf.style",
-				"background: $Component.accentColor; foreground: #ffffff;"
-						+ " font: bold");
+				"background: $Component.accentColor;"
+						+ " focusedBackground: $Component.accentColor;"
+						+ " foreground: #ffffff; font: bold");
 		save.setCursor(Ui.HAND);
 		save.addActionListener(e -> onSave.run());
 		saveRow.add(save, "wmin 110");
