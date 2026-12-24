@@ -54,7 +54,7 @@ DualSub is a **Java** application built with **Maven**, and it requires Java 21 
 Downloads
 ---------
 
-The current version is **DualSub 2.0.1**. Its installers include everything DualSub needs (also Java), so you don't have to install anything else:
+The current version is **DualSub 2.0.2**. Its installers include everything DualSub needs (also Java), so you don't have to install anything else:
 
 | System | Download |
 |--------|----------|
