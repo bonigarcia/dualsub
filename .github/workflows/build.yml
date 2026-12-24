@@ -11,7 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        # macos-latest (arm64) often gets no runner for lack of capacity; Intel does
+        os: [ ubuntu-latest, windows-latest, macos-26-intel ]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
