@@ -21,19 +21,17 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.sun.net.httpserver.HttpServer;
-
+import io.github.bonigarcia.dualsub.translate.TranslationService;
 import picocli.CommandLine;
 
 /**
@@ -55,10 +53,13 @@ public class TestCli {
 	private final StringWriter out = new StringWriter();
 	private final StringWriter err = new StringWriter();
 
+	private TranslationService translationService;
+
 	private int run(String... args) {
 		DualSubCli cli = new DualSubCli();
 		// Fixed width per character (independent of the installed fonts)
 		cli.measurer = text -> text.length() * 10;
+		cli.translationService = translationService;
 		CommandLine commandLine = DualSubCli.newCommandLine(cli);
 		commandLine.setOut(new PrintWriter(out));
 		commandLine.setErr(new PrintWriter(err));
@@ -123,31 +124,28 @@ public class TestCli {
 
 	@Test
 	public void testTranslate() throws IOException {
-		HttpServer server = HttpServer
-				.create(new InetSocketAddress("127.0.0.1", 0), 0);
-		server.createContext("/", exchange -> {
-			byte[] response = "{\"translatedText\":[\"Hola\",\"Adiós\"]}"
-					.getBytes(StandardCharsets.UTF_8);
-			exchange.getResponseHeaders().add("Content-Type",
-					"application/json");
-			exchange.sendResponseHeaders(200, response.length);
-			try (OutputStream os = exchange.getResponseBody()) {
-				os.write(response);
+		translationService = new TranslationService() {
+			@Override
+			public List<String> translate(List<String> texts, String from,
+					String to) {
+				assertEquals("en", from);
+				assertEquals("es", to);
+				assertEquals(List.of("Hello", "Bye"), texts);
+				return List.of("Hola", "Adiós");
 			}
-		});
-		server.start();
-		try {
-			Path en = write("movie.srt", EN);
-			Path output = tempDir.resolve("translated.srt");
-			String url = "http://127.0.0.1:" + server.getAddress().getPort();
-			assertEquals(0, run("--translate", "en:es", "--provider",
-					"libretranslate", "--libretranslate-url", url, "-o",
-					output.toString(), en.toString()), err.toString());
-			String content = read(output);
-			assertTrue(content.contains("Hello\nHola"), content);
-		} finally {
-			server.stop(0);
-		}
+
+			@Override
+			public int getMaxBatch() {
+				return 32;
+			}
+		};
+		Path en = write("movie.srt", EN);
+		Path output = tempDir.resolve("translated.srt");
+		assertEquals(0, run("--translate", "en:es", "-o", output.toString(),
+				en.toString()), err.toString());
+		String content = read(output);
+		assertTrue(content.contains("Hello\nHola"), content);
+		assertTrue(content.contains("Bye\nAdiós"), content);
 	}
 
 	@Test

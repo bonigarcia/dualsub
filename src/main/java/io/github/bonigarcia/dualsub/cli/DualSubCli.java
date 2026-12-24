@@ -39,9 +39,6 @@ import io.github.bonigarcia.dualsub.srt.OutputFormat;
 import io.github.bonigarcia.dualsub.srt.Merger;
 import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.TextMeasurer;
-import io.github.bonigarcia.dualsub.translate.DeepLService;
-import io.github.bonigarcia.dualsub.translate.LibreTranslateService;
-import io.github.bonigarcia.dualsub.translate.TranslationProvider;
 import io.github.bonigarcia.dualsub.translate.TranslationService;
 import io.github.bonigarcia.dualsub.translate.local.LocalTranslationService;
 import picocli.CommandLine;
@@ -73,7 +70,7 @@ import picocli.CommandLine.Parameters;
 				"  dualsub --layout vertical --sync max -o out.srt movie.en.vtt movie.es.vtt",
 				"  dualsub --layout screen -o movie.ass movie.en.srt movie.es.srt",
 				"  dualsub --top-track 3 --bottom-track 4 movie.mkv movie.mkv",
-				"  dualsub --translate en:es --provider deepl --key <key> movie.en.srt" })
+				"  dualsub --translate en:es movie.en.srt" })
 public class DualSubCli implements Callable<Integer> {
 
 	@Parameters(index = "0", paramLabel = "TOP", description = "Subtitle shown at the top (or left in vertical layout): .srt, .vtt, .ass, or .mkv")
@@ -155,26 +152,20 @@ public class DualSubCli implements Callable<Integer> {
 	@Option(names = "--bottom-delay", paramLabel = "SECONDS", defaultValue = "0", description = "Delays (positive) or advances (negative) the BOTTOM subtitle")
 	double rightDelay;
 
-	@Option(names = "--translate", paramLabel = "FROM:TO", description = "Translates the only input subtitle (e.g. en:es) and merges it with the translation")
+	@Option(names = "--translate", paramLabel = "FROM:TO", description = "Translates the only input subtitle (e.g. en:es) on this computer, with Firefox Translations, and merges it with the translation")
 	String translate;
 
 	@Option(names = "--translation-only", description = "With --translate, writes only the translated subtitle")
 	boolean translationOnly;
-
-	@Option(names = "--provider", paramLabel = "NAME", defaultValue = "local", description = "Translation service: local (Firefox Translations, on this computer, no key), deepl or libretranslate (default: ${DEFAULT-VALUE})")
-	String provider;
-
-	@Option(names = "--key", paramLabel = "KEY", description = "API key of the translation service. By default, the environment variable DUALSUB_TRANSLATION_KEY")
-	String key;
-
-	@Option(names = "--libretranslate-url", paramLabel = "URL", defaultValue = TranslationProvider.LIBRETRANSLATE_DEFAULT_URL, description = "URL of the LibreTranslate server (default: ${DEFAULT-VALUE})")
-	String libreTranslateUrl;
 
 	@Option(names = { "-v", "--verbose" }, description = "Shows log messages")
 	boolean verbose;
 
 	// For testing (measures with a fixed width per character)
 	TextMeasurer measurer;
+
+	// For testing (instead of the local translation)
+	TranslationService translationService;
 
 	/**
 	 * Runs the command line and returns the exit code.
@@ -408,36 +399,15 @@ public class DualSubCli implements Callable<Integer> {
 	}
 
 	private TranslationService translationService() {
-		String apiKey = key != null ? key
-				: System.getenv("DUALSUB_TRANSLATION_KEY");
-		String name = provider.toLowerCase(Locale.ROOT);
-		if (!name.equals("local") && !name.equals("deepl")
-				&& !name.equals("libretranslate")) {
-			throw new IllegalArgumentException("Unknown provider " + provider
-					+ " (valid values: local, deepl, libretranslate)");
+		if (translationService != null) {
+			return translationService;
 		}
-		if (name.equals("local")) {
-			LocalTranslationService local = LocalTranslationService
-					.getInstance();
-			if (!local.isAvailable()) {
-				throw new IllegalArgumentException(
-						"The local translation engine (dualsub-translator) is not installed; set its path with the environment variable "
-								+ LocalTranslationService.ENGINE_ENV
-								+ " or use --provider deepl or libretranslate");
-			}
-			return local;
-		}
-		TranslationProvider translationProvider = TranslationProvider
-				.fromName(name);
-		if (translationProvider == TranslationProvider.LIBRETRANSLATE) {
-			return new LibreTranslateService(libreTranslateUrl,
-					apiKey == null ? "" : apiKey);
-		}
-		if (apiKey == null || apiKey.isEmpty()) {
+		LocalTranslationService local = LocalTranslationService.getInstance();
+		if (!local.isAvailable()) {
 			throw new IllegalArgumentException(
-					"A DeepL API key is required (--key or the environment variable DUALSUB_TRANSLATION_KEY)");
+					"The translation is not available for this system. You can translate the subtitle with DualSub online: https://bonigarcia.dev/dualsub/online/");
 		}
-		return new DeepLService(apiKey);
+		return local;
 	}
 
 	static Properties defaultProperties() throws IOException {

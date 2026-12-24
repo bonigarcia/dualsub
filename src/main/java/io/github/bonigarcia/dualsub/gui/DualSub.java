@@ -73,11 +73,8 @@ import io.github.bonigarcia.dualsub.srt.Srt;
 import io.github.bonigarcia.dualsub.srt.Synchronizer;
 import io.github.bonigarcia.dualsub.translate.TranslationCanceled;
 import io.github.bonigarcia.dualsub.translate.TranslationException;
-import io.github.bonigarcia.dualsub.translate.TranslationProvider;
 import io.github.bonigarcia.dualsub.translate.local.LocalTranslationService;
 import io.github.bonigarcia.dualsub.translate.local.ModelRegistry;
-import io.github.bonigarcia.dualsub.translate.TranslationService;
-import io.github.bonigarcia.dualsub.translate.Translator;
 import io.github.bonigarcia.dualsub.util.I18N;
 import net.miginfocom.layout.PlatformDefaults;
 import net.miginfocom.swing.MigLayout;
@@ -285,12 +282,6 @@ public class DualSub {
 			theme.add(item);
 		}
 		settings.add(theme);
-		settings.addSeparator();
-		settings.add(item("ui.translationService", null, e -> {
-			if (new TranslationDialog(frame, preferences).showDialog()) {
-				loadTranslationLanguages();
-			}
-		}));
 		bar.add(settings);
 
 		JMenu help = new JMenu(I18N.getText("ui.menuHelp"));
@@ -561,12 +552,11 @@ public class DualSub {
 
 	/**
 	 * Languages offered to translate: those with models of Firefox
-	 * Translations (local translation, read in background) or the list of
-	 * the properties (online services).
+	 * Translations (read in background) or, until they are known, the list
+	 * of the properties.
 	 */
 	List<String> getTranslationLanguages() {
-		if (Translator.getProvider(preferences) == TranslationProvider.LOCAL
-				&& localLanguages != null) {
+		if (localLanguages != null) {
 			return localLanguages;
 		}
 		return Arrays.asList(
@@ -574,8 +564,7 @@ public class DualSub {
 	}
 
 	private void loadTranslationLanguages() {
-		if (Translator.getProvider(preferences) != TranslationProvider.LOCAL
-				|| localLanguages != null) {
+		if (localLanguages != null) {
 			refillLanguages();
 			return;
 		}
@@ -600,18 +589,10 @@ public class DualSub {
 	}
 
 	void translate(int index, String from, String to) {
-		if (!Translator.isConfigured(preferences)
-				&& !new TranslationDialog(frame, preferences).showDialog()) {
-			return;
-		}
-		if (!Translator.isConfigured(preferences)) {
-			return;
-		}
-		boolean local = Translator
-				.getProvider(preferences) == TranslationProvider.LOCAL;
-		if (local && !LocalTranslationService.getInstance().isAvailable()) {
-			Alert.error(I18N.getText("ui.localNotInstalled"));
-			new TranslationDialog(frame, preferences).showDialog();
+		LocalTranslationService service = LocalTranslationService
+				.getInstance();
+		if (!service.isAvailable()) {
+			offerOnlineTranslation();
 			return;
 		}
 		preferences.put("langFrom", from);
@@ -623,38 +604,34 @@ public class DualSub {
 			return;
 		}
 		String sourceName = source.getDisplayName();
-		TranslationService service = Translator.createService(preferences);
 		int maxBatch = Integer
 				.parseInt(properties.getProperty("maxTranslationBatch"));
 		SwingWorker<Srt, Object[]> job = new SwingWorker<Srt, Object[]>() {
 			@Override
 			protected Srt doInBackground() {
-				if (local) {
-					LocalTranslationService engine = (LocalTranslationService) service;
-					List<ModelRegistry.Model> route = engine.getRegistry()
-							.route(from, to);
-					if (route.isEmpty()) {
-						throw new TranslationException(I18N.getText(
-								"ui.noModel", Languages.name(from),
-								Languages.name(to)));
+				List<ModelRegistry.Model> route = service.getRegistry()
+						.route(from, to);
+				if (route.isEmpty()) {
+					throw new TranslationException(I18N.getText(
+							"ui.noModel", Languages.name(from),
+							Languages.name(to)));
+				}
+				long size = service.getRegistry().downloadSize(route)
+						+ (service.isEngineMissing() ? ENGINE_SIZE : 0);
+				long[] done = { 0 };
+				int[] last = { -1 };
+				service.setDownloadProgress(n -> {
+					done[0] += n;
+					int p = (int) Math.min(99, done[0] * 100 / size);
+					if (p != last[0]) {
+						last[0] = p;
+						publish(new Object[] { I18N.getText(
+								"ui.downloadingModel", p), p });
 					}
-					long total = engine.getRegistry().downloadSize(route)
-							+ (engine.isEngineMissing() ? ENGINE_SIZE : 0);
-					long[] done = { 0 };
-					int[] last = { -1 };
-					engine.setDownloadProgress(n -> {
-						done[0] += n;
-						int p = (int) Math.min(99, done[0] * 100 / total);
-						if (p != last[0]) {
-							last[0] = p;
-							publish(new Object[] { I18N.getText(
-									"ui.downloadingModel", p), p });
-						}
-					});
-					if (total > 0) {
-						publish(new Object[] {
-								I18N.getText("ui.downloadingModel", 0), 0 });
-					}
+				});
+				if (size > 0) {
+					publish(new Object[] {
+							I18N.getText("ui.downloadingModel", 0), 0 });
 				}
 				return Srt.translate(srt, from, to, service, maxBatch,
 						(n, total) -> {
@@ -696,6 +673,22 @@ public class DualSub {
 		target.translating(sourceName, job);
 		inputChanged();
 		job.execute();
+	}
+
+	/**
+	 * There is no translation engine for this system: DualSub online can
+	 * translate instead, since it only needs a browser.
+	 */
+	private void offerOnlineTranslation() {
+		String[] choices = { I18N.getText("ui.online"),
+				I18N.getText("ui.cancel") };
+		int choice = JOptionPane.showOptionDialog(frame,
+				I18N.getText("ui.localNotInstalled"),
+				I18N.getText("Window.name.text"), JOptionPane.DEFAULT_OPTION,
+				JOptionPane.INFORMATION_MESSAGE, null, choices, choices[0]);
+		if (choice == 0) {
+			UrlOpener.open(ONLINE_URL);
+		}
 	}
 
 	/**

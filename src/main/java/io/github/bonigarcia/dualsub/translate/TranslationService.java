@@ -19,7 +19,7 @@ package io.github.bonigarcia.dualsub.translate;
 import java.util.List;
 
 /**
- * Online service used to translate subtitles.
+ * Service used to translate subtitles.
  *
  * @author Boni Garcia
  * @since 2.0.0
