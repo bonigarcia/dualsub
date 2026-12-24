@@ -5,6 +5,8 @@ name: translator
 
 on:
   push:
+    # Only branches: GitHub ignores "paths" in tags, and the release builds the engine itself
+    branches: [ '**' ]
     paths: [ 'native/**', '.github/workflows/translator.yml' ]
   workflow_dispatch:
   workflow_call:
