@@ -64,10 +64,10 @@
       <div class="card"><div class="ico">⏱️</div><h3>Sincronización automática</h3><p>Los subtítulos con tiempos distintos se sincronizan automáticamente, sin amontonar frases. DualSub también estima el desfase entre ambos subtítulos, y puedes retrasar o adelantar cada uno a mano.</p></div>
       <div class="card"><div class="ico">🎨</div><h3>Disposición y colores</h3><p>Un idioma encima del otro, uno al lado del otro, o cada uno en un extremo de la pantalla. Elige un color para cada idioma.</p></div>
       <div class="card"><div class="ico">💾</div><h3>SRT, WebVTT o ASS</h3><p>Guarda el resultado en el formato que mejor le vaya a tu reproductor. El SRT con colores funciona en VLC, mpv, Kodi, MPC-HC, Plex y la mayoría de reproductores.</p></div>
-      <div class="card"><div class="ico">🌍</div><h3>Traducción</h3><p>¿Solo tienes un subtítulo? DualSub lo traduce en tu propio ordenador, sin cuenta, sin clave y gratis. También puedes usar DeepL y LibreTranslate.</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Traducción</h3><p>¿Solo tienes un subtítulo? DualSub lo traduce en tu propio ordenador, sin cuenta, sin clave y gratis.</p></div>
       <div class="card"><div class="ico">🖥️</div><h3>En todas partes</h3><p>Instaladores para Windows, macOS y Linux, una línea de comandos para scripts, y una versión online que funciona en cualquier navegador, también en el móvil.</p></div>
       <div class="card"><div class="ico">🌗</div><h3>Interfaz moderna</h3><p>Temas claro y oscuro, en español o inglés, con arrastrar y soltar y buena nitidez en pantallas HiDPI.</p></div>
-      <div class="card"><div class="ico">🔓</div><h3>Libre y de código abierto</h3><p>DualSub es software libre, con licencia GPL v3. Tus subtítulos no salen de tu ordenador, salvo que elijas un servicio de traducción online.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>Libre y de código abierto</h3><p>DualSub es software libre, con licencia GPL v3. Tus subtítulos se procesan en tu propio ordenador.</p></div>
     </div>
   </section>
 
@@ -101,11 +101,7 @@
   <section id="traduccion">
     <h2>Traducción</h2>
     <p class="lead">A veces es difícil encontrar los subtítulos de un vídeo en los dos idiomas. En ese caso, añade el único subtítulo que tienes y usa la opción de <em>traducir</em> del otro: DualSub lo traduce y fusiona ambos.</p>
-    <div class="grid">
-      <div class="card"><h3>Local (por defecto)</h3><p>La traducción se hace en tu propio ordenador con los modelos de código abierto de <a href="https://github.com/mozilla/translations">Firefox Translations</a>. Sin cuenta, sin clave y gratis, y tus subtítulos no salen de tu equipo. Los modelos de cada par de idiomas se descargan la primera vez que se usan.</p></div>
-      <div class="card"><h3>DeepL</h3><p>Traducción de gran calidad con <a href="https://www.deepl.com/pro-api">DeepL</a>. Necesita una clave de API (hay un plan gratuito). Tus subtítulos se envían a DeepL.</p></div>
-      <div class="card"><h3>LibreTranslate</h3><p><a href="https://github.com/LibreTranslate/LibreTranslate">LibreTranslate</a> es un servidor de traducción de código abierto que puedes instalar tú mismo. Algunos servidores públicos piden una clave.</p></div>
-    </div>
+    <p>La traducción se hace en tu propio ordenador con los modelos de código abierto de <a href="https://github.com/mozilla/translations">Firefox Translations</a>. Sin cuenta, sin clave y gratis, y tus subtítulos no salen de tu equipo. Los modelos de cada par de idiomas se descargan la primera vez que se usan.</p>
   </section>
 
   <section id="cli">
@@ -129,7 +125,7 @@ java -jar dualsub.jar --translate en:es movie.en.srt</code></pre>
         <tr><td>Windows</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/DualSub-2.0.1.msi">Instalador (MSI)</a> · <a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/DualSub-2.0.1-windows-portable.zip">Portable (ZIP)</a><br><small>Windows 10 o posterior, 64 bits. La versión portable funciona sin instalar: descomprímela y abre <code>DualSub.exe</code>.</small></td></tr>
         <tr><td>macOS</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/DualSub-2.0.1.dmg">Imagen de disco (DMG)</a><br><small>Mac con Apple silicon (M1 o posterior). En Mac con Intel, usa el JAR.</small></td></tr>
         <tr><td>Linux</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/dualsub_2.0.1_amd64.deb">Paquete Debian/Ubuntu (DEB)</a><br><small>64 bits (x86-64). Instálalo con <code>sudo apt install ./dualsub_2.0.1_amd64.deb</code>.</small></td></tr>
-        <tr><td>Cualquier sistema</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/dualsub-2.0.1.jar">JAR ejecutable</a><br><small>Necesita Java 21 o posterior. Ejecútalo con <code>java -jar dualsub-2.0.1.jar</code>. La traducción local solo está disponible en los instaladores.</small></td></tr>
+        <tr><td>Cualquier sistema</td><td><a href="https://github.com/bonigarcia/dualsub/releases/download/v2.0.1/dualsub-2.0.1.jar">JAR ejecutable</a><br><small>Necesita Java 21 o posterior. Ejecútalo con <code>java -jar dualsub-2.0.1.jar</code>. El motor de traducción se descarga la primera vez que traduces (Windows y Linux x86-64, y macOS con Apple silicon; en otros sistemas, traduce con <a href="online/">DualSub online</a>).</small></td></tr>
       </tbody>
     </table>
     <p class="note">Todas las versiones, con sus notas, están disponibles en <a href="https://github.com/bonigarcia/dualsub/releases">GitHub Releases</a>. Consulta también el <a href="https://github.com/bonigarcia/dualsub/blob/master/changelog">historial de cambios</a>.</p>
