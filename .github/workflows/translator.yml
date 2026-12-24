@@ -27,7 +27,7 @@ jobs:
 
       - name: Cache
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: native/dist
           key: translator-${{ matrix.os }}-${{ hashFiles('native/**') }}
