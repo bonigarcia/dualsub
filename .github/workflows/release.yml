@@ -108,7 +108,7 @@ jobs:
           jpackage --type ${{ matrix.type }} \
             --input staging --main-jar dualsub.jar --main-class "$MAIN_CLASS" \
             --name DualSub --app-version "$VERSION" \
-            --vendor "Boni Garcia" --copyright "Copyright (C) 2014-2026 Boni Garcia" \
+            --vendor "Boni Garcia" --copyright "Copyright (C) 2014-2027 Boni Garcia" \
             --description "Merge two subtitles in a single file" \
             --about-url https://bonigarcia.dev/dualsub/ \
             --license-file LICENSE --icon ${{ matrix.icon }} \

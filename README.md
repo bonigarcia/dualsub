@@ -4,7 +4,7 @@
 
 [![][Logo]][Site]
 
-Copyright &copy; 2014-2026 Boni Garcia. Licensed under [GPL v3].
+Copyright &copy; 2014-2027 Boni Garcia. Licensed under [GPL v3].
 
 DualSub
 =======
