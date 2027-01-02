@@ -1,4 +1,6 @@
 [![Build Status](https://github.com/bonigarcia/dualsub/actions/workflows/build.yml/badge.svg)](https://github.com/bonigarcia/dualsub/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/bonigarcia/dualsub.svg)](https://github.com/bonigarcia/dualsub/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/bonigarcia/dualsub/total.svg)](https://github.com/bonigarcia/dualsub/releases)
 [![badge-jdk](https://img.shields.io/badge/jdk-21-green.svg)](https://www.oracle.com/java/technologies/downloads/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![X](https://img.shields.io/badge/follow-@boni__gg-black?logo=x)](https://x.com/boni_gg)
